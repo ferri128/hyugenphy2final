@@ -1,0 +1,87 @@
+%% 단원 5 — 전자기파 II와 광선 모형
+\unit{}{전자기파 II와 광선 모형}{전자기파 II와 광선 모형}{Electromagnetic Waves II and the Ray Model}{전자기파 II와 광선 모형}\label{ko:ch5}
+\lectureref{20261127.pdf}
+
+\section{핵심 개념}
+
+\concept[Energy density and the Poynting vector]{에너지 밀도와 포인팅 벡터}
+진공에서 포인팅 벡터(Poynting vector)는 단위 시간, 단위 면적당 에너지 흐름을 나타낸다. 면을 통과하는 일률은 법선 성분으로 구한다. 진행 평면파에서는 크기가 $E=cB$를 만족한다.
+\begin{keyformula}
+\[\vec S=\frac{\vec E\times\vec B}{\mu_0},\qquad S=\frac{EB}{\mu_0}=\frac{E^2}{\mu_0c}=\frac{cB^2}{\mu_0}.\]
+\tcblower
+$\vec S$: 진공의 어떤 장에서도 순간값으로 성립. $E^2$, $B^2$로 쓴 식은 $E=cB$를 쓰므로 진행 평면파에서만.
+\end{keyformula}
+\begin{keyformula}
+\[u_E=\frac{\epsilon_0 E^2}{2}=\frac{B^2}{2\mu_0}=u_B,\qquad u=u_E+u_B=\epsilon_0E^2.\]
+\tcblower
+$u_E=u_B$: 진공의 진행 평면파.
+\end{keyformula}
+사인파에서 $\cos^2$의 한 주기 평균은 $1/2$이다. 아래 세기(intensity) 공식의 $E_0,B_0$는 최댓값이다.
+\begin{keyformula}
+\[I=\langle S\rangle=\frac{E_0B_0}{2\mu_0}=\frac{E_0^2}{2\mu_0 c}=\frac{cB_0^2}{2\mu_0}=c\langle u\rangle.\]
+\tcblower
+진공의 사인 진행파. $E_0$, $B_0$는 \emph{최댓값}, 한 주기 시간 평균.
+\end{keyformula}
+
+\concept[Momentum and radiation pressure]{운동량과 복사압}
+진공에서 수직 입사하는 빛의 에너지를 $U$라 하자. 정지한 완전 반사 거울에서는 법선 방향 운동량이 반전된다. 따라서 거울은 에너지를 흡수하지 않아도 운동량을 받을 수 있다.
+\begin{keyformula}
+\begin{alignat*}{2}
+\Delta p_{\rm abs}&=U/c,&\qquad P_{\rm abs}&=I/c,\\
+\Delta p_{\rm refl}&=2U/c,&\qquad P_{\rm refl}&=2I/c.
+\end{alignat*}
+\tcblower
+진공에서 수직 입사. 완전 흡수체 또는 정지한 완전 반사 거울.
+\end{keyformula}
+\begin{figure}[!htb]
+\centering\fig{fig5-2}
+\caption{수직 입사에서의 운동량 수지. 흡수체는 빛의 운동량을 한 번 멈추지만 거울은 되돌려 보내기까지 해야 하므로 물체가 두 배를 받는다는 점을 읽으면 된다.}\label{ko:fig5-2}
+\end{figure}
+
+\concept[The spectrum and ray approximation]{전자기파 스펙트럼과 광선 근사}
+진동수가 커지고 진공 파장이 짧아지는 순서는 라디오파, 마이크로파, 적외선, 가시광선(약 700에서 400\,nm), 자외선, X선, 감마선이다. 장애물이나 구멍의 대표 크기 $d$에 비해 $\lambda\ll d$이면 균일한 등방성 매질에서 파면에 수직인 광선으로 빛의 경로를 근사할 수 있다.
+
+\section{대표 예제}
+
+\begin{example}{5.1}{태양 복사압과 먼지의 임계 반지름}[ko:ex5-1]
+반지름 $a$, 밀도 $\rho$인 완전 흡수 구형 먼지가 질량 $M_S$, 광도 $L_S$인 별에서 거리 $r$에 있다. 등방 복사를 가정하고 다른 힘은 무시한다. 복사력과 중력의 비, 두 힘이 평형을 이루는 반지름을 구하라.
+\end{example}
+\begin{solution}
+\stp{두 힘} 복사는 $4\pi r^2$에 퍼진다. 먼지가 가로채는 면적은 투영 면적 $\pi a^2$뿐이다. 질량은 $m=4\pi\rho a^3/3$이다.
+\begin{align*}
+I&=\frac{L_S}{4\pi r^2},\\
+F_{\rm rad}&=\frac{I\pi a^2}c=\frac{L_Sa^2}{4cr^2},\\
+F_g&=\frac{GM_Sm}{r^2}=\frac{4\pi GM_S\rho a^3}{3r^2}.
+\end{align*}
+\stp{힘의 비} 두 힘이 모두 $1/r^2$에 비례하므로 힘의 비는 거리에 무관하고 크기에 따라 달라진다.
+\[\beta=\frac{F_{\rm rad}}{F_g}=\frac{a_c}a,\qquad \boxed{a_c=\frac{3L_S}{16\pi GM_S c\rho}}.\]
+\stp{에너지} 두 힘 모두 거리의 제곱에 반비례하므로 유효 퍼텐셜 에너지는 $-GM_Sm(1-\beta)/r$이다. 무한대에서 퍼텐셜 에너지를 0으로 정하면 단위 질량당 역학적 에너지는 다음과 같다.
+\[\frac{E_{\rm mech}}m=\frac{v^2}{2}-\frac{GM_S(1-\beta)}r.\]
+\begin{caution}[\ —\ 힘의 평형과 궤도 속박은 다르다]
+$a>a_c$이면 알짜힘이 안쪽이다. 중력에 속박되려면 총에너지도 음수여야 한다. 원궤도를 돌던 모체에서 떨어져 나와 $v^2=GM_S/r$을 만족하는 먼지는 단위 질량당 에너지가 다음과 같다.
+\[\frac{E_{\rm mech}}m=\frac{GM_S}{2r}-\frac{GM_S(1-\beta)}{r}=\frac{GM_S(\beta-1/2)}r.\]
+이 경우 속박 조건은 $\beta<1/2$, 곧 $a>2a_c$이다.
+\end{caution}
+\end{solution}
+
+\begin{example}{5.2}{충전 중인 축전기로 들어오는 에너지}[ko:ex5-2]
+예제~4.1에서 극판 전하량의 크기 $q$가 일정한 비율 $I$로 증가한다. 테두리에서 에너지가 흐르는 방향과 크기를 구하고 총 유입 일률을 전기 에너지 저장률과 비교하라.
+\end{example}
+\begin{solution}
+\stp{방향} 전기장은 양극판에서 음극판으로 향하고 자기장은 축을 감싼다. 두 장의 외적 $\vec E\times\vec B$는 반지름 방향으로 안쪽을 향한다(그림~\ref{ko:fig5-1}). 테두리 바로 안쪽의 이상적인 장을 사용한다.
+\[E=\frac{q}{\epsilon_0\pi R^2},\quad B=\frac{\mu_0 I}{2\pi R},\quad S=\frac{EB}{\mu_0}=\frac{qI}{2\pi^2\epsilon_0R^3}.\]
+\stp{$\vec S$의 선속} 원통 옆면에 바깥 법선을 잡는다. 바깥으로 나가는 선속에 음수를 붙이면 안으로 들어오는 일률이 양수가 된다.
+\[P_{\rm in}=-\iint_{\rm side}\vec S\cdot d\vec A=S(2\pi Rd)=\frac{qId}{\epsilon_0\pi R^2}.\]
+\stp{확인} $C=\epsilon_0\pi R^2/d$를 사용해 저장 에너지를 미분한다. 회로가 공급하는 전력과 일치한다.
+\[\frac{d}{dt}\left(\frac{q^2}{2C}\right)=\frac{qI}{C}=VI=\boxed{P_{\rm in}}.\]
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig5-1}
+\caption{충전 중인 축전기를 옆에서 본 모습. 테두리에서 $\vec E$는 아래, $\vec B$는 축을 감싸므로 $\vec S$는 도선을 따라서가 아니라 옆면을 통해 극판 사이로 들어온다는 점을 읽으면 된다.}\label{ko:fig5-1}
+\end{figure}
+
+\begin{thinkfurther}{어떤 경우에 2로 나누지 않을까?}
+사인 진행파에서는 $E_{\rm rms}=E_0/\sqrt2$이다. $I=E_{\rm rms}^2/(\mu_0c)$에는 이미 제곱의 평균이 반영되어 있다. 또 2로 나누면 정답의 절반이 된다. $u_E=u_B$도 진행 평면파의 성질로, 축전기에는 일반적으로 성립하지 않는다.
+\end{thinkfurther}
+\notesfill

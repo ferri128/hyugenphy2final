@@ -1,0 +1,79 @@
+%% 단원 6 — 빛의 반사와 굴절
+\unit{}{빛의 반사와 굴절}{빛의 반사와 굴절}{Reflection and Refraction of Light}{빛의 반사와 굴절}\label{ko:ch6}
+\lectureref{20261204 (2).pdf}
+
+\section{핵심 개념}
+
+\concept[Reflection and Snell's law]{반사 법칙과 스넬의 법칙}
+모든 각은 해당 지점의 법선에서 잰다. 입사 광선, 반사 광선, 법선은 한 평면에 있고 $\theta_i=\theta_r$이다. 거친 면에서 난반사(diffuse reflection)가 일어나는 이유는 국소 법선이 제각각이기 때문이다. 작은 면마다 정반사와 같은 법칙을 따른다.
+
+정지한 경계면에서는 진동수 $f$가 유지된다. 위상 속력을 $v$, 진공 파장을 $\lambda_0$라 두면 다음과 같다.
+\begin{keyformula}
+\[n=\frac cv,\quad \lambda_n=\frac{\lambda_0}{n},\quad n_1\sin\theta_1=n_2\sin\theta_2.\]
+\tcblower
+정지한 경계면(진동수 불변). 각은 국소 법선에서 잰다. 등방성 매질.
+\end{keyformula}
+비스듬히 입사하면 $\sin\theta_2/\sin\theta_1=v_2/v_1$이다. 더 큰 굴절률의 매질로 들어가면 법선 쪽으로 꺾인다.
+
+\concept[Dispersion and Huygens' principle]{분산과 호이겐스 원리}
+정상 분산(normal dispersion)에서는 가시광선 중 파장이 짧을수록 대체로 굴절률이 커서 프리즘에서 보라색이 빨간색보다 더 꺾인다. 호이겐스 원리에서는 파면의 각 점이 반지름 $v\Delta t$인 이차 소파를 만든다. 소파의 포락면이 새 파면이다. 경계 양쪽의 속력 차이가 굴절을 설명한다.
+
+\concept[Total internal reflection]{전반사}
+$n_1>n_2$일 때 스넬의 법칙에 $\theta_2=90^\circ$를 대입한다. 임계각(critical angle)에서 굴절 광선은 경계면을 스친다. 그보다 큰 각에서는 이상적인 무손실 두 번째 매질에 감쇠하는 장(evanescent field)은 존재해도 경계를 넘어 에너지를 운반하는 진행파는 없다.
+\begin{keyformula}
+\[\theta_c=\arcsin(n_2/n_1),\qquad \theta_1>\theta_c.\]
+\tcblower
+굴절률이 큰 쪽에서만, 곧 $n_1>n_2$. $\theta_1$은 법선에서 잰다.
+\end{keyformula}
+
+\section{대표 예제}
+
+\begin{example}{6.1}{삼각 프리즘의 최소 편향각}[ko:ex6-1]
+공기 중 프리즘의 꼭지각은 $\Phi$, 굴절률은 $n>1$이다. 입사각, 첫 굴절각, 두 번째 면의 내부 입사각, 출사각을 차례로 $\theta_1,\theta_2,\theta_3,\theta_4$라 하자. $n\sin(\Phi/2)<1$이고 투과 경로가 존재할 때 최소 편향각(minimum deviation) 공식을 유도하라.
+\end{example}
+\begin{solution}
+\stp{기하} 두 면의 법선이 이루는 기하 관계에서 $\theta_2+\theta_3=\Phi$이다. 두 면에서 꺾인 각을 더한다.
+\[\delta=(\theta_1-\theta_2)+(\theta_4-\theta_3)=\theta_1+\theta_4-\Phi.\]
+\stp{한 변수로} $x=\theta_2$, $h(x)=\arcsin(n\sin x)$로 두면 스넬의 법칙에서 $\delta=h(x)+h(\Phi-x)-\Phi$이다. 빛이 통과할 수 있는 각도 범위에서 다음과 같다.
+\[h'(x)=\frac{n\cos x}{\sqrt{1-n^2\sin^2x}},\qquad h''(x)=\frac{n(n^2-1)\sin x}{(1-n^2\sin^2x)^{3/2}}.\]
+\stp{최솟값} $h'$가 증가하므로 $\delta'=h'(x)-h'(\Phi-x)$는 $x=\Phi/2$에서 음에서 양으로 바뀐다. 따라서 대칭 경로에서 실제로 최소가 된다. $\theta_1=\theta_4=(\Phi+\delta_{\min})/2$를 첫 면의 굴절 법칙에 대입한다.
+\[\boxed{n=\frac{\sin[(\Phi+\delta_{\min})/2]}{\sin(\Phi/2)}}.\]
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig6-1}
+\caption{최소 편향 경로. 두 면의 각이 같고 내부 광선이 밑면과 나란한 대칭성, 그리고 $\delta$가 입사 광선의 연장선과 출사 광선 사이의 각이라는 점을 읽으면 된다.}\label{ko:fig6-1}
+\end{figure}
+
+\begin{example}{6.2}{광섬유의 수광각과 1차 무지개}[ko:ex6-2]
+\textbf{A.} 공기에서 직선 광섬유(optical fiber) 단면의 중심으로 빛이 들어온다. 코어 굴절률이 $n_1$, 클래딩 굴절률이 $n_2<n_1$일 때 축을 기준으로 수광 한계각을 구하라.
+
+\textbf{B.} 굴절률 $1<n<2$인 구형 물방울에서 빛이 굴절한 뒤 내부에서 한 번 반사되고 다시 굴절해 나온다. 태양의 반대 방향(antisolar direction)을 기준으로 잰 무지개의 각반지름이 최대가 되는 입사각을 구하라.
+\end{example}
+\begin{solution}
+\stp{A · 두 법선} 입구에서는 $\sin\theta_i=n_1\sin\theta_r$이다. 옆면 입사각은 $90^\circ-\theta_r$이므로 임계 조건에서 $\cos\theta_r=n_2/n_1$이다(그림~\ref{ko:fig6-2}). 수광 한계각의 사인값은 1을 넘을 수 없다.
+\begin{gather*}
+n_1\sin\theta_r=n_1\sqrt{1-\cos^2\theta_r}=\sqrt{n_1^2-n_2^2},\\
+\boxed{\theta_{\max}=\arcsin\!\left(\min\{1,\sqrt{n_1^2-n_2^2}\}\right)}.
+\end{gather*}
+\stp{B · 편향각} 입사각을 $i$, 굴절각을 $r$이라 하자. 굴절 두 번과 반사 한 번의 편향각을 더하면 $D=2(i-r)+\pi-2r$이다. 관측되는 각반지름은 $\alpha=\pi-D=4r-2i$이다.
+\[\sin i=n\sin r,\qquad \frac{dr}{di}=\frac{\cos i}{n\cos r},\qquad \frac{d\alpha}{di}=4\frac{dr}{di}-2.\]
+\stp{B · 극값} $dr/di$는 $1/n$에서 0까지 감소한다. 최댓값을 주는 지점에서는 $1/2$이다. $2\cos i=n\cos r$를 제곱해 $r$을 소거한다.
+\[4(1-\sin^2i)=n^2-\sin^2i,\qquad \boxed{\sin i=\sqrt{\frac{4-n^2}{3}}}.\]
+\stp{수치} $n\simeq1.333$이면 $i\simeq59.4^\circ$, $\alpha_{\max}\simeq42^\circ$이다. 실제 진행 방향의 변화는 약 $138^\circ$이다(그림~\ref{ko:fig6-3}).
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig6-2}
+\caption{광섬유 입구. 입구 면의 스넬 법칙은 축을, 옆면의 전반사는 옆면에 수직인 선을 법선으로 쓰므로 옆면 입사각이 $90^\circ-\theta_r$이 된다는 점을 읽으면 된다.}\label{ko:fig6-2}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering\fig{fig6-3}
+\caption{1차 무지개 광선($n=1.333$, $i=59.4^\circ$로 계산). 출구에서 광선은 진행 방향이 $D\simeq138^\circ$ 바뀌고, 관측자는 이를 태양 반대 방향에서 $\alpha=180^\circ-D\simeq42^\circ$ 떨어진 곳에서 본다는 두 각을 구별해 읽으면 된다.}\label{ko:fig6-3}
+\end{figure}
+
+\begin{thinkfurther}{1차 무지개에는 전반사가 필요할까?}
+무지개를 만드는 광선의 내부 입사각은 약 $40.2^\circ$로 물과 공기 사이의 임계각 약 $48.6^\circ$보다 작다. 부분 반사로 충분하다. $d\alpha/di=0$이므로 인접한 여러 입사 광선이 거의 같은 각도로 나와 밝게 보인다.
+\end{thinkfurther}
+\notesfill

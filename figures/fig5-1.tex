@@ -1,0 +1,27 @@
+%% Fig 5.1 — energy entering a charging capacitor through its side (Example 5-2)
+\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=2.4mm]},font=\small]
+  \fill[cE!8] (-2.6,-0.75) rectangle (2.6,0.75);
+  \draw[ink,line width=2.4pt] (-2.6,0.8) -- (2.6,0.8);
+  \draw[ink,line width=2.4pt] (-2.6,-0.8) -- (2.6,-0.8);
+  \node[anchor=east,font=\footnotesize] at (-2.7,0.8) {$+q$};
+  \node[anchor=east,font=\footnotesize] at (-2.7,-0.8) {$-q$};
+  \draw[->,cI,line width=1.2pt] (0,2.1) -- (0,0.88) node[pos=0.35,right] {$I$};
+  \draw[->,cI,line width=1.2pt] (0,-0.88) -- (0,-2.1) node[pos=0.65,right] {$I$};
+  \foreach \x in {-1.9,-1.1,1.1,1.9} \draw[->,cE,line width=0.9pt] (\x,0.68) -- (\x,-0.68);
+  \node[cE,font=\footnotesize,fill=cE!8,inner sep=1pt] at (-1.5,0) {$\vec E$};
+  % B just inside the rim: into the page on the left, out of the page on the right
+  \node[cB] at (-2.3,0) {$\otimes$}; \node[cB] at (2.3,0) {$\odot$};
+  \node[cB,font=\footnotesize] at (-2.3,-0.42) {$\vec B$}; \node[cB,font=\footnotesize] at (2.3,-0.42) {$\vec B$};
+  % Poynting vector, inward at the rim
+  \foreach \y in {-0.45,0,0.45}{
+    \draw[->,cRay,line width=1.4pt] (-4.1,\y) -- (-2.75,\y);
+    \draw[->,cRay,line width=1.4pt] (4.1,\y) -- (2.75,\y);}
+  \node[cRay,font=\footnotesize,anchor=south] at (-3.45,1.0) {$\vec S=\vec E\times\vec B/\mu_0$};
+  \node[cRay,font=\footnotesize,anchor=south] at (3.45,1.0) {$\vec S$ \EK{inward}{안쪽}};
+  % outward normal of the side surface
+  \draw[->,navy,densely dashed] (2.6,-1.15) -- (3.4,-1.15) node[right,font=\footnotesize] {$d\vec A$ (\EK{outward}{바깥 법선})};
+  \draw[<->,mutedgray] (-2.6,-1.45) -- (2.6,-1.45) node[midway,below,font=\footnotesize] {$2R$};
+  \draw[<->,mutedgray] (4.45,-0.8) -- (4.45,0.8);
+  \node[mutedgray,font=\footnotesize,anchor=west] at (4.5,0) {$d$};
+  \node[font=\footnotesize,align=center] at (0,-2.55) {$P_{\rm in}=-\iint_{\rm side}\vec S\cdot d\vec A=S\,(2\pi Rd)=\dfrac{d}{dt}\!\left(\dfrac{q^2}{2C}\right)$};
+\end{tikzpicture}

@@ -1,0 +1,46 @@
+%% Fig 1.2 — suspended wire (Example 1-2): geometry and vertical force vs height
+\begin{tikzpicture}[>={Latex[length=2.4mm]},font=\small]
+\begin{scope}[x=0.95cm,y=0.95cm]
+  \draw[->,mutedgray] (-2.6,0) -- (2.7,0) node[right] {$x$};
+  \draw[->,mutedgray] (0,-0.5) -- (0,3.9) node[above] {$y$};
+  \coordinate (L) at (-1.5,0); \coordinate (R) at (1.5,0); \coordinate (P) at (0,2.598);
+  \draw[densely dotted,mutedgray] (L) -- (P) -- (R);
+  \node[circle,draw=cI,fill=white,inner sep=1.5pt,line width=0.9pt] at (L) {$\otimes$};
+  \node[circle,draw=cI,fill=white,inner sep=1.5pt,line width=0.9pt] at (R) {$\otimes$};
+  \node[below=4pt,cI] at (L) {$I_2$}; \node[below=4pt,cI] at (R) {$I_2$};
+  \node[below=15pt,mutedgray,font=\footnotesize] at (L) {$(-d,0)$};
+  \node[below=15pt,mutedgray,font=\footnotesize] at (R) {$(d,0)$};
+  % repulsive forces along the lines from each lower wire
+  \draw[->,cF,line width=1.1pt] (P) -- ($(P)!-1.05cm!(L)$) node[right,inner sep=2pt] {$f$};
+  \draw[->,cF,line width=1.1pt] (P) -- ($(P)!-1.05cm!(R)$) node[left,inner sep=2pt] {$f$};
+  \draw[->,cF,line width=1.4pt,densely dashed] (P) -- ++(0,1.05) node[right,inner sep=2pt] {$f_y$};
+  \draw[->,ink,line width=1.1pt] (P) -- ++(0,-1.05) node[right,inner sep=2pt] {$\lambda g$};
+  \node[circle,draw=cI,fill=white,inner sep=1.5pt,line width=0.9pt] at (P) {$\odot$};
+  \node[left=6pt,cI] at (P) {$I_1$};
+  \node[right=7pt,font=\footnotesize] at (0,2.2) {$(0,y)$};
+  \node[font=\footnotesize,align=center] at (0,-1.45) {\textbf{(a)} \EK{cross section}{단면}};
+\end{scope}
+\begin{scope}[xshift=6.0cm,yshift=-0.35cm]
+\begin{axis}[width=7.6cm,height=5.2cm,xmin=0,xmax=3.6,ymin=0,ymax=1.35,
+  xlabel={$y/d$},ylabel={$f_y/(\lambda g)$},axis lines=left,
+  xtick={0.577,1,1.732,3},xticklabels={$\tfrac1{\sqrt3}$,$1$,$\sqrt3$,$3$},
+  ytick={0,0.5,1},tick label style={font=\footnotesize},label style={font=\footnotesize},
+  clip=false]
+  \addplot[cF,line width=1.2pt,domain=0:3.6,samples=150] {(4/sqrt(3))*x/(1+x^2)};
+  \addplot[ink,line width=0.9pt,densely dashed,domain=0:3.6] {1};
+  \node[ink,font=\footnotesize,anchor=north east] at (axis cs:3.6,0.97) {\EK{gravity}{중력} $\lambda g$};
+  \draw[mutedgray,densely dotted] (axis cs:1,0) -- (axis cs:1,1.1547);
+  \node[mutedgray,font=\scriptsize,anchor=south] at (axis cs:1,1.17) {\EK{max at $y=d$}{$y=d$에서 최대}};
+  \fill[cI] (axis cs:0.577,1) circle (2.2pt); \fill[cF!60!black] (axis cs:1.732,1) circle (2.2pt);
+  \node[cI,font=\scriptsize,anchor=north west,align=left] at (axis cs:0.25,0.82) {$y_-$\\\EK{unstable}{불안정}};
+  \node[cF!60!black,font=\scriptsize,anchor=south west,align=left] at (axis cs:1.80,1.03) {$y_+=y_0$\\\EK{stable (vertical)}{(연직) 안정}};
+  % net-force arrows near y+
+  \draw[->,line width=1pt,cF!60!black] (axis cs:1.30,0.25) -- (axis cs:1.62,0.25);
+  \draw[->,line width=1pt,cF!60!black] (axis cs:2.30,0.25) -- (axis cs:1.84,0.25);
+  \draw[->,line width=1pt,cI] (axis cs:0.70,0.25) -- (axis cs:0.98,0.25);
+  \draw[->,line width=1pt,cI] (axis cs:0.40,0.25) -- (axis cs:0.15,0.25);
+  \node[font=\scriptsize,mutedgray,anchor=west] at (axis cs:2.35,0.25) {\EK{net force on the wire}{도선의 알짜힘}};
+\end{axis}
+\node[font=\footnotesize] at (3.0,-1.45) {\textbf{(b)} $K=4\lambda g d/\sqrt3$};
+\end{scope}
+\end{tikzpicture}

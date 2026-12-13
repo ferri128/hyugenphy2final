@@ -1,0 +1,12 @@
+# LaTeX build files
+*.aux
+*.log
+*.toc
+*.out
+*.xdv
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+main.pdf
+build/
+__pycache__/

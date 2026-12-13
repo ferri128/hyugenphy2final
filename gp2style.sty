@@ -1,0 +1,535 @@
+%% =====================================================================
+%% gp2style.sty  --  Layout and design for "General Physics II Final Exam Review"
+%% Engine: XeLaTeX (fontspec + unicode-math + kotex/xetexko)
+%% Same design as the Calculus II review (cal2style.sty), plus the
+%% physics-specific commands listed under "Physics additions" below.
+%% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{gp2style}[2026/12/14 General Physics II review notes style]
+
+%% ---------------------------------------------------------------------
+%% Page geometry: A4 portrait, generous margins for handwritten notes
+%% ---------------------------------------------------------------------
+\RequirePackage[a4paper,
+  top=28mm, bottom=26mm, left=25mm, right=25mm,
+  headheight=15pt, headsep=9mm, footskip=13mm]{geometry}
+
+%% ---------------------------------------------------------------------
+%% Fonts
+%% ---------------------------------------------------------------------
+\RequirePackage{amsmath}
+\RequirePackage{mathtools}
+\RequirePackage{fontspec}
+\RequirePackage[math-style=TeX, bold-style=upright]{unicode-math}
+\setmainfont{STIXTwoText}[
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-BoldItalic]
+\setsansfont{FiraSans}[
+  Extension=.otf, UprightFont=*-Regular, BoldFont=*-SemiBold,
+  ItalicFont=*-Italic, BoldItalicFont=*-SemiBoldItalic, Scale=0.94]
+\newfontfamily\sfmedium{FiraSans}[
+  Extension=.otf, UprightFont=*-Medium, BoldFont=*-Bold, Scale=0.94]
+\setmathfont{STIXTwoMath-Regular.otf}
+
+\RequirePackage{kotex}
+\setmainhangulfont{Noto Serif CJK KR}[
+  BoldFont={Noto Serif CJK KR Bold}, ItalicFont={Noto Serif CJK KR},
+  BoldItalicFont={Noto Serif CJK KR Bold}, Scale=0.93]
+\setsanshangulfont{Noto Sans CJK KR}[
+  BoldFont={Noto Sans CJK KR Bold}, ItalicFont={Noto Sans CJK KR},
+  BoldItalicFont={Noto Sans CJK KR Bold}, Scale=0.92]
+\newhangulfontfamily\hangulsfmedium{Noto Sans CJK KR Medium}[Scale=0.92]
+\xetexkofontregime{latin}[quotes=latin, puncts=latin]  % quotes and apostrophes in the Latin font
+
+%% ---------------------------------------------------------------------
+%% Colours (accents only)
+%% ---------------------------------------------------------------------
+\RequirePackage[table]{xcolor}
+\definecolor{navy}{HTML}{17365D}
+\definecolor{keyblue}{HTML}{2563EB}
+\definecolor{exteal}{HTML}{0F766E}
+\definecolor{amber}{HTML}{B45309}
+\definecolor{deeppurple}{HTML}{6D28D9}
+\definecolor{bodygray}{HTML}{1F2937}
+\definecolor{softgray}{HTML}{F3F4F6}
+\definecolor{softblue}{HTML}{EFF5FF}
+\definecolor{softteal}{HTML}{EAF6F4}
+\definecolor{softamber}{HTML}{FFF6EA}
+\definecolor{softpurple}{HTML}{F4F0FF}
+\definecolor{rulegray}{HTML}{9CA3AF}
+\definecolor{mutedgray}{HTML}{6B7280}  % secondary text and figure guides
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{supgray}{HTML}{4B5563}
+\colorlet{fblue}{keyblue}
+\colorlet{camber}{amber}
+\colorlet{tpurple}{deeppurple}
+%% figure palette (physics quantities)
+\definecolor{cI}{HTML}{B91C1C}   % current
+\definecolor{cB}{HTML}{2563EB}   % magnetic field
+\definecolor{cF}{HTML}{0F766E}   % force
+\definecolor{cE}{HTML}{C2410C}   % electric field
+\definecolor{cT}{HTML}{6D28D9}   % tension / secondary
+\definecolor{cRay}{HTML}{B45309} % light rays
+\color{bodygray}
+
+%% ---------------------------------------------------------------------
+%% Packages
+%% ---------------------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\RequirePackage{adjustbox}
+\usetikzlibrary{arrows.meta,calc,decorations.markings,patterns,positioning,
+  shapes.geometric,shapes.misc,3d,intersections,shadings,fadings,backgrounds,
+  decorations.pathmorphing,fit}
+\RequirePackage{tikz-3dplot}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\pgfplotsset{
+  colormap={calblue}{color=(keyblue!8) color=(keyblue!42)},
+  colormap={calteal}{color=(exteal!8) color=(exteal!40)},
+  colormap={calpurple}{color=(deeppurple!6) color=(deeppurple!32)},
+  surf3d/.style={axis lines=center,
+    axis line style={-{Stealth[length=2.2mm,width=1.5mm]}, black!70, line width=0.6pt},
+    ticks=none, clip=false,
+    label style={font=\small}, axis on top=false}}
+
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{booktabs,tabularx,array,longtable,multirow,xltabular}
+\RequirePackage{enumitem}
+\RequirePackage{needspace}
+\RequirePackage{float}
+\RequirePackage[font=small,labelfont={sf,bf,color=navy},labelsep=period,
+  margin=4mm]{caption}
+\RequirePackage{subcaption}
+\RequirePackage[explicit]{titlesec}
+\RequirePackage{titletoc}
+\RequirePackage{etoc}
+\RequirePackage{fancyhdr}
+\RequirePackage{microtype}
+\RequirePackage{ragged2e}
+\RequirePackage{multicol}
+\RequirePackage[section]{placeins}
+
+%% ---------------------------------------------------------------------
+%% Paragraph and display spacing
+%% ---------------------------------------------------------------------
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.62em plus 0.2em minus 0.1em}
+\linespread{1.12}
+\widowpenalty=10000 \clubpenalty=10000 \displaywidowpenalty=10000
+\predisplaypenalty=10000   % never break just before a display
+\raggedbottom
+\AtBeginDocument{%
+  \setlength{\abovedisplayskip}{8pt plus 3pt minus 2pt}%
+  \setlength{\belowdisplayskip}{8pt plus 3pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{5pt plus 2pt}%
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt}}
+\setlength{\jot}{5pt}       % row spacing in aligned calculations
+\setlist{itemsep=0.25em, topsep=0.3em, leftmargin=1.6em}
+\setlist[itemize]{label={\color{navy}\small$\blacktriangleright$}}
+\setlist[enumerate]{label={\sffamily\bfseries\color{navy}\arabic*.}}
+
+%% ---------------------------------------------------------------------
+%% Language-dependent names
+%% ---------------------------------------------------------------------
+\newif\ifKO \KOfalse
+\newcommand\EK[2]{\ifKO#2\else#1\fi}
+\newcommand{\partfooter}{}
+\newcommand{\unitname}{Unit}
+\newcommand{\exname}{Example}
+\newcommand{\solname}{Solution}
+\newcommand{\cautionname}{Caution}
+\newcommand{\thinkname}{Think Further}
+\newcommand{\defname}{Definition}
+\newcommand{\thmname}{Theorem}
+\newcommand{\hypname}{Hypotheses}
+\newcommand{\concname}{Conclusion}
+\newcommand{\formulaname}{Key Formula}
+\newcommand{\contentsnamex}{Contents}
+\newcommand{\condname}{When it holds}
+\newcommand{\setlangEN}{%
+  \KOfalse
+  \renewcommand{\partfooter}{Part I \,·\, English Edition}%
+  \renewcommand{\condname}{When it holds}%
+  \renewcommand{\unitname}{Unit}%
+  \renewcommand{\exname}{Example}%
+  \renewcommand{\solname}{Solution}%
+  \renewcommand{\cautionname}{Caution}%
+  \renewcommand{\thinkname}{Think Further}%
+  \renewcommand{\defname}{Definition}%
+  \renewcommand{\thmname}{Theorem}%
+  \renewcommand{\hypname}{Hypotheses}%
+  \renewcommand{\concname}{Conclusion}%
+  \renewcommand{\formulaname}{Key Formula}%
+  \renewcommand{\contentsnamex}{Contents}%
+  \renewcommand{\figurename}{Figure}%
+  \renewcommand{\tablename}{Table}%
+  \linespread{1.12}\selectfont
+  \setlength{\parskip}{0.62em plus 0.2em minus 0.1em}}
+\newcommand{\setlangKO}{%
+  \KOtrue
+  \renewcommand{\partfooter}{Part II \,·\, 한국어판}%
+  \renewcommand{\condname}{적용 조건}%
+  \renewcommand{\unitname}{단원}%
+  \renewcommand{\exname}{예제}%
+  \renewcommand{\solname}{풀이}%
+  \renewcommand{\cautionname}{주의}%
+  \renewcommand{\thinkname}{더 생각해 보기}%
+  \renewcommand{\defname}{정의}%
+  \renewcommand{\thmname}{정리}%
+  \renewcommand{\hypname}{가정}%
+  \renewcommand{\concname}{결론}%
+  \renewcommand{\formulaname}{핵심 공식}%
+  \renewcommand{\contentsnamex}{목차}%
+  \renewcommand{\figurename}{그림}%
+  \renewcommand{\tablename}{표}%
+  \linespread{1.3}\selectfont
+  \setlength{\parskip}{0.55em plus 0.2em minus 0.1em}}
+
+%% ---------------------------------------------------------------------
+%% Chapter ("unit") and section headings
+%% ---------------------------------------------------------------------
+\newcommand{\chaptersec}{}
+\newcommand{\chaptersub}{}
+\newcommand{\headtitle}{}
+\newcommand{\chapterheadnum}[1]{%
+   \parbox[b]{\linewidth}{%
+     {\small\bfseries\color{keyblue}\addfontfeature{LetterSpace=8}%
+      \MakeUppercase{\unitname}~\thechapter
+      \ifx\chaptersec\empty\else\quad\textbar\quad\chaptersec\fi}\par
+     \vspace{5pt}%
+     {\fontsize{22}{27}\selectfont\bfseries\RaggedRight #1\par}%
+     \ifx\chaptersub\empty\else
+       \vspace{3pt}{\large\color{navy!75}\chaptersub\par}\fi
+     \vspace{6pt}%
+     {\color{navy}\rule{\linewidth}{1.2pt}}}}
+\newcommand{\chapterheadnonum}[1]{%
+   \parbox[b]{\linewidth}{%
+     \ifx\chaptersec\empty\else
+     {\small\bfseries\color{keyblue}\addfontfeature{LetterSpace=8}%
+      \chaptersec\par}\vspace{5pt}\fi
+     {\fontsize{22}{27}\selectfont\bfseries\RaggedRight #1\par}%
+     \vspace{6pt}{\color{navy}\rule{\linewidth}{1.2pt}}}}
+\titleformat{\chapter}[block]
+  {\normalfont\sffamily\color{navy}}{}{0pt}{\chapterheadnum{#1}}
+\titleformat{name=\chapter, numberless}[block]
+  {\normalfont\sffamily\color{navy}}{}{0pt}{\chapterheadnonum{#1}}
+\titlespacing*{\chapter}{0pt}{-6mm}{9mm}
+\assignpagestyle{\chapter}{fancy}
+
+\titleformat{\section}[hang]
+  {\normalfont\sffamily\Large\bfseries\color{navy}}
+  {\color{keyblue}\thesection}{0.7em}{#1}
+  [\vspace{-4pt}{\color{navy!35}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{16pt plus 4pt minus 2pt}{9pt}
+
+\titleformat{\subsection}[hang]
+  {\normalfont\sffamily\large\bfseries\color{navy}}
+  {\thesubsection}{0.6em}{#1}
+\titlespacing*{\subsection}{0pt}{12pt plus 3pt}{5pt}
+
+% keep headings with what follows
+\let\origsection\section
+\renewcommand{\section}{\Needspace{9\baselineskip}\origsection}
+
+% concept sub-headings (unboxed)
+\newcommand{\concepthead}[1]{%
+  \par\Needspace{6\baselineskip}\vspace{4pt}%
+  {\noindent\sffamily\bfseries\color{navy}#1\par}\nopagebreak\vspace{1pt}}
+\newcommand{\subconcepthead}[1]{%
+  \par\Needspace{5\baselineskip}%
+  {\noindent\sffamily\bfseries\color{keyblue}#1\par}\nopagebreak}
+
+%% ---------------------------------------------------------------------
+%% Unit command:  \unit{§12.3}{Title}{header title}{subtitle}{toc title}
+%% ---------------------------------------------------------------------
+\newcommand{\unit}[5]{%
+  \def\chaptersec{#1}% (empty kicker: plain "UNIT n")
+  \renewcommand{\chaptersub}{#4}%
+  \chapter[#5]{#2}%
+  \markboth{\thechapter\quad #3}{\thechapter\quad #3}}
+\newcommand{\unnumberedunit}[4]{% {kicker}{title}{header}{toc}
+  \renewcommand{\chaptersec}{#1}%
+  \renewcommand{\chaptersub}{}%
+  \chapter*{#2}%
+  \phantomsection\addcontentsline{toc}{chapter}{\protect\numberline{}#4}%
+  \markboth{#3}{#3}}
+\newcommand{\letteredunit}[5]{% {letter}{kicker}{title}{header}{toc}
+  \refstepcounter{chapter}%
+  \renewcommand{\chaptersec}{#2}%
+  \chapter*{#3}%
+  \phantomsection\addcontentsline{toc}{chapter}{\protect\numberline{#1}#5}%
+  \markboth{#1\quad #4}{#1\quad #4}}
+
+%% ---------------------------------------------------------------------
+%% Running heads and feet
+%% ---------------------------------------------------------------------
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{{\color{navy!30}\hrule height\headrulewidth width\headwidth}}
+\fancyhead[L]{\small\sffamily\color{navy}\textbf{General Physics II}}
+\fancyhead[R]{\small\sffamily\color{navy!85}\leftmark}
+\fancyfoot[L]{\small\sffamily\color{navy!75}\partfooter}
+\fancyfoot[R]{\small\sffamily\bfseries\color{navy}\thepage}
+\renewcommand{\chaptermark}[1]{}
+\fancypagestyle{plain}{\fancyhf{}%
+  \fancyhead[L]{\small\sffamily\color{navy}\textbf{General Physics II}}%
+  \fancyhead[R]{\small\sffamily\color{navy!85}\leftmark}%
+  \fancyfoot[L]{\small\sffamily\color{navy!75}\partfooter}%
+  \fancyfoot[R]{\small\sffamily\bfseries\color{navy}\thepage}}
+
+%% ---------------------------------------------------------------------
+%% Counters for examples and figures
+%% ---------------------------------------------------------------------
+\newcounter{example}[chapter]
+\renewcommand{\theexample}{\thechapter.\arabic{example}}
+\newcommand{\theHexample}{\theHchapter.\arabic{example}}
+\renewcommand{\thefigure}{\thechapter.\arabic{figure}}
+
+%% ---------------------------------------------------------------------
+%% Boxes
+%% ---------------------------------------------------------------------
+\tcbset{cal2base/.style={enhanced, sharp corners, boxsep=0pt,
+  before skip=11pt plus 2pt, after skip=11pt plus 2pt,
+  fontupper=\normalsize}}
+
+% (1) Definition: thin blue left rule, very light background
+\newtcolorbox{defbox}[1]{cal2base, breakable, before={\par\Needspace{6\baselineskip}\noindent},
+  colback=softblue!55, frame hidden, boxrule=0pt,
+  borderline west={2pt}{0pt}{keyblue},
+  left=11pt, right=8pt, top=7pt, bottom=7pt,
+  before upper={{\sffamily\footnotesize\bfseries\color{keyblue}%
+     \addfontfeature{LetterSpace=6}\MakeUppercase{\defname}}%
+     \hspace{0.6em}{\sffamily\bfseries\color{navy}#1}\par\smallskip}}
+
+% (2) Theorem: navy frame with title bar
+\newtcolorbox{thmbox}[1]{cal2base, breakable, before={\par\Needspace{7\baselineskip}\noindent},
+  colback=navy!2, colframe=navy, boxrule=0.9pt, arc=2pt, rounded corners,
+  colbacktitle=navy, coltitle=white,
+  fonttitle=\sffamily\bfseries, toptitle=3pt, bottomtitle=3pt,
+  title={\thmname\enspace·\enspace #1},
+  left=10pt, right=10pt, top=7pt, bottom=7pt}
+\newcommand{\hyp}{{\sffamily\small\bfseries\color{navy}\hypname.}\enspace}
+\newcommand{\conc}{\par\Needspace{3\baselineskip}{\sffamily\small\bfseries\color{navy}\concname.}\par}
+
+% (3) Key formula: centred, framed
+\newtcolorbox{keyformula}[1][]{cal2base, unbreakable,
+  segmentation style={dashed, navy!35, line width=0.5pt},
+  fontlower=\small, halign lower=justify,
+  before lower={{\sffamily\footnotesize\bfseries\color{navy!70}\condname.}\enspace},
+  colback=white, colframe=navy!70, boxrule=0.7pt, arc=1.5pt, rounded corners,
+  halign=center, left=8pt, right=8pt, top=7pt, bottom=7pt,
+  before upper={\thinmuskip=3mu\medmuskip=4mu\thickmuskip=5mu\relax},% display spacing, no stretch
+  left skip=4mm, right skip=4mm,
+  before skip=10pt plus 2pt, after skip=10pt plus 2pt,
+  overlay={\node[anchor=north east, inner sep=2pt, font=\sffamily\scriptsize\bfseries,
+      text=navy!60] at ([xshift=-3pt,yshift=-2pt]frame.north east) {\formulaname};}, #1}
+\let\keyformulaw\keyformula \let\endkeyformulaw\endkeyformula
+
+% (4) Example: problem statement in a light teal box
+%     \begin{example}{1.1}{Title}[label] ... \end{example}
+\NewDocumentEnvironment{example}{m m o}{%
+  \par\if@nobreak\else\Needspace{12\baselineskip}\fi% right after a heading: stay glued to it
+  \refstepcounter{example}\def\@currentlabel{#1}\IfValueT{#3}{\label{#3}}%
+  \addcontentsline{toc}{subsection}{\protect\numberline{}\exname\texorpdfstring{~}{ }#1\texorpdfstring{\enspace·\enspace}{ · } #2}%
+  \begin{tcolorbox}[cal2base, unbreakable, colback=softteal, frame hidden,
+      borderline west={3.5pt}{0pt}{exteal}, left=12pt, right=10pt, top=8pt, bottom=8pt,
+      before skip=14pt plus 3pt, after skip=0pt,
+      after={\par\nopagebreak\vspace{8pt}\nopagebreak},% the problem never ends a page
+      before upper={{\sffamily\bfseries\color{exteal}\exname~#1}%
+        \hspace{0.5em}{\color{exteal}·}\hspace{0.5em}%
+        {\sffamily\bfseries\color{navy}#2}\par\smallskip}]}
+  {\end{tcolorbox}}
+
+% (5) Solution heading
+\newcommand{\solutionhead}{\par\nopagebreak\vspace{2pt}%
+  {\noindent\sffamily\bfseries\color{exteal}\solname\hspace{0.6em}%
+   {\color{exteal!45}\leaders\hrule height 0.6pt depth -0.2pt\hfill}\par}\nopagebreak}
+\newenvironment{solution}{\solutionhead}{\par}
+\newcommand{\stp}[1]{\par\Needspace{3\baselineskip}%
+  {\sffamily\small\bfseries\color{exteal}#1}\enspace\ignorespaces}
+\newcommand{\solpart}[1]{\par\Needspace{4\baselineskip}%
+  {\noindent\sffamily\bfseries\color{exteal}#1}\enspace}
+\newcommand{\steplabel}[1]{\par\Needspace{4\baselineskip}%
+  {\noindent\sffamily\small\bfseries\color{exteal}#1}\par\nopagebreak}
+
+% final answers
+\newtcbox{\answerbox}{on line, colback=softteal, colframe=exteal, boxrule=0.7pt,
+  arc=1.5pt, left=3pt, right=3pt, top=2pt, bottom=2pt, boxsep=0pt}
+\renewcommand{\boxed}[1]{\text{\answerbox{$\displaystyle #1$}}}
+\newcommand{\tboxed}[1]{\text{\answerbox{$#1$}}}
+
+% (6) Caution
+\newcommand{\cautionicon}{\tikz[baseline=-0.6ex]{%
+  \node[regular polygon, regular polygon sides=3, draw=amber, fill=amber,
+    line width=0.6pt, inner sep=1.1pt, rounded corners=0.6pt] (tri) {};
+  \node[text=white, font=\sffamily\bfseries\fontsize{6}{6}\selectfont] at ([yshift=-0.6pt]tri.center) {!};}}
+\newtcolorbox{caution}[1][]{cal2base, breakable,
+  colback=softamber, frame hidden, boxrule=0pt,
+  borderline west={3.5pt}{0pt}{amber},
+  borderline={0.4pt}{0pt}{amber!40, dashed},
+  left=12pt, right=10pt, top=7pt, bottom=7pt,
+  before upper={\cautionicon\hspace{0.45em}{\sffamily\footnotesize\bfseries\color{amber}%
+     \addfontfeature{LetterSpace=6}\MakeUppercase{\cautionname}}%
+     {\sffamily\footnotesize\bfseries\color{amber}#1}\par\smallskip}}
+
+% (7) Think Further
+\newtcolorbox{thinkbox}[1]{cal2base, breakable, before={\par\Needspace{6\baselineskip}\noindent},
+  colback=softpurple, frame hidden, boxrule=0pt,
+  borderline west={3.5pt}{0pt}{deeppurple},
+  borderline west={1pt}{5pt}{deeppurple!50},
+  left=15pt, right=10pt, top=8pt, bottom=8pt,
+  before upper={{\sffamily\footnotesize\bfseries\color{deeppurple}%
+     \addfontfeature{LetterSpace=6}\MakeUppercase{\thinkname}}\par\smallskip
+     {\sffamily\bfseries\color{navy}\large #1}\par\medskip}}
+
+% simple shaded note
+\newtcolorbox{notebox}{cal2base, breakable, colback=softgray, frame hidden,
+  left=10pt, right=10pt, top=7pt, bottom=7pt}
+
+%% ---------------------------------------------------------------------
+%% Physics additions
+%% ---------------------------------------------------------------------
+% Think Further section: \begin{thinkfurther}{question} ... \end{thinkfurther}
+\NewDocumentEnvironment{thinkfurther}{m}{%
+  \section[\thinkname\ — #1]{\thinkname}\begin{thinkbox}{#1}}{\end{thinkbox}}
+
+% Supplementary material: grey panel with a SUPPLEMENT tag
+\newtcolorbox{supplement}[1]{cal2base, breakable, before={\par\Needspace{6\baselineskip}\noindent},
+  colback=softgray, frame hidden, boxrule=0pt,
+  borderline west={3.5pt}{0pt}{supgray},
+  left=12pt, right=10pt, top=7pt, bottom=7pt,
+  before upper={{\sffamily\footnotesize\bfseries\color{supgray}%
+     \addfontfeature{LetterSpace=6}\EK{SUPPLEMENT}{보충 자료}}%
+     \hspace{0.6em}{\sffamily\bfseries\color{navy}#1}\par\smallskip}}
+
+% Plain panel for front matter
+\newtcolorbox{infopanel}[1][]{cal2base, breakable, colback=softblue!55, frame hidden,
+  borderline west={2pt}{0pt}{keyblue}, left=11pt, right=8pt, top=7pt, bottom=7pt, #1}
+
+% Concept heading with an English gloss (Korean edition)
+\newcommand\concept[2][]{\concepthead{#2\if\relax\detokenize{#1}\relax\else
+  \hspace{0.45em}{\mdseries\color{navy!70}\small(#1)}\fi}}
+% lecture source label under a unit title
+\newcommand\lectureref[1]{\vspace{-4mm}{\small\sffamily\color{mutedgray}%
+  \EK{Lecture reference (source label only)}{강의 자료 표기 (출처 구분용)}~·~#1}\par}
+
+% Note-taking space: fills the rest of the page with dotted writing lines
+% (only when at least 40 mm are left), then starts a new page.
+\newcommand\gpnotelines{%
+  \leaders\vbox to 8.5mm{\vfil\hbox to\linewidth{\color{gray!45}%
+    \leaders\hbox to 1.9mm{\hss\raisebox{0pt}{\scalebox{0.7}{.}}\hss}\hfill}}\vfill}
+\newcommand\notesfill{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>40mm
+    \vspace{6mm}{\noindent\sffamily\small\bfseries\color{mutedgray}\EK{Notes}{메모}}\par\nobreak
+    \gpnotelines
+  \fi
+  \clearpage}
+
+\newcommand\ud{\mathrm{d}}
+
+%% ---------------------------------------------------------------------
+%% Tables
+%% ---------------------------------------------------------------------
+\newcolumntype{L}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcolumntype{H}[1]{>{\columncolor{navy!6}\RaggedRight\sffamily\bfseries\leavevmode\color{navy}}p{#1}}
+\renewcommand{\arraystretch}{1.35}
+\newcommand{\thead}[1]{\leavevmode{\sffamily\bfseries\small\color{white}#1}}
+% a full-width row introducing one common mistake (no page break right after it)
+\newcommand{\mistake}[2]{\rowcolor{softamber}%
+  \multicolumn{3}{>{\RaggedRight\arraybackslash}p{\dimexpr\linewidth-2\tabcolsep\relax}}%
+  {\sffamily\bfseries\color{amber}#1.\enspace\color{navy}#2}\\*}
+
+%% ---------------------------------------------------------------------
+%% Table of contents (titletoc + etoc local tables)
+%% ---------------------------------------------------------------------
+\setcounter{tocdepth}{2}
+\titlecontents{chapter}[2.6em]
+  {\addvspace{7pt}\sffamily\bfseries\color{navy}}
+  {\contentslabel[\thecontentslabel]{2.6em}}
+  {\hspace*{-2.6em}}
+  {\hfill\contentspage}
+\titlecontents{section}[4.9em]
+  {\addvspace{1pt}\small}
+  {\contentslabel[\thecontentslabel]{2.3em}}
+  {\hspace*{-2.3em}}
+  {\titlerule*[0.55pc]{.}\contentspage}
+\titlecontents{subsection}[4.9em]
+  {\small\color{exteal!85!black}}
+  {}{}
+  {\titlerule*[0.55pc]{.}\contentspage}
+\newcommand{\parttoc}{%
+  \etocsettocstyle{}{}%
+  \etocstandardlines
+  \etocsettocdepth{subsection}%
+  \localtableofcontents}
+
+%% ---------------------------------------------------------------------
+%% Figures: each figure sets its own arrow tips and fonts
+%% ---------------------------------------------------------------------
+
+
+%% ---------------------------------------------------------------------
+%% Practice problems
+%% ---------------------------------------------------------------------
+\newenvironment{problemlist}{%
+  \begin{tcolorbox}[cal2base, breakable, colback=white, colframe=exteal!70,
+     boxrule=0.7pt, arc=2pt, rounded corners, left=10pt, right=10pt, top=8pt, bottom=8pt]
+  \begin{enumerate}[label={\sffamily\bfseries\color{exteal}\arabic*.}, itemsep=2.2em, leftmargin=2em]}
+  {\end{enumerate}\end{tcolorbox}}
+\newcommand{\practicesol}[2]{%
+  \par\Needspace{9\baselineskip}\vspace{8pt}%
+  \phantomsection\addcontentsline{toc}{subsection}{\protect\numberline{}\solname\texorpdfstring{~}{ }#1\texorpdfstring{\enspace·\enspace}{ · } #2}%
+  {\noindent\sffamily\bfseries\color{exteal}\solname~#1\hspace{0.5em}·\hspace{0.5em}{\color{navy}#2}\par}%
+  \nopagebreak\vspace{-2pt}{\color{exteal!45}\rule{\linewidth}{0.6pt}}\par\nopagebreak}
+
+%% ---------------------------------------------------------------------
+%% Part divider pages
+%% ---------------------------------------------------------------------
+\newcommand{\editionpart}[4]{% {I}{English Edition}{line 2}{bookmark text}
+  \clearpage
+  \refstepcounter{part}%
+  \setcounter{chapter}{0}\renewcommand{\thechapter}{\arabic{chapter}}%
+  \thispagestyle{empty}%
+  \phantomsection\addcontentsline{toc}{part}{#4}%
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[navy] (current page.north west) rectangle ([yshift=-9mm]current page.north east);
+    \fill[keyblue] ([yshift=-9mm]current page.north west) rectangle ([yshift=-10.2mm]current page.north east);
+    \begin{scope}[shift={([xshift=-52mm,yshift=72mm]current page.south east)}]
+      \foreach \k in {1,...,9} {\draw[navy!14, line width=0.6pt] (0,0) ellipse ({\k*5.2mm} and {\k*3.4mm});}
+      \foreach \a in {0,30,...,330} {\draw[-{Stealth[length=2mm]}, keyblue!35, line width=0.7pt]
+        ({cos(\a)*16mm},{sin(\a)*10.5mm}) -- ({cos(\a)*25mm},{sin(\a)*16.4mm});}
+    \end{scope}
+    \node[anchor=west, font=\sffamily\bfseries\fontsize{15}{15}\selectfont, text=keyblue]
+      at ([xshift=25mm,yshift=-95mm]current page.north west) {\addfontfeature{LetterSpace=12}PART #1};
+    \node[anchor=west, font=\sffamily\bfseries\fontsize{40}{46}\selectfont, text=navy]
+      at ([xshift=24mm,yshift=-115mm]current page.north west) {#2};
+    \draw[navy, line width=1.4pt] ([xshift=25mm,yshift=-129mm]current page.north west) -- ++(60mm,0);
+    \node[anchor=north west, text width=135mm, font=\sffamily\large, text=navy!80, align=left]
+      at ([xshift=25mm,yshift=-136mm]current page.north west) {#3};
+  \end{tikzpicture}%
+  \clearpage}
+\newcommand{\tocpage}[1]{% #1 = bookmark id
+  \def\chaptersec{}%
+  \chapter*{\contentsnamex}%
+  \pdfbookmark[0]{\contentsnamex}{#1}%
+  \markboth{\contentsnamex}{\contentsnamex}%
+  \parttoc
+  \clearpage}
+
+%% ---------------------------------------------------------------------
+%% Hyperlinks and bookmarks
+%% ---------------------------------------------------------------------
+\RequirePackage[unicode, colorlinks=true, linkcolor=navy, urlcolor=keyblue,
+  bookmarksnumbered=true, bookmarksopen=true, bookmarksopenlevel=0,
+  pdfpagemode=UseOutlines, pdfstartview=FitH]{hyperref}
+\RequirePackage{bookmark}
+\pdfstringdefDisableCommands{\def\quad{ }\def\qquad{ }\def\enspace{ }\def\,{ }\def\textbar{|}}
+\renewcommand{\theHchapter}{\Roman{part}.\arabic{chapter}}
+\renewcommand{\theHfigure}{\theHchapter.\arabic{figure}}
+\renewcommand{\theHtable}{\theHchapter.\arabic{table}}
+
+\endinput

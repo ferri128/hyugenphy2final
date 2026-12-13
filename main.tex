@@ -1,0 +1,67 @@
+%% =====================================================================
+%%  General Physics II (12426) -- Final Exam Review
+%%  Magnetism, Electromagnetic Waves & Optics
+%%  English & Korean Edition
+%%
+%%  Compile with XeLaTeX (three passes for the table of contents):
+%%      latexmk -xelatex main.tex
+%%  or  xelatex main && xelatex main && xelatex main
+%% =====================================================================
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage{gp2style}
+\hypersetup{
+  pdftitle={General Physics II -- Final Exam Review: Magnetism, Electromagnetic Waves and Optics},
+  pdfsubject={General Physics II (12426) -- English and Korean Edition},
+  pdfkeywords={general physics, electromagnetism, electromagnetic waves, optics, final review}}
+
+\graphicspath{{figures/}}
+\newcommand\fig[1]{\adjustbox{max width=\linewidth}{\input{figures/#1}}}
+
+\begin{document}
+\pagenumbering{arabic}
+\input{cover}
+
+%% =====================================================================
+%%  PART I -- ENGLISH EDITION
+%% =====================================================================
+\setlangEN
+\editionpart{I}{English Edition}%
+  {Concepts and Worked Examples\\[4pt]
+   \normalsize Magnetism, Electromagnetic Waves and Optics}%
+  {Part I · English Edition}
+\tocpage{toc-en}
+\input{en/front-method}
+\input{en/unit01}
+\input{en/unit02}
+\input{en/unit03}
+\input{en/unit04}
+\input{en/unit05}
+\input{en/unit06}
+\input{en/unit07}
+\input{en/unit08-practice}
+\input{en/review-a-formulas}
+\input{en/review-b-guide}
+\input{en/review-c-mistakes}
+
+%% =====================================================================
+%%  PART II -- KOREAN EDITION
+%% =====================================================================
+\setlangKO
+\editionpart{II}{한국어판}%
+  {일반물리학 2 --- 핵심 개념과 예제\\[4pt]
+   \normalsize 자기학, 전자기파, 광학}%
+  {Part II · 한국어판}
+\tocpage{toc-ko}
+\input{ko/front-method}
+\input{ko/unit01}
+\input{ko/unit02}
+\input{ko/unit03}
+\input{ko/unit04}
+\input{ko/unit05}
+\input{ko/unit06}
+\input{ko/unit07}
+\input{ko/unit08-practice}
+\input{ko/review-a-formulas}
+\input{ko/review-b-guide}
+\input{ko/review-c-mistakes}
+\end{document}

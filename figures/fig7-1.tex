@@ -1,0 +1,32 @@
+%% Fig 7.1 — double slit with glass over the upper slit (Example 7-1); not to scale
+\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=2.2mm]},font=\small]
+  % barrier with two slits
+  \fill[ink] (0,-2.2) rectangle (0.12,-0.88); \fill[ink] (0,-0.72) rectangle (0.12,0.72); \fill[ink] (0,0.88) rectangle (0.12,2.2);
+  % glass plate over the upper slit
+  \fill[fblue!25] (0.12,0.55) rectangle (0.42,1.05); \draw[fblue!80!black] (0.12,0.55) rectangle (0.42,1.05);
+  \node[fblue!80!black,font=\footnotesize,anchor=south west] at (0.45,1.05) {\EK{glass}{유리} $n$, $t$};
+  \draw[->,cRay!70] (-1.6,0.8) -- (-0.1,0.8); \draw[->,cRay!70] (-1.6,-0.8) -- (-0.1,-0.8);
+  \node[cRay!80!black,font=\footnotesize,anchor=east,align=center] at (-1.6,0) {\EK{normal}{수직}\\[-2pt]\EK{incidence}{입사}};
+  \node[font=\footnotesize,anchor=east] at (-0.05,1.0) {$S_1$}; \node[font=\footnotesize,anchor=east] at (-0.05,-1.0) {$S_2$};
+  % screen
+  \draw[ink,line width=1.2pt] (7.0,-2.3) -- (7.0,2.4);
+  \draw[mutedgray,densely dashed] (0.12,0) -- (7.0,0);
+  \coordinate (P) at (7.0,1.25);
+  \draw[cRay,line width=1pt] (0.42,0.8) -- (P) node[pos=0.55,above,font=\footnotesize] {$r_1$};
+  \draw[cRay,line width=1pt] (0.12,-0.8) -- (P) node[pos=0.3,below,font=\footnotesize] {$r_2$};
+  \draw[<->,navy] (-0.35,-0.8) -- (-0.35,0.8) node[midway,left,font=\footnotesize] {$d$};
+  \draw[<->,navy] (0.12,-2.55) -- (7.0,-2.55) node[midway,below,font=\footnotesize] {$L$};
+  % central fringe shift
+  \draw[->,cF,line width=1.3pt] (7.0,0) -- (7.0,1.22);
+  \node[cF,font=\footnotesize,anchor=west,align=left] at (7.05,0.55) {$y_0\simeq\dfrac{(n-1)tL}{d}$};
+  % intensity on the screen (cos^2 centred at y0)
+  \begin{scope}[shift={(9.5,0)}]
+    \draw[->,mutedgray] (0,-2.3) -- (0,2.45) node[above,font=\footnotesize] {$y$};
+    \draw[cRay,line width=1pt,domain=-2.25:2.35,samples=140,smooth,variable=\y] plot ({1.0*cos(deg(pi*(\y-1.25)/0.9))^2},\y);
+    \draw[cF,densely dashed] (0,1.25) -- (1.25,1.25) node[right,font=\scriptsize] {\EK{central}{중앙}};
+    \draw[mutedgray,densely dashed] (0,0) -- (1.1,0) node[right,font=\scriptsize] {$y=0$};
+    \draw[<->,navy] (1.45,-0.55) -- (1.45,0.35) node[midway,right,font=\scriptsize] {$\Delta y=\lambda L/d$};
+    \node[font=\scriptsize,anchor=north] at (0.5,-2.35) {$I(y)$};
+  \end{scope}
+  \node[font=\footnotesize,align=center] at (3.6,2.55) {\EK{central fringe moves toward the covered slit}{중앙 무늬는 유리판을 덮은 슬릿 쪽으로 이동}};
+\end{tikzpicture}

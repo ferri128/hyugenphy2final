@@ -1,0 +1,105 @@
+%% Unit 1 — Magnetic Forces and Magnetic Fields II
+\unit{}{Magnetic Forces and Magnetic Fields II}{Magnetic Forces and Magnetic Fields II}{}{Magnetic Forces and Magnetic Fields II}\label{en:ch1}
+\lectureref{20261030.pdf}
+
+\section{Key Concepts}
+
+\concepthead{Force on a wire}
+A charge experiences $\vec F_B=q\vec v\times\vec B$. In a segment of length $\ell$ and cross section $A$, there are $nA\ell$ carriers of charge $q$ and drift velocity $\vec v_d$. Adding their forces gives the wire law. Conventional current points along $\vec J$, opposite electron drift.
+\begin{keyformula}
+\[\vec J=nq\vec v_d,\qquad I=n|q|v_d A,\qquad \vec F_B=I\vec\ell\times\vec B.\]
+\tcblower
+Current density uniform and normal to the cross section; uniform field for the straight-wire force. $\vec\ell$ points along the conventional current.
+\end{keyformula}
+Here the current density is uniform and normal to the cross section. The straight-wire force assumes a uniform field. For a curved wire, orient $d\vec s$ along the current and integrate the external field.
+\begin{keyformula}
+\[d\vec F=I\,d\vec s\times\vec B,\qquad \vec F=I\int_a^b d\vec s\times\vec B.\]
+\tcblower
+Any wire shape; $d\vec s$ along the current; $\vec B$ is the external field.
+\end{keyformula}
+If the field is uniform, $\vec F=I(\vec r_b-\vec r_a)\times\vec B$. A closed loop in a uniform field therefore has zero net force, even though individual segments can be under stress.
+
+\concepthead{Torque and dipole energy}
+Curl your right fingers with the current. Your thumb gives the area normal $\hat n$ of a planar loop. For $N$ turns, let $\theta$ be the angle between the magnetic dipole moment and the field.
+\begin{keyformula}
+\begin{gather*}
+\vec A=A\hat n,\qquad \vec\mu=NI\vec A,\qquad \vec\tau=\vec\mu\times\vec B,\\
+\tau=\mu B\sin\theta,\qquad U=-\vec\mu\cdot\vec B=-\mu B\cos\theta.
+\end{gather*}
+\tcblower
+Planar loop in a uniform field; $\hat n$ by the right-hand rule; $\theta$ measured from $\vec B$ to $\vec\mu$; $U=0$ at $90^\circ$.
+\end{keyformula}
+Taking $U=0$ at $90^\circ$ makes alignment the energy minimum. Both parallel and antiparallel orientations have zero torque, but only the parallel one is stable under a small rotation.
+
+\concepthead{The Biot–Savart law}
+Ørsted's compass experiment showed that current produces a magnetic field. For steady current, $\hat r$ points from the source element toward the observation point. Add contributions as vectors.
+\begin{keyformula}
+\[d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec s\times\hat r}{r^2},\qquad k_m=\frac{\mu_0}{4\pi}\simeq10^{-7}\,\mathrm{T\,m/A}.\]
+\tcblower
+Steady current; $\hat r$ from the source element to the field point; sum contributions as vectors.
+\end{keyformula}
+For a straight segment a perpendicular distance $a$ away, measure $\theta_1,\theta_2$ from the current direction to the vectors from the upstream and downstream ends to the observer. The infinite-wire limit uses $0,\pi$.
+\begin{keyformula}
+\[B=\frac{\mu_0 I}{4\pi a}(\cos\theta_1-\cos\theta_2),\qquad B_\infty=\frac{\mu_0 I}{2\pi a}.\]
+\tcblower
+Straight segment, perpendicular distance $a$; angles from the current direction; $B_\infty$ for $\theta_1=0$, $\theta_2=\pi$.
+\end{keyformula}
+
+\concepthead{Parallel wires}
+For long parallel wires a distance $a$ apart, insert the field of one wire into the force law for the other. Like currents attract and opposite currents repel.
+\begin{keyformula}
+\[\frac{F}{\ell}=I_2B_1=\frac{\mu_0 I_1I_2}{2\pi a}.\]
+\tcblower
+Long straight parallel wires, separation $a$. Like currents attract; opposite currents repel.
+\end{keyformula}
+
+\section{Worked Examples}
+
+\begin{example}{1.1}{Tension in a flexible loop}[en:ex1-1]
+A flexible, inextensible loop of length $L$ rests on a frictionless plane. Its mass, bending stiffness and self-field are negligible. The current $I$ is counterclockwise as seen from above. Can a uniform field into the page hold the loop taut? Reverse the field and find the equilibrium shape and tension.
+\end{example}
+\begin{solution}
+\stp{Axes} Take $\hat x$ to the right, $\hat y$ up the page and $\hat z$ out of the page.
+
+\stp{Original field} At the rightmost point of a circle, current runs upward on the page. With the field into the page, $\hat y\times(-\hat z)=-\hat x$. The force points inward, as does the resultant tension. A perfectly flexible wire cannot supply the required compression, so there is no taut circular equilibrium under the original conditions (Figure~\ref{en:fig1-1}a).
+
+\stp{Reversed field} Reverse the field to point out of the page. Each element now feels an outward load $IB$ per unit length. With no tangential load, $T$ is constant. Let the tangent turn by $d\theta$ along an arc $ds$ of local radius $R$.
+\[dF_B=IB\,ds=IBR\,d\theta,\qquad F_{\rm in}=2T\sin(d\theta/2)\simeq T\,d\theta.\]
+\stp{Result} Balance gives $T=IBR$. Since $T$ is constant, so is $R$. The simple closed loop is a circle.
+\[R=\frac{L}{2\pi},\qquad \boxed{T=\frac{IBL}{2\pi}}.\]
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig1-1}
+\caption{Right end of the counterclockwise loop. Read the directions: the tension resultant always points inward, so only the outward magnetic force of panel (b) can balance it.}\label{en:fig1-1}
+\end{figure}
+
+\begin{example}{1.2}{Vertical stability of a suspended wire}[en:ex1-2]
+In cross section, fixed wires at $(\pm d,0)$ carry $I_2$ into the page. A third parallel wire at $(0,y)$ carries $I_1$ out of the page and has mass per length $\lambda$. Under gravity $g$, find the equilibrium heights, the minimum current product and the period of small vertical oscillations at $y_0=\sqrt3d$. Restrict the motion to the vertical bisector.
+\end{example}
+\begin{solution}
+\stp{Law} Each lower wire repels the upper one with force per length $f=\mu_0 I_1I_2/(2\pi r)$, where $r=\sqrt{d^2+y^2}$. Horizontal components cancel. Set $K=\mu_0 I_1I_2/\pi$.
+\[f_y=2f\frac yr=\frac{Ky}{d^2+y^2},\qquad f_y(y_0)=\lambda g.\]
+\stp{Equilibria} Solving the quadratic $\lambda g y^2-Ky+\lambda g d^2=0$ gives
+\[y_\pm=\frac{K\pm\sqrt{K^2-4\lambda^2g^2d^2}}{2\lambda g},\qquad (I_1I_2)_{\min}=\frac{2\pi d\lambda g}{\mu_0}.\]
+The threshold occurs at $y=d$, where $y/(d^2+y^2)$ reaches $1/(2d)$. A small displacement $\eta$ obeys $\lambda\ddot\eta=f_y'(y_0)\eta$.
+\[f_y'(y)=K\frac{d^2-y^2}{(d^2+y^2)^2},\qquad f_y'(y_0)<0\iff y_0>d.\]
+\stp{Stability} Only the upper branch restores vertical displacements. At the threshold the linear restoring term vanishes. A downward displacement then leads to further descent (Figure~\ref{en:fig1-2}).
+
+\stp{Period} At $y_0=\sqrt3d$, substitute $K=4\lambda gd/\sqrt3$. Below, $T$ is the oscillation period, not a tension.
+\begin{align*}
+f_y'(\sqrt3d)&=-\frac{\lambda g}{2\sqrt3d},\\
+\omega^2&=\frac{g}{2\sqrt3d},\\
+\Aboxed{T&=2\pi\sqrt{\frac{2\sqrt3d}{g}}}.
+\end{align*}
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig1-2}
+\caption{(a) Forces on the upper wire. (b) The upward magnetic force per length meets the weight $\lambda g$ twice; the arrows show the net vertical force, which pushes the wire back toward $y_+$ but away from $y_-$.}\label{en:fig1-2}
+\end{figure}
+
+\begin{thinkfurther}{Does vertical stability imply full stability?}
+Move the upper wire a small distance $x$ sideways. Adding horizontal force components gives $f_x\simeq K(y_0^2-d^2)x/(d^2+y_0^2)^2$. On the vertically stable branch this pushes the wire farther sideways. The constraint in Example~1.2 matters.
+\end{thinkfurther}
+\notesfill

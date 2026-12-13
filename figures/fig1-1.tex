@@ -1,0 +1,42 @@
+%% Fig 1.1 — right end of a counterclockwise flexible loop (Example 1-1)
+\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=2.6mm]},font=\small]
+\foreach \panel/\sx/\into in {a/0/1,b/7.4/0}{
+\begin{scope}[xshift=\sx cm]
+  % background field symbols
+  \foreach \i in {-2.4,-1.2,...,1.3}{\foreach \j in {-1.8,-0.6,...,2.0}{
+    \pgfmathsetmacro\gpskip{(abs(\i)<1.5 && abs(\j)<1.0) ? 1 : 0}\ifdim\gpskip pt<0.5pt
+    \ifnum\into=1 \node[cB!70,inner sep=0pt] at (\i,\j) {$\otimes$};
+    \else \node[cB!70,inner sep=0pt] at (\i,\j) {$\odot$}; \fi\fi}}
+  % loop arc: centre (-3.4,0), radius 3.4 -> rightmost point at (0,0)
+  \draw[line width=1.1pt,ink] ({-3.4+3.4*cos(-52)},{3.4*sin(-52)}) arc[start angle=-52,end angle=52,radius=3.4];
+  % highlighted element between -20 and +20 deg
+  \draw[line width=2.6pt,cI] ({-3.4+3.4*cos(-20)},{3.4*sin(-20)}) arc[start angle=-20,end angle=20,radius=3.4];
+  \draw[->,cI,line width=1.2pt] (0.3,0.05) -- (0.3,0.85) node[right,inner sep=1pt] {$I$};
+  % tensions along the tangents at the ends of the element
+  \coordinate (U) at ({-3.4+3.4*cos(20)},{3.4*sin(20)});
+  \coordinate (D) at ({-3.4+3.4*cos(-20)},{3.4*sin(-20)});
+  \draw[->,cT,line width=1.1pt] (U) -- ++({-1.25*sin(20)},{1.25*cos(20)}) node[left,inner sep=1pt] {$T$};
+  \draw[->,cT,line width=1.1pt] (D) -- ++({-1.25*sin(20)},{-1.25*cos(20)}) node[left,inner sep=1pt] {$T$};
+  % resultant tension (inward)
+  \draw[->,cT,line width=1.1pt,densely dashed] (-0.12,0.32) -- (-1.12,0.32) node[left,inner sep=1pt] {$\Sigma T$};
+  % magnetic force
+  \ifnum\into=1
+    \draw[->,cF,line width=1.5pt] (-0.12,-0.32) -- (-1.12,-0.32) node[left,inner sep=1pt] {$d\vec F_B$};
+  \else
+    \draw[->,cF,line width=1.5pt] (0.12,-0.32) -- (1.22,-0.32) node[right,inner sep=1pt] {$d\vec F_B$};
+  \fi
+  % axes
+  \draw[->,mutedgray] (-2.7,-2.35) -- (-1.9,-2.35) node[right,inner sep=1pt] {$x$};
+  \draw[->,mutedgray] (-2.7,-2.35) -- (-2.7,-1.55) node[above,inner sep=1pt] {$y$};
+  % caption line
+  \ifnum\into=1
+   \node[align=center,font=\footnotesize] at (-0.6,-3.15)
+    {\textbf{(a)} $\vec B$ \EK{into the page}{종이 안쪽} $(\otimes)$\\
+     \EK{$d\vec F_B$ inward and $\Sigma T$ inward: no balance}{$d\vec F_B$도 안쪽, $\Sigma T$도 안쪽: 평형 불가}};
+  \else
+   \node[align=center,font=\footnotesize] at (-0.6,-3.15)
+    {\textbf{(b)} $\vec B$ \EK{out of the page}{종이 바깥쪽} $(\odot)$\\
+     \EK{$d\vec F_B$ outward balances $\Sigma T$ inward}{바깥쪽 $d\vec F_B$가 안쪽 $\Sigma T$와 평형}};
+  \fi
+\end{scope}}
+\end{tikzpicture}

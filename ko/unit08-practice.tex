@@ -1,0 +1,37 @@
+%% 8 — 자가 점검 문제와 풀이
+\unit{자가 점검}{자가 점검 문제와 풀이}{자가 점검 문제와 풀이}{}{자가 점검 문제와 풀이}\label{ko:ch8}
+
+계산 전에 먼저 방향이나 변화 추세를 예측하자. 수치 답에는 단위를 쓰고 앞의 안내(\hyperref[ko:conv]{기호와 단위})에 제시한 근삿값을 사용하자.
+
+\begin{problemlist}
+\item 길이 20\,cm인 직선 도선에 오른쪽으로 3.0\,A가 흐르고 0.50\,T의 자기장은 종이 안쪽을 향한다. 자기력의 크기와 방향을 구하라.
+\item 50회 감은 코일의 한 바퀴 넓이는 $20\,\mathrm{cm^2}$이고 저항은 $4.0\,\Omega$이다. 종이 바깥쪽 자기장이 0.10초 동안 0.60\,T에서 0.20\,T로 일정하게 줄어든다. 인덕턴스를 무시할 때 유도 전류의 크기와 방향을 구하라.
+\item $0.20\,\mathrm H$ 인덕터와 $10\,\Omega$ 저항을 직렬로 연결하고 전류가 0일 때 12\,V 직류 전원을 켰다. 한 시간 상수 뒤 전류와 저장 에너지를 구하라.
+\item 진공 속 사인 평면파의 전기장 최댓값이 $300\,\mathrm{V/m}$이다. 자기장 최댓값, 평균 세기, 완전 반사 거울에 수직 입사할 때의 복사압을 구하라.
+\item 진공 파장 600\,nm인 빛이 공기에서 굴절률 $4/3$인 물로 법선과 $30^\circ$를 이루며 입사한다. 굴절각과 물속 파장을 구하라. 별도의 수중 장치에서 같은 빛을 $d=0.30\,\mathrm{mm}$, $L=2.0\,\mathrm m$인 이중 슬릿에 수직 입사시킨다. 무늬 간격을 구하라.
+\end{problemlist}
+{\color{mutedgray}\small 아래는 풀이 공간이다. 정답과 풀이는 다음 쪽부터 시작한다.}
+\notesfill
+
+\section{정답과 풀이}
+
+\practicesol{1}{자기력}
+전류와 자기장은 수직이다. 오른쪽 방향과 종이 안쪽 방향을 순서대로 외적하면 종이 위쪽이다: $\hat x\times(-\hat z)=+\hat y$.
+\[F=I\ell B=(3.0\,\mathrm A)(0.20\,\mathrm m)(0.50\,\mathrm T)=0.30\,\mathrm N\quad\text{\small(종이 위쪽)}.\]
+
+\practicesol{2}{자기 선속의 변화}
+약해지는 자기장을 보완하려면 유도 자기장이 종이 바깥쪽을 향해야 한다. 전류는 반시계 방향이다. 넓이는 $1\,\mathrm{cm^2}=10^{-4}\,\mathrm{m^2}$로 환산한다.
+\[|\mathcal E|=50(2.0\times10^{-3}\,\mathrm{m^2})\frac{0.40\,\mathrm T}{0.10\,\mathrm s}=0.40\,\mathrm V,\qquad I=\frac{0.40\,\mathrm V}{4.0\,\Omega}=0.10\,\mathrm A.\]
+
+\practicesol{3}{첫 시간 상수}
+최종 전류는 $1.2\,\mathrm A$이다. $\tau=L/R=0.020\,\mathrm s$에서 전류는 최종값의 약 63.2\,\%에 도달한다. 에너지 비율은 전류 비율의 제곱이다.
+\[I(\tau)=1.2(1-e^{-1})\,\mathrm A\simeq0.759\,\mathrm A,\qquad U_B=\tfrac12LI^2\simeq0.0575\,\mathrm J.\]
+
+\practicesol{4}{장의 진폭과 복사압}
+먼저 장의 제곱을 시간 평균한 다음 반사에 따른 운동량 반전을 반영한다.
+\[B_0=\frac{E_0}c=1.00\,\mu\mathrm T,\qquad I=\frac{E_0^2}{2\mu_0c}\simeq119\,\mathrm{W/m^2},\qquad P=\frac{2I}{c}\simeq7.96\times10^{-7}\,\mathrm{Pa}.\]
+
+\practicesol{5}{굴절과 무늬 간격}
+스넬의 법칙에서 $\sin\theta_2=3/8$이므로 $\theta_2\simeq22.0^\circ$이다. 진동수는 유지된다. 짧아진 파장을 무늬 간격 식에 한 번만 반영한다.
+\[\lambda_w=\frac{600\,\mathrm{nm}}{4/3}=450\,\mathrm{nm},\qquad \Delta y\simeq\frac{\lambda_w L}{d}=3.0\,\mathrm{mm}.\]
+\notesfill
