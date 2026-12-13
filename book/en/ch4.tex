@@ -1,0 +1,87 @@
+%% Unit 4 — Electromagnetic Waves I
+\chapter{Electromagnetic Waves I}\label{en:ch4}
+\lectureref{20261120.pdf}
+
+\section{Key Concepts}
+
+\subsection*{Displacement current and Maxwell's equations}
+A surface cutting the charging wire carries conduction current. A surface spanning the same loop but passing through the capacitor gap carries displacement current $I_d=\epsilon_0\,d\Phi_E/dt$. The sum gives a consistent circulation for either choice.
+
+For a closed surface $\Sigma$ and a fixed open surface $S$ with oriented boundary $C$, the two Gauss laws, Faraday's law and the Ampère–Maxwell law in vacuum are
+\begin{keyformulaw}
+\begin{alignat*}{2}
+\oiint_\Sigma\vec E\cdot d\vec A&=\frac{q_{\rm enc}}{\epsilon_0}, &\qquad \oiint_\Sigma\vec B\cdot d\vec A&=0,\\
+\oint_C\vec E\cdot d\vec s&=-\frac{d\Phi_B}{dt}, &\qquad \oint_C\vec B\cdot d\vec s&=\mu_0(I_c+I_d).
+\end{alignat*}
+\tcblower
+Vacuum; $\Sigma$ closed; $S$ fixed and open with boundary $C$ oriented by the right-hand rule; $I_d=\epsilon_0\,d\Phi_E/dt$.
+\end{keyformulaw}
+The two fluxes in the circulation laws use $S$, with $\Phi_E=\iint_S\vec E\cdot d\vec A$ and $\Phi_B=\iint_S\vec B\cdot d\vec A$. Zero net magnetic flux expresses the absence of magnetic monopoles. Fields act on a particle via the Lorentz force $\vec F=q(\vec E+\vec v\times\vec B)$.
+
+\subsection*{Plane waves in vacuum}
+For propagation along $+x$, choose $\vec E=E\hat y$ and $\vec B=B\hat z$. In a source-free region, differentiate the first equation in $x$ and use the second to eliminate $B$. Interchanging the roles yields the magnetic wave equation.
+\[\partial_x E=-\partial_t B,\qquad \partial_x B=-\mu_0\epsilon_0\partial_t E.\]
+\begin{keyformula}
+\[\partial_x^2 F=\mu_0\epsilon_0\partial_t^2 F\quad(F=E,B),\qquad c=\frac1{\sqrt{\mu_0\epsilon_0}}.\]
+\tcblower
+Source-free vacuum; fields depend only on $x$ and $t$; $\vec E\parallel\hat y$, $\vec B\parallel\hat z$.
+\end{keyformula}
+A traveling sinusoid has in-phase fields. Their cross product $\vec E\times\vec B$ points along the propagation direction.
+\begin{keyformula}
+\begin{gather*}
+E=E_0\cos(kx-\omega t),\qquad B=B_0\cos(kx-\omega t),\\
+k=\frac{2\pi}{\lambda},\quad\omega=2\pi f,\quad c=\frac{\omega}k=\lambda f,\quad E_0=cB_0.
+\end{gather*}
+\tcblower
+Traveling sinusoidal plane wave in vacuum along $+x$; same phase for $E$ and $B$.
+\end{keyformula}
+\begin{figure}[!htb]
+\centering\fig{fig4-1}
+\caption{A plane wave travelling along $+x$. Read the right-hand triad: $\vec E$ along $\hat y$, $\vec B$ along $\hat z$, and $\vec E\times\vec B$ along $\hat x$; both fields reach their maxima at the same place and time.}\label{en:fig4-1}
+\end{figure}
+
+\subsection*{Longitudinal Doppler shift}
+Take $v>0$ for approach and $v<0$ for recession along the line of sight. The received frequency increases for approach and decreases for recession.
+\begin{keyformula}
+\[f'=Df,\qquad D=\sqrt{\frac{c+v}{c-v}},\qquad |v|<c.\]
+\tcblower
+Relative motion along the line of sight; $v>0$ approaching, $v<0$ receding.
+\end{keyformula}
+
+\section{Advanced Worked Examples}
+
+\begin{example}{4-1}{Field between charging capacitor plates}[en:ex4-1]
+Circular plates of radius $R$ and separation $d\ll R$ charge at constant current $I$. Ignore fringing and assume axial symmetry. Find $B(r)$ in the gap plane and its peak for $R=0.10\,\mathrm m$ and $\dot E=1.0\times10^{12}\,\mathrm{V/(m\,s)}$.
+\end{example}
+\begin{solution}
+\stp{Flux} There is no conduction current in the gap. With $E=q/(\epsilon_0\pi R^2)$, the flux is $E\pi r^2$ inside the rim and $E\pi R^2$ beyond it. Differentiate and use $\dot q=I$.
+\[I_d=I\min(r^2/R^2,1),\qquad 2\pi rB=\mu_0 I_d.\]
+\stp{Field}
+\[B(r)=\frac{\mu_0 I}{2\pi}\begin{cases}r/R^2 & r\le R,\\[2pt]
+1/r & r>R.\end{cases}\]
+\stp{Peak} The two branches meet at the maximum. Substitute $I=\epsilon_0\pi R^2\dot E$.
+\begin{align*}
+B_{\max}=B(R)&=\frac{R\dot E}{2c^2}=\frac{(0.10\,\mathrm m)(1.0\times10^{12}\,\mathrm{V/(m\,s)})}{2(3.00\times10^8\,\mathrm{m/s})^2}\\
+&\simeq\boxed{5.56\times10^{-7}\,\mathrm T}.
+\end{align*}
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig4-2}
+\caption{Field in the gap of a charging capacitor. Read the profile: $B$ rises linearly to its maximum exactly at the plate radius and then falls as $1/r$, with no jump.}\label{en:fig4-2}
+\end{figure}
+
+\begin{example}{4-2}{Light reflected by an approaching mirror}[en:ex4-2]
+A stationary source sends light of frequency $f_0$ normally onto a mirror approaching at speed $v$. Find the returning frequency at the source and the shift for $v\ll c$.
+\end{example}
+\begin{solution}
+\stp{Two shifts} The mirror receives $f'=Df_0$. Reflection preserves frequency in the mirror frame. On the return trip the mirror acts as an approaching source, giving a second factor $D$.
+\[f''=Df'=D^2f_0=\frac{c+v}{c-v}f_0.\]
+\stp{Approximation} Using $1/(1-v/c)\simeq1+v/c$ and discarding second-order terms gives
+\[f''\simeq(1+2v/c)f_0,\qquad \boxed{\Delta f\simeq 2vf_0/c}.\]
+\end{solution}
+
+\begin{thinkfurther}{How can the field outside the plate radius be nonzero?}
+The local displacement current density vanishes outside the ideal disk, yet a larger loop encloses the entire changing flux. Its circulation stays constant as its circumference grows. Thus $B$ falls as $1/r$.
+\end{thinkfurther}
+\notesfill

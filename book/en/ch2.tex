@@ -1,0 +1,80 @@
+%% Unit 2 — Ampère's Law and Electromagnetic Induction
+\chapter{Ampère's Law and Electromagnetic Induction}\label{en:ch2}
+\lectureref{20261106.pdf}
+
+\section{Key Concepts}
+
+\subsection*{Ampère's law and symmetry}
+For steady currents orient the surface normal by curling your right fingers around the integration path. Count currents piercing the surface with signs. Symmetry determines whether $B$ can be factored out.
+\begin{keyformula}
+\[\oint_C\vec B\cdot d\vec s=\mu_0 I_{\rm enc}.\]
+\tcblower
+Steady currents; surface normal from the path by the right-hand rule; $I_{\rm enc}$ counted with signs. Useful only when symmetry lets $B$ come out of the integral.
+\end{keyformula}
+For a long solid wire of radius $R$ carrying uniform current density, the enclosed fraction inside is $r^2/R^2$. Use a coaxial circle.
+\begin{keyformula}
+\[B(r)=\frac{\mu_0 I}{2\pi}\begin{cases}r/R^2 & r<R,\\[2pt]
+1/r & r\ge R.\end{cases}\]
+\tcblower
+Long straight wire, uniform current density, coaxial circular path of radius $r$.
+\end{keyformula}
+Inside an ideal toroid of $N$ turns, $B=\mu_0 NI/(2\pi r)$ at radius $r$ from the symmetry axis. In the central hole and beyond the windings the ideal field vanishes. A long air-core solenoid has $B\simeq\mu_0 nI$ well inside and negligible exterior field, where $n=N/\ell$.
+
+\subsection*{Flux and Faraday's law}
+Flux is measured per turn. For a planar loop in a uniform field, measure $\theta$ from the area normal. Each of $N$ identical turns links the same flux.
+\begin{keyformula}
+\[\Phi_B=\int_S\vec B\cdot d\vec A=BA\cos\theta,\qquad \mathcal E=-N\frac{d\Phi_B}{dt}.\]
+\tcblower
+$BA\cos\theta$: planar loop, uniform field, $\theta$ from the area normal. $\Phi_B$ is per turn; all $N$ turns link the same flux. The sign of $\mathcal E$ refers to the positive loop direction fixed by $\hat n$.
+\end{keyformula}
+
+\subsection*{Motional emf and the AC generator}
+The motional contribution is $\int(\vec v\times\vec B)\cdot d\vec s$. For an open rod parallel to $\vec v\times\vec B$ with $\vec v\perp\vec B$, charge separation continues until $eE=evB$. Thus $|\Delta V|=E\ell=B\ell v$. For rotation about one end with the field normal to the rotation plane, $v=\omega r$.
+\begin{keyformula}
+\[|\mathcal E|=\int_0^\ell B\omega r\,dr=\tfrac12B\omega\ell^2.\]
+\tcblower
+Rod of length $\ell$ rotating about one end at angular speed $\omega$; uniform $\vec B$ normal to the rotation plane.
+\end{keyformula}
+For a rotating coil whose normal starts parallel to the field, $\Phi_B=BA\cos\omega t$. Differentiation gives $\mathcal E=NBA\omega\sin\omega t$. The emf peaks as the flux passes through zero.
+
+\section{Advanced Worked Examples}
+
+\begin{example}{2-1}{A cylindrical cavity in a wire}[en:ex2-1]
+A long conductor of radius $R$ has a parallel cylindrical cavity of radius $a$ offset by $\vec d$ from its axis, with $a+|\vec d|<R$. The remaining conductor carries uniform $\vec J$ out of the page. Show that the cavity field is uniform and find its direction.
+\end{example}
+\begin{solution}
+\stp{Superposition} Superpose a full cylinder carrying $\vec J$ and a smaller cylinder carrying $-\vec J$. Inside either cylinder, $B(2\pi r)=\mu_0J\pi r^2$, so $\vec B=\mu_0\vec J\times\vec r/2$ using its own axis and current density.
+
+\stp{Geometry} For any point in the cavity, $\vec r_1=\vec d+\vec r_2$ measured from the two axes (Figure~\ref{en:fig2-1}). The position dependence cancels.
+\[\vec B_P=\frac{\mu_0}{2}\vec J\times\vec r_1-\frac{\mu_0}{2}\vec J\times\vec r_2=\frac{\mu_0}{2}\vec J\times(\vec r_1-\vec r_2)=\boxed{\frac{\mu_0}{2}\vec J\times\vec d}.\]
+\stp{Direction} The magnitude is $\mu_0 Jd/2$. A rightward offset gives an upward field ($\hat z\times\hat x=\hat y$). A centered cavity gives zero.
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig2-1}
+\caption{Cavity geometry. Read $\vec r_1-\vec r_2=\vec d$: the field in the cavity depends only on the offset of the two axes, so it is uniform and perpendicular to $\vec d$.}\label{en:fig2-1}
+\end{figure}
+
+\begin{example}{2-2}{A rod sliding down inclined rails}[en:ex2-2]
+Frictionless rails, separated by $\ell$ on an incline of angle $\theta$, are joined at the top by a resistor $R$. A conducting rod of mass $m$ spans the rails horizontally. Release it from rest in a uniform vertically upward field $B$. Neglect other resistance and inductance. Find the speed, terminal speed and heat after sliding a distance $s$.
+\end{example}
+\begin{solution}
+\stp{Flux} Only $B_\perp=B\cos\theta$ contributes to the flux. The swept area per second is $\ell v$. The magnetic force is horizontal, and its uphill projection opposes motion (Figure~\ref{en:fig2-2}).
+\[|\mathcal E|=B\ell v\cos\theta,\qquad I=\frac{|\mathcal E|}{R}.\]
+\[F_\parallel=I\ell B\cos\theta=kv,\qquad k=\frac{B^2\ell^2\cos^2\theta}{R}.\]
+\stp{Newton's law} Take downhill as positive. Set acceleration to zero for terminal speed, then separate variables.
+\[m\dot v=mg\sin\theta-kv,\qquad v_T=\frac{mg\sin\theta}{k},\qquad \tau=\frac{m}{k}.\]
+\[\int_0^v\frac{dv'}{v_T-v'}=\frac{t}{\tau},\qquad \boxed{v(t)=v_T(1-e^{-t/\tau})}.\]
+\stp{Energy} The lost gravitational energy becomes kinetic energy and heat. The instantaneous check is $F_\parallel v=I^2R$.
+\[\boxed{Q=mgs\sin\theta-\tfrac12mv^2}.\]
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig2-2}
+\caption{Side view of the incline. Distinguish the vertical $\vec B$ from its normal component $B\cos\theta$ (flux), and the horizontal force $\vec F_B$ from its component $F_\parallel$ along the rails (drag).}\label{en:fig2-2}
+\end{figure}
+
+\begin{thinkfurther}{Why does the drag contain two cosines?}
+One projection determines the emf and another determines the force along the rails. As the rails become vertical, the flux change vanishes. At exactly $90^\circ$ the model predicts free fall and no finite terminal speed.
+\end{thinkfurther}
+\notesfill

@@ -1,0 +1,235 @@
+%% gp2review.sty — layout and box styles for the General Physics II final review
+%% Engine: XeLaTeX (fontspec + unicode-math + kotex/xetexko)
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{gp2review}[2026/12/13 GP2 final review style]
+
+%% ---------------------------------------------------------------- page
+\RequirePackage[a4paper,top=25mm,bottom=24mm,left=22mm,right=22mm,
+  headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+
+%% ---------------------------------------------------------------- math & fonts
+\RequirePackage{amsmath}
+\RequirePackage{mathtools}
+\RequirePackage[math-style=TeX,bold-style=TeX]{unicode-math}
+\setmainfont{LibertinusSerif}[Extension=.otf,UprightFont=*-Regular,
+  BoldFont=*-Semibold,ItalicFont=*-Italic,BoldItalicFont=*-SemiboldItalic]
+\setsansfont{LibertinusSans}[Extension=.otf,UprightFont=*-Regular,
+  BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-Bold]
+\setmathfont{LibertinusMath-Regular.otf}
+%% Korean (xetexko).  Noto Serif CJK KR is face 1 of the Noto CJK collections.
+\RequirePackage{kotex}
+\providecommand\gpCJKpath{/usr/share/fonts/opentype/noto/}
+\setmainhangulfont{NotoSerifCJK}[Path=\gpCJKpath,Extension=.ttc,
+  UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Regular,BoldItalicFont=*-Bold,
+  UprightFeatures={FontIndex=1},BoldFeatures={FontIndex=1},
+  ItalicFeatures={FontIndex=1},BoldItalicFeatures={FontIndex=1}]
+\setsanshangulfont{NotoSansCJK}[Path=\gpCJKpath,Extension=.ttc,
+  UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Regular,BoldItalicFont=*-Bold,
+  UprightFeatures={FontIndex=1},BoldFeatures={FontIndex=1},
+  ItalicFeatures={FontIndex=1},BoldItalicFeatures={FontIndex=1}]
+
+%% ---------------------------------------------------------------- packages
+\RequirePackage[table]{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,decorations.pathmorphing,
+  decorations.markings,patterns,shapes.geometric,shapes.misc,backgrounds,fit,3d}
+\RequirePackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{titlesec}
+\RequirePackage{fancyhdr}
+\RequirePackage{etoc}
+\RequirePackage{enumitem}
+\RequirePackage{tabularx,array,booktabs,xltabular}
+\RequirePackage{caption}
+\RequirePackage[section]{placeins}
+\RequirePackage{needspace}
+\RequirePackage{multicol}
+\RequirePackage{ragged2e}
+
+%% ---------------------------------------------------------------- colours
+\definecolor{navy}{HTML}{17365D}
+\definecolor{fblue}{HTML}{2563EB}
+\definecolor{exteal}{HTML}{0F766E}
+\definecolor{camber}{HTML}{B45309}
+\definecolor{tpurple}{HTML}{6D28D9}
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{softgray}{HTML}{6B7280}
+\definecolor{supgray}{HTML}{4B5563}
+%% figure palette (physics quantities)
+\definecolor{cI}{HTML}{B91C1C}   % current
+\definecolor{cB}{HTML}{2563EB}   % magnetic field
+\definecolor{cF}{HTML}{0F766E}   % force
+\definecolor{cE}{HTML}{C2410C}   % electric field
+\definecolor{cT}{HTML}{6D28D9}   % tension / secondary
+\definecolor{cRay}{HTML}{B45309} % light rays
+
+%% ---------------------------------------------------------------- language switch
+\newif\ifKO \KOfalse
+\newcommand\EK[2]{\ifKO#2\else#1\fi}
+\newcommand\partfooter{}
+\newcommand\chaplabelword{\EK{UNIT}{단원}}
+
+%% ---------------------------------------------------------------- spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em plus 0.2em minus 0.1em}
+\linespread{1.12}
+\setlist{itemsep=0.25em,topsep=0.3em}
+\allowdisplaybreaks[2]
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+
+%% ---------------------------------------------------------------- headings
+\titleclass{\part}{top}
+\titleformat{\part}[display]{\sffamily\color{navy}}%
+  {\large\bfseries\MakeUppercase{\partname}~\thepart}{2pt}%
+  {\fontsize{26}{30}\selectfont\bfseries}[\vspace{3pt}{\color{navy}\titlerule[1.6pt]}]
+\titlespacing*{\part}{0pt}{0pt}{10pt}
+\renewcommand\partname{Part}
+
+\titleformat{\chapter}[display]{\sffamily\color{navy}}%
+  {\normalsize\bfseries\chaplabelword~\thechapter}{1pt}%
+  {\LARGE\bfseries}[\vspace{2pt}{\color{navy}\titlerule[1.2pt]}]
+\titleformat{name=\chapter,numberless}[display]{\sffamily\color{navy}}%
+  {}{0pt}{\LARGE\bfseries}[\vspace{2pt}{\color{navy}\titlerule[1.2pt]}]
+\titlespacing*{\chapter}{0pt}{-6pt}{12pt}
+
+\titleformat{\section}{\sffamily\large\bfseries\color{navy}}{\thesection}{0.6em}{}%
+  [\vspace{-4pt}{\color{navy!35}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{14pt plus 4pt minus 2pt}{6pt}
+\titleformat{\subsection}{\sffamily\normalsize\bfseries\color{navy}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{11pt plus 3pt minus 2pt}{2pt}
+\setcounter{secnumdepth}{1}
+\setcounter{tocdepth}{2}
+
+%% English subtitle under a Korean chapter title
+\newcommand\chapsub[1]{\vspace{-8pt}{\sffamily\color{navy!70}\large #1}\par\vspace{4pt}}
+%% concept heading with optional English gloss (Korean edition)
+\newcommand\concept[2][]{\subsection*{#2\if\relax\detokenize{#1}\relax\else
+  \hspace{0.45em}{\mdseries\color{navy!70}\small(#1)}\fi}}
+\newcommand\lectureref[1]{{\small\sffamily\color{softgray}%
+  \EK{Lecture reference (source label only)}{강의 자료 표기 (출처 구분용)}~·~#1}\par}
+
+%% hyperref anchors that stay unique across the two parts
+\AtBeginDocument{%
+  \renewcommand\theHchapter{\Roman{part}.\arabic{chapter}}%
+  \renewcommand\theHsection{\theHchapter.\arabic{section}}%
+  \renewcommand\theHfigure{\theHchapter.\arabic{figure}}%
+  \renewcommand\theHtable{\theHchapter.\arabic{table}}}
+
+%% ---------------------------------------------------------------- header / footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand\chaptermark[1]{\markboth{#1}{#1}}
+\fancyhead[L]{\small\sffamily\color{navy}General Physics II · 12426}
+\fancyhead[R]{\small\sffamily\color{navy}\nouppercase{\leftmark}}
+\fancyfoot[L]{\small\sffamily\color{softgray}\partfooter}
+\fancyfoot[R]{\small\sffamily\bfseries\color{navy}\thepage}
+\renewcommand\headrulewidth{0.4pt}
+\renewcommand\headrule{{\color{navy!40}\hrule height\headrulewidth width\headwidth}}
+\renewcommand\footrulewidth{0pt}
+\fancypagestyle{plain}{\fancyhf{}%
+  \fancyfoot[L]{\small\sffamily\color{softgray}\partfooter}%
+  \fancyfoot[R]{\small\sffamily\bfseries\color{navy}\thepage}%
+  \renewcommand\headrulewidth{0pt}\renewcommand\headrule{}}
+
+%% ---------------------------------------------------------------- captions
+\captionsetup{font={small},labelfont={bf,sf,color=navy},labelsep=period,
+  justification=justified,singlelinecheck=true,skip=6pt,width=0.94\linewidth}
+\renewcommand\figurename{\EK{Figure}{그림}}
+\renewcommand\tablename{\EK{Table}{표}}
+
+%% ---------------------------------------------------------------- boxes
+\tcbset{gpbase/.style={enhanced,breakable=false,boxrule=0.6pt,arc=1.2mm,
+  left=2.6mm,right=2.6mm,top=1.6mm,bottom=1.6mm,fonttitle=\sffamily\bfseries\small,
+  before skip=8pt,after skip=8pt}}
+
+%% Key formula: formula on the left, conditions on the right
+\newtcolorbox{keyformula}[1][]{gpbase,sidebyside,sidebyside align=center seam,
+  lefthand ratio=0.62,sidebyside gap=4mm,colback=fblue!4,colframe=fblue,
+  borderline west={2.6pt}{0pt}{fblue},segmentation style={dashed,fblue!60,line width=0.5pt},
+  fontlower=\small\RaggedRight,
+  before lower={{\sffamily\bfseries\color{fblue}\EK{When it holds}{적용 조건}}\par\smallskip},
+  #1}
+%% Key formula, stacked (for wide formulas)
+\newtcolorbox{keyformulaw}[1][]{gpbase,colback=fblue!4,colframe=fblue,
+  borderline west={2.6pt}{0pt}{fblue},segmentation style={dashed,fblue!60,line width=0.5pt},
+  fontlower=\small,
+  before lower={{\sffamily\bfseries\color{fblue}\EK{When it holds}{적용 조건}:}\ },
+  #1}
+
+%% Example statement (full frame + title bar) and solution (left rule only)
+\newcounter{gpexample}
+\newtcolorbox{exbox}[2]{gpbase,colback=exteal!5,colframe=exteal,coltitle=white,
+  title={\EK{Example}{예제}~#1\ \textbf{·}\ #2},attach boxed title to top left={xshift=2mm,yshift=-2mm},
+  boxed title style={colback=exteal,boxrule=0pt,arc=0.8mm},top=3.2mm}
+\NewDocumentEnvironment{example}{m m o}{%
+  \Needspace{9\baselineskip}%
+  \phantomsection\addcontentsline{toc}{subsection}{\EK{Example}{예제}~#1\quad #2}%
+  \IfValueT{#3}{\label{#3}}%
+  \begin{exbox}{#1}{#2}{\sffamily\bfseries\small\color{exteal}\EK{Problem}{문제}}\par}%
+  {\end{exbox}}
+\newtcolorbox{solutionbox}{enhanced,breakable,boxrule=0pt,frame hidden,colback=white,
+  borderline west={1.8pt}{0pt}{exteal},left=4mm,right=0mm,top=1mm,bottom=1mm,
+  before skip=4pt,after skip=10pt,
+  before upper={{\sffamily\bfseries\color{exteal}\EK{Solution}{풀이}}\par\nobreak}}
+\newenvironment{solution}{\Needspace{8\baselineskip}\begin{solutionbox}}{\end{solutionbox}}
+%% step tag at the start of a solution paragraph
+\newcommand\stp[1]{{\sffamily\scriptsize\bfseries\color{exteal}%
+  \tcbox[on line,colback=exteal!10,colframe=exteal!60,boxrule=0.4pt,arc=0.6mm,
+   left=0.6mm,right=0.6mm,top=0.2mm,bottom=0.2mm,boxsep=0.4mm]{#1}}\ }
+
+%% Caution: dashed amber frame
+\newcommand\cautionicon{\tikz[baseline=-0.6ex]{\draw[camber,line width=0.8pt,fill=camber!12]
+  (0,0.17)--(0.19,-0.15)--(-0.19,-0.15)--cycle;\node[camber,font=\sffamily\bfseries\tiny] at (0,-0.04) {!};}}
+\newtcolorbox{caution}[1][]{gpbase,breakable,colback=camber!5,colframe=camber,
+  boxrule=0pt,frame hidden,
+  borderline={0.9pt}{0pt}{camber,dashed},
+  title={\cautionicon\ \EK{Caution}{주의}#1},coltitle=camber,colbacktitle=camber!5,
+  titlerule=0pt,toptitle=1mm,bottomtitle=-1mm}
+
+%% Think further: purple, double rule on the left
+\newtcolorbox{thinkbox}{gpbase,breakable,colback=tpurple!4,colframe=tpurple,boxrule=0pt,
+  frame hidden,borderline west={1.2pt}{0pt}{tpurple},borderline west={1.2pt}{2.4pt}{tpurple},
+  borderline south={0.4pt}{0pt}{tpurple,densely dotted},borderline north={0.4pt}{0pt}{tpurple,densely dotted},
+  left=5mm,before upper={\textsf{\bfseries\small\color{tpurple}?\ }}}
+\NewDocumentEnvironment{thinkfurther}{m}{%
+  \Needspace{6\baselineskip}%
+  \section[\EK{Think Further}{더 생각해 보기} — #1]{\EK{Think Further}{더 생각해 보기}\ —\ #1}%
+  \begin{thinkbox}}{\end{thinkbox}}
+
+%% Supplement: grey dash-dot frame, explicitly tagged
+\newtcolorbox{supplement}[1]{gpbase,breakable,colback=supgray!5,colframe=supgray,boxrule=0pt,
+  frame hidden,borderline={0.7pt}{0pt}{supgray,dash dot},
+  title={\tcbox[on line,colback=supgray,colupper=white,boxrule=0pt,arc=0.5mm,left=1mm,right=1mm,
+   top=0.3mm,bottom=0.3mm]{\sffamily\scriptsize\bfseries\EK{SUPPLEMENT}{보충 자료}}\ #1},
+  coltitle=supgray,colbacktitle=supgray!5,titlerule=0pt,toptitle=1mm,bottomtitle=-1mm}
+
+%% Plain info panel (navy) for front matter
+\newtcolorbox{infopanel}[1][]{gpbase,colback=navy!3,colframe=navy!70,boxrule=0.5pt,#1}
+
+%% ---------------------------------------------------------------- note-taking space
+%% Fills the remainder of the page with light dotted writing lines
+%% (only when at least 40 mm are left, so no near-empty strip or blank page appears).
+\newcommand\gpnotelines{%
+  \leaders\vbox to 8.5mm{\vfil\hbox to\linewidth{\color{gray!45}%
+    \leaders\hbox to 1.9mm{\hss\raisebox{0pt}{\scalebox{0.7}{.}}\hss}\hfill}}\vfill}
+\newcommand\notesfill{\par
+  \ifdim\dimexpr\pagegoal-\pagetotal\relax>40mm
+    \vspace{6mm}{\noindent\sffamily\small\bfseries\color{softgray}\EK{Notes}{메모}}\par\nobreak
+    \gpnotelines
+  \fi
+  \clearpage}
+
+%% ---------------------------------------------------------------- tables
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{H}[1]{>{\columncolor{navy!6}\RaggedRight\sffamily\bfseries\leavevmode\color{navy}}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\newcommand\thead[1]{\leavevmode{\sffamily\bfseries\small\color{white}#1}}
+
+%% ---------------------------------------------------------------- misc
+\newcommand\ud{\mathrm{d}}
+\renewcommand\thefootnote{\fnsymbol{footnote}}
+\endinput

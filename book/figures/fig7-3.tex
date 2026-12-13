@@ -1,0 +1,35 @@
+%% Fig 7.3 — Newton's rings in reflected light (Example 7-2)
+\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=2.1mm]},font=\small]
+\begin{scope}
+  % plate
+  \fill[fblue!12] (-3.2,-0.9) rectangle (3.2,0); \draw[navy] (-3.2,-0.9) rectangle (3.2,0);
+  \node[navy,font=\footnotesize] at (-2.4,-0.45) {\EK{plate}{유리판} $n_g$};
+  % lens (curved lower face, exaggerated curvature)
+  \fill[fblue!12] (-3.0,1.6) -- plot[domain=-3:3,samples=60] (\x,{\x*\x/10}) -- (3.0,1.6) -- cycle;
+  \draw[navy] (-3.0,1.6) -- plot[domain=-3:3,samples=60] (\x,{\x*\x/10}) -- (3.0,1.6) -- cycle;
+  \node[navy,font=\footnotesize] at (-2.1,1.3) {\EK{lens}{렌즈} $n_g$};
+  % gap at radius r
+  \def\rr{1.9}
+  \draw[<->,cF] (\rr,0) -- (\rr,0.361) node[midway,right,font=\footnotesize,inner sep=1pt] {$t(r)$};
+  \draw[<->,softgray] (0,-1.15) -- (\rr,-1.15) node[midway,below,font=\footnotesize] {$r$};
+  \draw[softgray,densely dotted] (0,-0.9) -- (0,1.6);
+  % incident and two reflected rays
+  \draw[->,cRay,line width=1pt] (1.55,3.0) -- (1.55,0.24);
+  \draw[->,cRay,line width=1pt] (1.63,0.26) -- (1.63,3.0);
+  \draw[->,cRay,line width=1pt,densely dashed] (1.75,0) -- (1.75,3.0);
+  \node[cRay!80!black,font=\scriptsize,anchor=east,align=right] at (1.45,1.9) {\EK{incident}{입사광} $\lambda_0$};
+  \node[font=\scriptsize,anchor=west,align=left] at (1.85,2.75) {\EK{(1) lens surface: glass$\to$gap, no flip}{(1) 렌즈 아랫면: 유리$\to$틈, 반전 없음}};
+  \node[font=\scriptsize,anchor=west,align=left] at (1.85,2.35) {\EK{(2) plate surface: gap$\to$glass, $+\pi$}{(2) 유리판 윗면: 틈$\to$유리, $+\pi$}};
+  \node[font=\footnotesize,align=center] at (0,-1.95) {\EK{(a) cross section (curvature exaggerated)}{(a) 단면 (곡률 과장)}};
+\end{scope}
+\begin{scope}[xshift=7.6cm,yshift=0.3cm]
+  \foreach \k in {150,...,1}{
+    \pgfmathsetmacro\r{2.0*\k/150}
+    \pgfmathsetmacro\I{sin(deg(pi*8*(\r/2.0)^2))^2}
+    \pgfmathsetmacro\g{12+80*\I}
+    \fill[cRay!\g!black] (0,0) circle (\r);}
+  \foreach \m in {1,2,3}{\draw[navy,line width=0.4pt] ({-50+0*\m}:{2.0*sqrt(\m/8)}) -- ({2.35},{-1.0-0.32*\m}) node[right,font=\scriptsize,text=navy] {$r_{\m}$};}
+  \node[font=\scriptsize,text=navy,anchor=south west] at (2.1,1.6) {\EK{$m=0$ at the centre}{중심이 $m=0$}};
+  \node[font=\footnotesize,align=center] at (0,-2.55) {\EK{(b) dark rings at $r_m\simeq\sqrt{m\lambda_0R}$; dark centre}{(b) 어두운 고리 $r_m\simeq\sqrt{m\lambda_0R}$, 중심은 어둠}};
+\end{scope}
+\end{tikzpicture}

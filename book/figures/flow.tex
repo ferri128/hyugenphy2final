@@ -1,0 +1,36 @@
+%% Choosing a Law — decision flow (shared by both editions; labels switch with \EK)
+\begin{tikzpicture}[font=\small,>={Latex[length=2.2mm]},
+  q/.style={draw=navy,fill=navy,text=white,rounded corners=1.5mm,align=left,text width=3.05cm,
+    inner sep=2.2mm,font=\sffamily\bfseries\small,minimum height=1.6cm},
+  c/.style={draw=navy!60,fill=navy!4,rounded corners=1mm,align=left,text width=11.0cm,inner sep=2.0mm,minimum height=1.05cm,
+    font=\footnotesize},
+  t/.style={font=\sffamily\bfseries\footnotesize\color{fblue}},
+  lane/.style={draw=navy!25,line width=0.4pt}]
+\def\X{2.45}
+%% lane helper: \lane{y}{question}{caseA}{toolA}{caseB}{toolB}
+\newcommand\lane[7]{%
+  \node[q] (Q#1) at (0,#2) {#3};
+  \node[c,anchor=west] (A#1) at (\X,#2+0.72) {{\sffamily\bfseries\color{navy}#4}\ \ $\Rightarrow$\ \ #5};
+  \node[c,anchor=west] (B#1) at (\X,#2-0.72) {{\sffamily\bfseries\color{navy}#6}\ \ $\Rightarrow$\ \ #7};
+  \draw[->,navy,line width=0.8pt] (Q#1.east) -- ++(0.25,0) |- (A#1.west);
+  \draw[->,navy,line width=0.8pt] (Q#1.east) -- ++(0.25,0) |- (B#1.west);}
+\lane{1}{0}{\EK{1. Is a field or a force asked for?}{1. 장을 묻는가, 힘을 묻는가?}}
+  {\EK{Field of a source}{원천이 만드는 장}}{\EK{go to row 2 (what produces it?)}{2행으로 (무엇이 장을 만드는가?)}}
+  {\EK{Force or torque on a charge/current}{전하·전류가 받는 힘이나 토크}}{$q\vec v\times\vec B$,\ $I\vec\ell\times\vec B$ \EK{or}{또는} $I\!\int d\vec s\times\vec B$,\ $\vec\mu\times\vec B$,\ $U=-\vec\mu\cdot\vec B$}
+\lane{2}{-3.2}{\EK{2. Are the sources steady or changing in time?}{2. 원천이 정상 상태인가, 시간에 따라 변하는가?}}
+  {\EK{Steady currents}{정상 전류}}{\EK{high symmetry: Ampère $\oint\vec B\cdot d\vec s=\mu_0I_{\rm enc}$; otherwise Biot–Savart and superposition}{대칭성이 높으면 앙페르 법칙 $\oint\vec B\cdot d\vec s=\mu_0I_{\rm enc}$, 아니면 비오–사바르와 중첩}}
+  {\EK{Fields changing in time}{시간에 따라 변하는 장}}{\EK{changing $\Phi_E$: Ampère–Maxwell with $I_d$; changing $\Phi_B$: Faraday, $\oint\vec E\cdot d\vec s=-d\Phi_B/dt$}{$\Phi_E$ 변화: 변위 전류 $I_d$를 넣은 앙페르–맥스웰, $\Phi_B$ 변화: 패러데이 $\oint\vec E\cdot d\vec s=-d\Phi_B/dt$}}
+\lane{3}{-6.4}{\EK{3. Why does the flux through the circuit change?}{3. 회로를 지나는 선속이 왜 변하는가?}}
+  {\EK{$B$ changes, loop fixed}{$B$가 변하고 고리는 고정}}{\EK{induced $\vec E$: $\mathcal E=-N\,d\Phi_B/dt$, direction by Lenz}{유도 전기장: $\mathcal E=-N\,d\Phi_B/dt$, 방향은 렌츠}}
+  {\EK{Conductor moves in steady $B$}{정상 자기장 속 도체 운동}}{\EK{motional emf $\int(\vec v\times\vec B)\cdot d\vec s$, e.g.\ $B\ell v$; use only $B_\perp$}{운동 기전력 $\int(\vec v\times\vec B)\cdot d\vec s$, 예: $B\ell v$; $B_\perp$만 사용}}
+\lane{4}{-9.6}{\EK{4. Circuit with an inductor: what is the source?}{4. 인덕터 회로: 전원은 무엇인가?}}
+  {\EK{DC switched on/off}{직류를 켜거나 끔}}{\EK{transient: $\tau=L/R$, $I$ continuous, $1-e^{-t/\tau}$ or $e^{-t/\tau}$}{과도 응답: $\tau=L/R$, 전류 연속, $1-e^{-t/\tau}$ 또는 $e^{-t/\tau}$}}
+  {\EK{Sinusoidal, long after switch-on}{사인파, 충분히 시간이 지난 뒤}}{\EK{steady state (supplement): $X_L=\omega L$, $Z$, phase $\phi$, rms values}{정상 상태(보충): $X_L=\omega L$, $Z$, 위상 $\phi$, 실효값}}
+\lane{5}{-12.8}{\EK{5. Energy of fields: averaged or instantaneous?}{5. 장의 에너지: 평균인가, 순간인가?}}
+  {\EK{Wave, time-averaged}{파동의 시간 평균}}{\EK{$I=\langle S\rangle=E_0^2/(2\mu_0c)$; pressure $I/c$ (absorb) or $2I/c$ (reflect)}{$I=\langle S\rangle=E_0^2/(2\mu_0c)$; 복사압 $I/c$(흡수), $2I/c$(반사)}}
+  {\EK{Flow through a given surface now}{지금 어떤 면을 지나는 흐름}}{\EK{$\vec S=\vec E\times\vec B/\mu_0$ with the actual fields; $P_{\rm in}=-\oiint\vec S\cdot d\vec A$}{실제 장으로 $\vec S=\vec E\times\vec B/\mu_0$; $P_{\rm in}=-\oiint\vec S\cdot d\vec A$}}
+\lane{6}{-16.0}{\EK{6. Light: where does it go, or how bright is it?}{6. 빛: 어디로 가는가, 얼마나 밝은가?}}
+  {\EK{Path, $\lambda\ll$ obstacle size}{경로, $\lambda\ll$ 장애물 크기}}{\EK{ray model: draw local normals; reflection, Snell, $\theta_c$, prism, fiber}{광선 모형: 국소 법선을 그리고 반사, 스넬, $\theta_c$, 프리즘, 광섬유}}
+  {\EK{Fringes from overlapping waves}{겹친 파동의 무늬}}{\EK{wave model: optical path + phase flips; $d\sin\theta$, $2nt$, $a\sin\theta$, $2d\sin\theta$}{파동 모형: 광경로차 + 위상 반전; $d\sin\theta$, $2nt$, $a\sin\theta$, $2d\sin\theta$}}
+\foreach \y in {-1.6,-4.8,-8.0,-11.2,-14.4} \draw[lane] (-1.8,\y) -- (13.85,\y);
+\end{tikzpicture}

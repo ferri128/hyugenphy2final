@@ -1,0 +1,54 @@
+%% General Physics II · 12426 — Final Exam Review (English & Korean Edition)
+%% Build:  latexmk -xelatex main.tex      (or: xelatex main ×3)
+\documentclass[11pt,a4paper,oneside,openany]{report}
+\usepackage{style/gp2review}
+\usepackage[unicode,bookmarksnumbered,bookmarksopen,bookmarksopenlevel=1,
+  colorlinks,linkcolor=navy,urlcolor=navy,pdfpagelabels]{hyperref}
+\usepackage{bookmark}
+\hypersetup{pdftitle={General Physics II · 12426 — Final Exam Review (English & Korean Edition)},
+  pdfsubject={Magnetism, Electromagnetic Waves & Optics},
+  pdfkeywords={general physics, electromagnetism, optics, final review},
+  pdfcreator={XeLaTeX}}
+
+\graphicspath{{figures/}}
+\newcommand\fig[1]{\input{figures/#1}}
+
+\begin{document}
+\pagenumbering{arabic}
+\input{en/00-cover}
+
+%% =========================================================== PART I
+\KOfalse
+\renewcommand\partfooter{Part I — English Edition}
+\linespread{1.12}\selectfont
+\setcounter{chapter}{0}
+\part{English Edition}
+\input{en/00-front}
+\input{en/ch1}
+\input{en/ch2}
+\input{en/ch3}
+\input{en/ch4}
+\input{en/ch5}
+\input{en/ch6}
+\input{en/ch7}
+\input{en/ch8}
+\input{en/review}
+
+%% =========================================================== PART II
+\KOtrue
+\renewcommand\partfooter{Part II — 한국어판}
+\renewcommand\chaplabelword{\EK{UNIT}{단원}}
+\linespread{1.25}\selectfont
+\setcounter{chapter}{0}
+\part{한국어판}
+\input{ko/00-front}
+\input{ko/ch1}
+\input{ko/ch2}
+\input{ko/ch3}
+\input{ko/ch4}
+\input{ko/ch5}
+\input{ko/ch6}
+\input{ko/ch7}
+\input{ko/ch8}
+\input{ko/review}
+\end{document}

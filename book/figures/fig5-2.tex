@@ -1,0 +1,20 @@
+%% Fig 5.2 — momentum change for absorption and reflection at normal incidence
+\begin{tikzpicture}[x=1cm,y=1cm,>={Latex[length=2.6mm]},font=\small]
+\begin{scope}
+  \fill[ink!80] (3.0,-1.1) rectangle (3.35,1.1);
+  \node[font=\footnotesize,align=center,anchor=north] at (3.18,-1.2) {\EK{absorber}{흡수체}};
+  \draw[->,cRay,line width=1.6pt] (0.2,0.35) -- (2.9,0.35) node[midway,above] {$\vec p_{\rm in}=U/c$};
+  \node[cRay,font=\footnotesize] at (1.55,-0.15) {\EK{after: no light}{흡수 후: 빛 없음}};
+  \draw[->,cF,line width=1.6pt] (3.45,0) -- (4.75,0) node[right] {$\Delta\vec p_{\rm body}=U/c$};
+  \node[font=\footnotesize,align=center] at (2.6,-2.05) {\textbf{(a)} \EK{absorption}{흡수}:\ $P_{\rm abs}=I/c$};
+\end{scope}
+\begin{scope}[xshift=8.1cm]
+  \fill[pattern=north east lines,pattern color=ink] (3.0,-1.1) rectangle (3.35,1.1);
+  \draw[ink,line width=0.8pt] (3.0,-1.1) rectangle (3.35,1.1);
+  \node[font=\footnotesize,align=center,anchor=north] at (3.18,-1.2) {\EK{mirror}{거울}};
+  \draw[->,cRay,line width=1.6pt] (0.2,0.45) -- (2.9,0.45) node[midway,above] {$\vec p_{\rm in}$};
+  \draw[<-,cRay,line width=1.6pt,densely dashed] (0.2,-0.25) -- (2.9,-0.25) node[midway,below] {$\vec p_{\rm out}=-\vec p_{\rm in}$};
+  \draw[->,cF,line width=1.6pt] (3.45,0) -- (6.0,0) node[pos=0.6,above,font=\footnotesize] {$\Delta\vec p_{\rm body}=2U/c$};
+  \node[font=\footnotesize,align=center] at (2.6,-2.05) {\textbf{(b)} \EK{reflection}{반사}:\ $P_{\rm refl}=2I/c$};
+\end{scope}
+\end{tikzpicture}

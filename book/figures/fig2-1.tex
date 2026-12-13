@@ -1,0 +1,24 @@
+%% Fig 2.1 — wire with an off-axis cylindrical cavity (Example 2-1)
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,>={Latex[length=2.4mm]},font=\small]
+  \fill[cI!8] (0,0) circle (2.6);
+  \draw[ink,line width=0.9pt] (0,0) circle (2.6);
+  \fill[white] (1.2,0) circle (1.15);
+  \draw[ink,line width=0.9pt,densely dashed] (1.2,0) circle (1.15);
+  \foreach \p in {(-1.6,1.2),(-1.9,-0.2),(-1.4,-1.5),(-0.4,1.9),(-0.5,-2.0),(0.9,1.75),(1.0,-1.8),(2.15,1.05),(2.25,-0.95),(-0.75,0.45),(-0.8,-0.8)}
+     \node[cI,inner sep=0pt] at \p {$\odot$};
+  \node[cI,font=\footnotesize,anchor=east] at (-1.9,2.1) {$\vec J$ \EK{out of the page}{종이 바깥쪽}};
+  % uniform field inside the cavity (left part)
+  \foreach \x in {0.45,0.75} \draw[->,cB,line width=1pt] (\x,-0.62) -- (\x,0.62);
+  \draw[->,cB,line width=1pt] (1.95,-0.25) -- (1.95,0.75);
+  \node[cB,font=\footnotesize] at (0.6,0.82) {$\vec B$};
+  % centres and vectors
+  \fill (0,0) circle (1.6pt) node[below left,inner sep=1pt] {$O_1$};
+  \fill (1.2,0) circle (1.6pt) node[above left,inner sep=1pt] {$O_2$};
+  \coordinate (P) at (1.75,-0.62);
+  \fill[ink] (P) circle (1.6pt) node[right,inner sep=2pt] {$P$};
+  \draw[->,line width=1.1pt,ink] (0,0) -- (1.18,0) node[midway,above,inner sep=2pt] {$\vec d$};
+  \draw[->,line width=1.1pt,cT] (0,0) -- (P) node[pos=0.5,below,inner sep=2pt] {$\vec r_1$};
+  \draw[->,line width=1.1pt,cF] (1.2,0) -- (P) node[pos=0.55,right,inner sep=2pt] {$\vec r_2$};
+  \node[cB,font=\footnotesize,align=left,anchor=west] at (2.95,0.2) {\EK{cavity field}{공동 속 자기장}\\$\vec B=\tfrac{\mu_0}{2}\vec J\times\vec d$\\\EK{uniform, upward}{균일, 위쪽}};
+  \node[font=\footnotesize] at (0.3,-3.0) {$R$: \EK{wire radius}{도선 반지름},\quad $a$: \EK{cavity radius}{공동 반지름},\quad $\vec r_1=\vec d+\vec r_2$};
+\end{tikzpicture}

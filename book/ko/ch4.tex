@@ -1,0 +1,88 @@
+%% 단원 4 — 전자기파 I
+\chapter{전자기파 I}\label{ko:ch4}
+\chapsub{Electromagnetic Waves I}
+\lectureref{20261120.pdf}
+
+\section{핵심 개념}
+
+\concept[Displacement current and Maxwell's equations]{변위 전류와 맥스웰 방정식}
+충전 도선을 가로지르는 면에는 전도 전류가 흐른다. 경계는 그대로 두고 면을 극판 사이로 휘면 변위 전류(displacement current) $I_d=\epsilon_0\,d\Phi_E/dt$가 기여한다. 두 전류를 함께 고려하면 어느 면을 택해도 자기장의 순환이 같다.
+
+닫힌 면 $\Sigma$와 경계가 $C$인 고정된 열린 면 $S$를 사용한다. 진공에서 전기장과 자기장에 대한 가우스 법칙, 패러데이 법칙, 앙페르–맥스웰 법칙은 다음과 같다.
+\begin{keyformulaw}
+\begin{alignat*}{2}
+\oiint_\Sigma\vec E\cdot d\vec A&=\frac{q_{\rm enc}}{\epsilon_0}, &\qquad \oiint_\Sigma\vec B\cdot d\vec A&=0,\\
+\oint_C\vec E\cdot d\vec s&=-\frac{d\Phi_B}{dt}, &\qquad \oint_C\vec B\cdot d\vec s&=\mu_0(I_c+I_d).
+\end{alignat*}
+\tcblower
+진공, $\Sigma$는 닫힌 면, $S$는 경계 $C$가 오른손 규칙으로 향한 고정된 열린 면, $I_d=\epsilon_0\,d\Phi_E/dt$.
+\end{keyformulaw}
+두 순환 법칙에서 면 $S$를 통과하는 선속은 $\Phi_E=\iint_S\vec E\cdot d\vec A$, $\Phi_B=\iint_S\vec B\cdot d\vec A$이다. 닫힌 면의 알짜 자기 선속이 0이라는 것은 자기 단극자(magnetic monopole)가 없음을 뜻한다. 입자에 작용하는 로런츠 힘(Lorentz force)은 $\vec F=q(\vec E+\vec v\times\vec B)$이다.
+
+\concept[Plane waves in vacuum]{진공의 평면파}
+$+x$로 진행하는 파에서 $\vec E=E\hat y$, $\vec B=B\hat z$를 택한다. 전하와 전류가 없는 영역에서 첫 식을 $x$로 미분하고 둘째 식으로 $B$를 소거한다. 두 장의 역할을 바꾸면 자기장 파동 방정식을 얻는다.
+\[\partial_x E=-\partial_t B,\qquad \partial_x B=-\mu_0\epsilon_0\partial_t E.\]
+\begin{keyformula}
+\[\partial_x^2 F=\mu_0\epsilon_0\partial_t^2 F\quad(F=E,B),\qquad c=\frac1{\sqrt{\mu_0\epsilon_0}}.\]
+\tcblower
+원천이 없는 진공. 장이 $x$와 $t$에만 의존, $\vec E\parallel\hat y$, $\vec B\parallel\hat z$.
+\end{keyformula}
+진행하는 사인파에서 두 장은 위상이 같다. 두 벡터의 외적 $\vec E\times\vec B$가 진행 방향을 가리킨다.
+\begin{keyformula}
+\begin{gather*}
+E=E_0\cos(kx-\omega t),\qquad B=B_0\cos(kx-\omega t),\\
+k=\frac{2\pi}{\lambda},\quad\omega=2\pi f,\quad c=\frac{\omega}k=\lambda f,\quad E_0=cB_0.
+\end{gather*}
+\tcblower
+진공에서 $+x$로 진행하는 사인 평면파. $E$와 $B$의 위상이 같다.
+\end{keyformula}
+\begin{figure}[!htb]
+\centering\fig{fig4-1}
+\caption{$+x$로 진행하는 평면파. $\vec E$는 $\hat y$, $\vec B$는 $\hat z$, $\vec E\times\vec B$는 $\hat x$ 방향인 오른손 관계와, 두 장이 같은 곳·같은 때에 최대가 된다는 점을 읽으면 된다.}\label{ko:fig4-1}
+\end{figure}
+
+\concept[Longitudinal Doppler shift]{빛의 종방향 도플러 효과}
+시선 방향으로 접근할 때 $v>0$, 멀어질 때 $v<0$으로 둔다. 접근하면 청색편이로 진동수가 커지고 멀어지면 적색편이로 작아진다.
+\begin{keyformula}
+\[f'=Df,\qquad D=\sqrt{\frac{c+v}{c-v}},\qquad |v|<c.\]
+\tcblower
+시선 방향의 상대 운동. 접근 $v>0$, 후퇴 $v<0$.
+\end{keyformula}
+
+\section{심화 예제}
+
+\begin{example}{4-1}{충전 중인 원형 축전기의 자기장}[ko:ex4-1]
+반지름 $R$, 간격 $d\ll R$인 원형 극판을 일정한 전류 $I$로 충전한다. 가장자리 효과를 무시하고 축대칭을 가정한다. 극판 사이 높이에서 $B(r)$을 구하고 $R=0.10\,\mathrm m$, $\dot E=1.0\times10^{12}\,\mathrm{V/(m\,s)}$일 때 최댓값을 계산하라.
+\end{example}
+\begin{solution}
+\stp{선속} 극판 사이에는 전도 전류가 없다. $E=q/(\epsilon_0\pi R^2)$이므로 전기 선속은 테두리 안쪽에서 $E\pi r^2$, 바깥쪽에서 $E\pi R^2$이다. 이를 미분하고 $\dot q=I$를 쓴다.
+\[I_d=I\min(r^2/R^2,1),\qquad 2\pi rB=\mu_0 I_d.\]
+\stp{자기장}
+\[B(r)=\frac{\mu_0 I}{2\pi}\begin{cases}r/R^2 & r\le R,\\[2pt]
+1/r & r>R.\end{cases}\]
+\stp{최댓값} 선형 증가 구간과 반비례 감소 구간이 만나는 테두리에서 최대다. $I=\epsilon_0\pi R^2\dot E$를 대입한다.
+\begin{align*}
+B_{\max}=B(R)&=\frac{R\dot E}{2c^2}=\frac{(0.10\,\mathrm m)(1.0\times10^{12}\,\mathrm{V/(m\,s)})}{2(3.00\times10^8\,\mathrm{m/s})^2}\\
+&\simeq\boxed{5.56\times10^{-7}\,\mathrm T}.
+\end{align*}
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig4-2}
+\caption{충전 중인 축전기 극판 사이의 자기장. $B$가 극판 반지름까지 $r$에 비례해 커져 바로 그 자리에서 최대가 되고, 이후 끊김 없이 $1/r$로 줄어든다는 점을 읽으면 된다.}\label{ko:fig4-2}
+\end{figure}
+
+\begin{example}{4-2}{다가오는 거울에서 반사된 빛}[ko:ex4-2]
+정지 광원에서 나오는 진동수 $f_0$인 빛이 속력 $v$로 다가오는 거울에 수직 입사한다. 광원에서 받는 반사광의 진동수와 $v\ll c$일 때 편이를 구하라.
+\end{example}
+\begin{solution}
+\stp{두 번의 편이} 거울은 $f'=Df_0$를 받는다. 거울의 기준계에서는 반사 전후 진동수가 같다. 돌아올 때 거울이 접근하는 광원 역할을 하므로 $D$가 한 번 더 곱해진다.
+\[f''=Df'=D^2f_0=\frac{c+v}{c-v}f_0.\]
+\stp{근사} $1/(1-v/c)\simeq1+v/c$를 쓰고 2차 이상 항을 버린다.
+\[f''\simeq(1+2v/c)f_0,\qquad \boxed{\Delta f\simeq 2vf_0/c}.\]
+\end{solution}
+
+\begin{thinkfurther}{극판 반지름 밖에서도 왜 자기장이 생길까?}
+이상적인 원판 밖에서는 국소 변위 전류 밀도가 0이어도 큰 고리는 변하는 선속 전체를 감싼다. 순환은 일정한 채 둘레가 늘어나므로 $B$는 $1/r$에 비례해 줄어든다.
+\end{thinkfurther}
+\notesfill

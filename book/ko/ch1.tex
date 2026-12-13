@@ -1,0 +1,106 @@
+%% 단원 1 — 자기력과 자기장 II
+\chapter{자기력과 자기장 II}\label{ko:ch1}
+\chapsub{Magnetic Forces and Magnetic Fields II}
+\lectureref{20261030.pdf}
+
+\section{핵심 개념}
+
+\concept[Force on a wire]{도선에 작용하는 힘}
+전하 하나가 받는 자기력은 $\vec F_B=q\vec v\times\vec B$이다. 단면적 $A$, 길이 $\ell$인 구간에는 전하량 $q$, 유동 속도(drift velocity) $\vec v_d$인 운반자가 $nA\ell$개 있다. 이들의 힘을 더하면 도선의 자기력을 얻는다. 관습적 전류(conventional current)는 $\vec J$ 방향으로 흐르며 전자의 이동 방향과 반대다.
+\begin{keyformula}
+\[\vec J=nq\vec v_d,\qquad I=n|q|v_d A,\qquad \vec F_B=I\vec\ell\times\vec B.\]
+\tcblower
+전류 밀도가 단면에 수직이고 균일, 직선 도선의 힘은 균일한 자기장. $\vec\ell$은 관습적 전류 방향.
+\end{keyformula}
+전류 밀도가 단면에 수직이고 균일하며, 직선 도선에 작용하는 외부 자기장도 균일하다고 가정했다. 굽은 도선에서는 전류 방향으로 $d\vec s$를 잡고 외부 자기장에 의한 힘을 적분한다.
+\begin{keyformula}
+\[d\vec F=I\,d\vec s\times\vec B,\qquad \vec F=I\int_a^b d\vec s\times\vec B.\]
+\tcblower
+도선 모양에 관계없이 성립. $d\vec s$는 전류 방향, $\vec B$는 외부 자기장.
+\end{keyformula}
+자기장이 균일하면 $\vec F=I(\vec r_b-\vec r_a)\times\vec B$이다. 따라서 균일한 자기장 속 닫힌 고리는 알짜힘이 0이어도 각 부분에는 힘이 작용할 수 있다.
+
+\concept[Torque and dipole energy]{토크와 자기 쌍극자의 에너지}
+평면 고리의 전류 방향으로 오른손 네 손가락을 감으면 엄지가 면의 법선 $\hat n$을 가리킨다. $N$회 감은 코일에서 자기 쌍극자 모멘트(magnetic dipole moment)와 자기장 사이의 각을 $\theta$라 하자.
+\begin{keyformula}
+\begin{gather*}
+\vec A=A\hat n,\qquad \vec\mu=NI\vec A,\qquad \vec\tau=\vec\mu\times\vec B,\\
+\tau=\mu B\sin\theta,\qquad U=-\vec\mu\cdot\vec B=-\mu B\cos\theta.
+\end{gather*}
+\tcblower
+균일한 자기장 속 평면 고리. $\hat n$은 오른손 규칙, $\theta$는 $\vec B$에서 $\vec\mu$까지의 각, $90^\circ$에서 $U=0$.
+\end{keyformula}
+$90^\circ$에서 $U=0$으로 두면 자기장과 나란할 때 에너지가 최소다. 평행과 반평행 모두 토크가 0이지만 조금 돌렸을 때 원래 방향으로 돌아가는 쪽은 평행일 때뿐이다.
+
+\concept[The Biot–Savart law]{비오–사바르 법칙}
+외르스테드의 나침반 실험은 전류가 자기장을 만든다는 사실을 보여 주었다. 정상 전류(steady current)에서 $\hat r$은 전류 요소에서 관측점으로 향한다. 각 요소의 기여를 벡터로 더한다.
+\begin{keyformula}
+\[d\vec B=\frac{\mu_0}{4\pi}\frac{I\,d\vec s\times\hat r}{r^2},\qquad k_m=\frac{\mu_0}{4\pi}\simeq10^{-7}\,\mathrm{T\,m/A}.\]
+\tcblower
+정상 전류. $\hat r$은 전류 요소에서 관측점 방향. 기여는 벡터로 더한다.
+\end{keyformula}
+직선 도선까지의 수직 거리가 $a$일 때, 전류가 들어오는 끝과 나가는 끝에서 관측점으로 향하는 두 벡터가 전류 방향과 이루는 각을 각각 $\theta_1,\theta_2$라 한다. 무한 도선에서는 두 각이 $0,\pi$가 된다.
+\begin{keyformula}
+\[B=\frac{\mu_0 I}{4\pi a}(\cos\theta_1-\cos\theta_2),\qquad B_\infty=\frac{\mu_0 I}{2\pi a}.\]
+\tcblower
+직선 구간, 수직 거리 $a$. 각은 전류 방향에서 잰다. $B_\infty$는 $\theta_1=0$, $\theta_2=\pi$.
+\end{keyformula}
+
+\concept[Parallel wires]{평행 도선}
+간격 $a$인 긴 평행 도선에서 한 도선이 만든 자기장을 다른 도선의 힘 공식에 넣는다. 같은 방향의 전류는 서로 끌어당기고 반대 방향의 전류는 밀어낸다.
+\begin{keyformula}
+\[\frac{F}{\ell}=I_2B_1=\frac{\mu_0 I_1I_2}{2\pi a}.\]
+\tcblower
+간격 $a$인 긴 직선 평행 도선. 같은 방향은 인력, 반대 방향은 척력.
+\end{keyformula}
+
+\section{심화 예제}
+
+\begin{example}{1-1}{유연한 전류 고리의 장력}[ko:ex1-1]
+길이 $L$인 유연하고 늘어나지 않는 고리가 마찰 없는 평면에 놓여 있다. 질량, 굽힘 강성, 자체 자기장은 무시한다. 위에서 보아 전류 $I$는 반시계 방향이다. 종이 안쪽을 향하는 균일한 자기장에서 고리가 팽팽하게 평형을 이룰 수 있는가? 자기장을 반대로 바꾼 뒤 평형 모양과 장력(tension)을 구하라.
+\end{example}
+\begin{solution}
+\stp{좌표축} $\hat x$는 오른쪽, $\hat y$는 종이 위쪽, $\hat z$는 종이 바깥쪽으로 잡는다.
+
+\stp{원래 자기장} 원의 오른쪽 끝에서 전류는 종이 위쪽으로 흐른다. 자기장이 종이 안쪽이면 $\hat y\times(-\hat z)=-\hat x$이므로 자기력은 안쪽이다. 양 끝 장력의 합력도 안쪽이다. 유연한 도선은 필요한 압축력을 지탱하지 못하므로 원래 조건에서는 팽팽한 원형 평형이 불가능하다(그림~\ref{ko:fig1-1}a).
+
+\stp{뒤집은 자기장} 자기장을 종이 바깥쪽으로 바꾸면 단위 길이당 $IB$의 힘이 바깥쪽으로 작용한다. 접선 방향 외력이 없어 장력 $T$는 일정하다. 국소 곡률 반지름이 $R$인 호 $ds$에서 접선 방향이 $d\theta$만큼 변한다고 하자.
+\[dF_B=IB\,ds=IBR\,d\theta,\qquad F_{\rm in}=2T\sin(d\theta/2)\simeq T\,d\theta.\]
+\stp{결과} 평형 조건은 $T=IBR$이다. $T$가 일정하므로 $R$도 일정하다. 따라서 서로 교차하지 않는 닫힌 고리는 원이다.
+\[R=\frac{L}{2\pi},\qquad \boxed{T=\frac{IBL}{2\pi}}.\]
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig1-1}
+\caption{반시계 방향 고리의 오른쪽 끝. 장력의 합력은 언제나 안쪽을 향하므로 (b)의 바깥쪽 자기력만이 이를 상쇄할 수 있다는 점을 읽으면 된다.}\label{ko:fig1-1}
+\end{figure}
+
+\begin{example}{1-2}{공중에 떠 있는 도선의 연직 안정성}[ko:ex1-2]
+단면에서 $(\pm d,0)$에 고정된 도선 두 개에는 종이 안쪽으로 $I_2$가 흐른다. $(0,y)$에 있는 세 번째 평행 도선은 선밀도가 $\lambda$이고 전류 $I_1$이 종이 바깥쪽으로 흐른다. 중력 가속도가 $g$일 때 평형 높이와 전류 곱의 최솟값, $y_0=\sqrt3d$에서 연직 미소 진동의 주기를 구하라. 운동은 수직 이등분선 위로 제한한다.
+\end{example}
+\begin{solution}
+\stp{적용 법칙} 각 아래 도선이 위 도선을 미는 단위 길이당 힘은 $f=\mu_0 I_1I_2/(2\pi r)$이고 $r=\sqrt{d^2+y^2}$이다. 수평 성분은 상쇄된다. $K=\mu_0 I_1I_2/\pi$로 두자.
+\[f_y=2f\frac yr=\frac{Ky}{d^2+y^2},\qquad f_y(y_0)=\lambda g.\]
+\stp{평형점} 이차방정식 $\lambda g y^2-Ky+\lambda g d^2=0$을 풀면 다음을 얻는다.
+\[y_\pm=\frac{K\pm\sqrt{K^2-4\lambda^2g^2d^2}}{2\lambda g},\qquad (I_1I_2)_{\min}=\frac{2\pi d\lambda g}{\mu_0}.\]
+$y=d$에서 $y/(d^2+y^2)$가 최댓값 $1/(2d)$에 도달한다. 이때가 평형이 가능한 문턱이다. 작은 변위 $\eta$는 $\lambda\ddot\eta=f_y'(y_0)\eta$를 만족한다.
+\[f_y'(y)=K\frac{d^2-y^2}{(d^2+y^2)^2},\qquad f_y'(y_0)<0\iff y_0>d.\]
+\stp{안정성} 높은 쪽 평형점에서만 연직 복원력이 생긴다. 문턱에서는 선형 복원항이 사라지고 아래로 조금 움직이면 더 내려간다(그림~\ref{ko:fig1-2}).
+
+\stp{주기} $y_0=\sqrt3d$에서는 $K=4\lambda gd/\sqrt3$을 대입한다. 아래의 $T$는 장력이 아니라 진동 주기이다.
+\begin{align*}
+f_y'(\sqrt3d)&=-\frac{\lambda g}{2\sqrt3d},\\
+\omega^2&=\frac{g}{2\sqrt3d},\\
+\Aboxed{T&=2\pi\sqrt{\frac{2\sqrt3d}{g}}}.
+\end{align*}
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig1-2}
+\caption{(a) 위 도선이 받는 힘. (b) 단위 길이당 위쪽 자기력은 무게 $\lambda g$와 두 번 만난다. 화살표로 표시한 알짜 연직력이 도선을 $y_+$ 쪽으로는 되돌리고 $y_-$에서는 밀어낸다는 점을 읽으면 된다.}\label{ko:fig1-2}
+\end{figure}
+
+\begin{thinkfurther}{연직으로 안정하면 옆으로도 안정할까?}
+위 도선을 옆으로 $x$만큼 조금 옮겨 수평 성분을 더하면 $f_x\simeq K(y_0^2-d^2)x/(d^2+y_0^2)^2$이다. 연직으로 안정한 쪽에서는 오히려 옆으로 더 밀려난다. 예제~1-2에서 운동 방향을 제한한 이유다.
+\end{thinkfurther}
+\notesfill

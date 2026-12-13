@@ -1,0 +1,22 @@
+%% Fig 3.1 — normalised RL transients
+\begin{tikzpicture}[font=\small]
+\begin{axis}[width=12.5cm,height=6.0cm,xmin=0,xmax=5,ymin=0,ymax=1.08,axis lines=left,
+  xlabel={$t/\tau$},ylabel={\EK{normalised current}{정규화한 전류}},
+  xtick={0,1,2,3,4,5},ytick={0,0.368,0.632,1},yticklabels={$0$,$0.368$,$0.632$,$1$},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},
+  legend style={font=\footnotesize,at={(0.98,0.55)},anchor=east,draw=softgray!50},clip=false]
+  \addplot[cI,line width=1.3pt,domain=0:5,samples=120] {1-exp(-x)};
+  \addlegendentry{$I_{\rm on}/(V_s/R)=1-e^{-t/\tau}$}
+  \addplot[cB,line width=1.3pt,domain=0:5,samples=120,densely dashed] {exp(-x)};
+  \addlegendentry{$I_{\rm off}/I_0=e^{-t/\tau}$}
+  \draw[softgray,densely dotted] (axis cs:1,0) -- (axis cs:1,0.632) -- (axis cs:0,0.632);
+  \draw[softgray,densely dotted] (axis cs:1,0.368) -- (axis cs:0,0.368);
+  \fill[cI] (axis cs:1,0.632) circle (2.3pt); \fill[cB] (axis cs:1,0.368) circle (2.3pt);
+  \node[cI,anchor=south east,font=\footnotesize] at (axis cs:0.98,0.66) {63.2\,\%};
+  \node[cB,anchor=north west,font=\footnotesize] at (axis cs:1.04,0.35) {36.8\,\%};
+  \draw[cI!60,densely dashed] (axis cs:0,0) -- (axis cs:1,1);
+  \draw[->,cI!60,thin] (axis cs:2.15,0.3) -- (axis cs:1.03,0.98);
+  \node[cI!70!black,font=\scriptsize,anchor=west,align=left] at (axis cs:2.15,0.3) {\EK{initial slope reaches the final value at $t=\tau$}{처음 기울기로 계속 가면 $t=\tau$에 최종값}};
+  \draw[softgray,densely dotted] (axis cs:0,1) -- (axis cs:5,1);
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,103 @@
+%% Unit 7 — Wave Optics I
+\chapter{Wave Optics I}\label{en:ch7}
+\lectureref{20261211.pdf}
+
+\section{Key Concepts}
+
+\subsection*{Young's double slit}
+Stable fringes require a well-defined relative phase over the observation time and overlapping polarization components. Monochromatic light simplifies the pattern. For two equal, narrow, in-phase slits of spacing $d$ in the far field, use the wavelength $\lambda$ in the surrounding medium.
+\begin{keyformula}
+\[\Delta r\simeq d\sin\theta,\qquad I=I_{\max}\cos^2\!\left(\frac{\pi d\sin\theta}{\lambda}\right).\]
+\tcblower
+Two equal, narrow, in-phase slits; far field; $\lambda$ is the wavelength in the surrounding medium.
+\end{keyformula}
+\begin{keyformula}
+\begin{alignat*}{2}
+d\sin\theta_{\rm bright}&=m\lambda,&\qquad y_{\rm bright}&\simeq\frac{m\lambda L}{d},\\
+d\sin\theta_{\rm dark}&=(m+\tfrac12)\lambda,&\qquad y_{\rm dark}&\simeq\frac{(m+1/2)\lambda L}{d}.
+\end{alignat*}
+\tcblower
+$m$ any integer giving a physical angle. Screen positions: $|y|\ll L$, so $\sin\theta\simeq\tan\theta=y/L$.
+\end{keyformula}
+Here $m$ is any integer giving a physical angle. The screen coordinates use $\sin\theta\simeq\tan\theta=y/L$ for $|y|\ll L$. Finite slit width adds a diffraction envelope.
+
+\subsection*{Reflected phase and thin films}
+At normal incidence between transparent, nonmagnetic media, reflection from lower to higher index adds $\pi$ to the electric-field phase. Higher to lower adds zero. Count the \textbf{relative} phase change. At near-normal incidence the extra optical path is approximately $2nt$ for thickness $t$. Use vacuum wavelength $\lambda_0$.
+
+For an air–film–air stack with $n>1$, only one reflection flips phase. For $m=0,1,2,\ldots$,
+\begin{keyformula}
+\[2nt_{\rm bright}=(m+\tfrac12)\lambda_0,\qquad 2nt_{\rm dark}=m\lambda_0.\]
+\tcblower
+Reflected light, near-normal incidence, exactly one phase flip (e.g.\ air–film–air with $n>1$); $\lambda_0$ in vacuum.
+\end{keyformula}
+With zero or two phase flips, exchange bright and dark. For $n_1<n_f<n_2$, a quarter-wave coating minimizes reflection at the design wavelength. Complete cancellation also requires matched reflected amplitudes, giving the index condition below.
+\begin{keyformula}
+\[t_{\min}=\frac{\lambda_0}{4n_f},\qquad n_f=\sqrt{n_1n_2}.\]
+\tcblower
+$n_1<n_f<n_2$ (two flips); normal incidence; design wavelength $\lambda_0$. $n_f=\sqrt{n_1n_2}$ only for complete cancellation.
+\end{keyformula}
+At oblique incidence the propagation term becomes $2nt\cos\theta_f$ with internal angle $\theta_f$. Check polarization and reflection phases separately. In the ideal Lloyd mirror model, a single phase reversal makes the zero-path-difference fringe dark.
+
+\subsection*{Single-slit diffraction}
+For a slit of width $a$, a useful free-space far-field criterion is $a^2/(\lambda L)\ll1$. A lens can also form the Fraunhofer pattern at its focal plane. The minima exclude order zero.
+\begin{keyformula}
+\[a\sin\theta_{\rm dark}=m\lambda,\quad m=\pm1,\pm2,\ldots,\qquad \Delta y_{\rm central}\simeq\frac{2\lambda L}{a}.\]
+\tcblower
+Far field ($a^2/(\lambda L)\ll1$) or lens focal plane; $m\neq0$; width formula for small angles.
+\end{keyformula}
+The central peak spans the first minima on either side. At small angles it is twice the width between adjacent minima on one side.
+
+\subsection*{Gratings and Bragg diffraction}
+A grating of spacing $d$ at normal incidence has principal maxima at $d\sin\theta=m\lambda$. More illuminated slits sharpen the peaks. For X-rays scattered by adjacent crystal planes a distance $d$ apart, measure $\theta$ from the \textbf{plane}. The incoming and outgoing segments each add $d\sin\theta$.
+\begin{keyformula}
+\[2d\sin\theta=m\lambda,\qquad m=1,2,\ldots\]
+\tcblower
+Bragg reflection from crystal planes of spacing $d$; $\theta$ measured from the plane, not from its normal.
+\end{keyformula}
+
+\section{Advanced Worked Examples}
+
+\begin{example}{7-1}{Glass over one slit and immersion in water}[en:ex7-1]
+Two slits a distance $d$ apart illuminate a screen at $L$. Assume normal illumination, air index 1 and small angles. Cover the upper slit with glass of index $n$ and thickness $t$. Find the central fringe shift. Then remove the glass and immerse the entire apparatus in water of index $n_w$. Find the fringe spacing.
+\end{example}
+\begin{solution}
+\stp{Optical path} The glass replaces the same thickness of air, adding $nt-t$. Take upward $y$ as positive. Moving upward shortens the path from the upper slit relative to the lower slit.
+\begin{align*}
+\Delta_{\rm opt}&=r_1+(n-1)t-r_2\\
+&\simeq(n-1)t-d\sin\theta\\
+&\simeq(n-1)t-\frac{dy}{L}.
+\end{align*}
+\stp{Result} Set $\Delta_{\rm opt}=0$. The center moves toward the covered slit (Figure~\ref{en:fig7-1}). In water the frequency is unchanged and $\lambda_w=\lambda_0/n_w$.
+\[\boxed{y_0\simeq\frac{(n-1)tL}{d}},\qquad \boxed{\Delta y'\simeq\frac{\lambda_0L}{n_wd}}.\]
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig7-1}
+\caption{Glass over slit $S_1$. Read the shift: the zero-optical-path point moves up by $y_0$ toward the covered slit, while the fringe spacing $\lambda L/d$ is unchanged.}\label{en:fig7-1}
+\end{figure}
+
+\begin{example}{7-2}{Newton's rings in reflected light}[en:ex7-2]
+The convex face of a plano-convex lens of curvature radius $R$ touches a glass plate. Illuminate normally with wavelength $\lambda_0$ in air. Find the gap $t(r)$ for $r\ll R$, the dark-ring radii, and the change when a liquid of index $1<n_L<n_g$ fills the gap. Both glass pieces have index $n_g$.
+\end{example}
+\begin{solution}
+\stp{Gap} Geometry gives $R^2=r^2+(R-t)^2$. Since $t\ll R$, drop the quadratic term in $t$.
+\[r^2=2Rt-t^2,\qquad t(r)\simeq\frac{r^2}{2R}.\]
+\stp{Phase flips} Reflection at the lower lens surface has no phase flip. Reflection at the plate adds $\pi$. Thus the center is dark even at zero gap. In air the minimum condition is $2t=m\lambda_0$.
+\[\frac{r_m^2}{R}\simeq m\lambda_0,\qquad \boxed{r_m\simeq\sqrt{m\lambda_0 R}},\quad m=0,1,2,\ldots\]
+\stp{Liquid} The liquid preserves the single phase flip, but the minimum condition becomes $2n_Lt=m\lambda_0$. The rings contract.
+\[\boxed{r_m'\simeq\sqrt{\frac{m\lambda_0R}{n_L}}\simeq\frac{r_m}{\sqrt{n_L}}}.\]
+\end{solution}
+
+\begin{figure}[!htb]
+\centering\fig{fig7-3}
+\caption{Newton's rings. Read the phase count in (a): only the reflection at the plate flips, so the contact point is dark, and in (b) the dark radii grow as $\sqrt m$, so the rings crowd together outward.}\label{en:fig7-3}
+\end{figure}
+
+\begin{thinkfurther}{Why can a double-slit maximum disappear?}
+A predicted interference maximum disappears when the single-slit envelope is zero. At the same angle, $d\sin\theta=m\lambda$ and $a\sin\theta=p\lambda$ with nonzero integer $p$. If $d=3a$, every accessible nonzero multiple of order 3 is missing. The central maximum survives.
+\end{thinkfurther}
+\begin{figure}[!htb]
+\centering\fig{fig7-2}
+\caption{Double-slit fringes for $d=3a$. Read the envelope: interference maxima sit at $a\sin\theta/\lambda=m/3$, and those with $m=\pm3$ fall exactly on the single-slit zeros $a\sin\theta=\pm\lambda$ and vanish.}\label{en:fig7-2}
+\end{figure}
+\notesfill

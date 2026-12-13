@@ -1,0 +1,39 @@
+%% 8 — Practice Problems and Solutions
+\renewcommand\chaplabelword{SELF-CHECK}
+\chapter{Practice Problems and Solutions}\label{en:ch8}
+
+Before calculating, predict the direction or trend. Give a unit with each numerical answer. Use the approximations in the opening guide (\hyperref[en:conv]{Conventions and Units}).
+
+\section{Problems}
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=1.6em,itemsep=0.9em]
+\item A straight 20\,cm wire carries 3.0\,A to the right in a 0.50\,T field into the page. Find the magnetic force and its direction.
+\item A 50-turn coil of area $20\,\mathrm{cm^2}$ per turn and resistance $4.0\,\Omega$ faces a field out of the page. The field falls uniformly from 0.60\,T to 0.20\,T in 0.10\,s. Neglect inductance. Find the induced current and its direction.
+\item A $0.20\,\mathrm H$ inductor and a $10\,\Omega$ resistor in series are connected to 12\,V DC at zero initial current. Find the current and stored energy after one time constant.
+\item A sinusoidal plane wave in vacuum has peak electric field $300\,\mathrm{V/m}$. Find the peak magnetic field, mean intensity and pressure on a perfect mirror at normal incidence.
+\item Light of vacuum wavelength 600\,nm enters water of index $4/3$ from air at $30^\circ$ to the normal. Find the refraction angle and wavelength. In a separate submerged setup, the same light strikes two slits normally, with $d=0.30\,\mathrm{mm}$ and $L=2.0\,\mathrm m$. Find the fringe spacing.
+\end{enumerate}
+{\color{softgray}\small Work space is left below; the solutions start on the next page.}
+\notesfill
+
+\section{Solutions}
+
+\subsection*{1. Magnetic force}
+The current and field are perpendicular. Right crossed with into the page gives upward on the page: $\hat x\times(-\hat z)=+\hat y$.
+\[F=I\ell B=(3.0\,\mathrm A)(0.20\,\mathrm m)(0.50\,\mathrm T)=0.30\,\mathrm N\quad\text{\small(up the page)}.\]
+
+\subsection*{2. Changing flux}
+The induced field must point out of the page to oppose the decrease. The current is counterclockwise. Convert the area using $1\,\mathrm{cm^2}=10^{-4}\,\mathrm{m^2}$.
+\[|\mathcal E|=50(2.0\times10^{-3}\,\mathrm{m^2})\frac{0.40\,\mathrm T}{0.10\,\mathrm s}=0.40\,\mathrm V,\qquad I=\frac{0.40\,\mathrm V}{4.0\,\Omega}=0.10\,\mathrm A.\]
+
+\subsection*{3. The first time constant}
+The final current is $1.2\,\mathrm A$. At $\tau=L/R=0.020\,\mathrm s$ the current has reached about 63.2\,\% of that value. The energy fraction is the square of the current fraction.
+\[I(\tau)=1.2(1-e^{-1})\,\mathrm A\simeq0.759\,\mathrm A,\qquad U_B=\tfrac12LI^2\simeq0.0575\,\mathrm J.\]
+
+\subsection*{4. Field amplitude and pressure}
+Average the squared field, then account for momentum reversal on reflection.
+\[B_0=\frac{E_0}c=1.00\,\mu\mathrm T,\qquad I=\frac{E_0^2}{2\mu_0c}\simeq119\,\mathrm{W/m^2},\qquad P=\frac{2I}{c}\simeq7.96\times10^{-7}\,\mathrm{Pa}.\]
+
+\subsection*{5. Refraction and fringe spacing}
+Snell's law gives $\sin\theta_2=3/8$, so $\theta_2\simeq22.0^\circ$. The frequency stays fixed. Use the shorter wavelength once in the spacing formula.
+\[\lambda_w=\frac{600\,\mathrm{nm}}{4/3}=450\,\mathrm{nm},\qquad \Delta y\simeq\frac{\lambda_w L}{d}=3.0\,\mathrm{mm}.\]
+\notesfill

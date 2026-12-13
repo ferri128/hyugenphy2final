@@ -1,0 +1,33 @@
+%% Fig 3.2 — coaxial cable: cross section and B(r)
+\begin{tikzpicture}[>={Latex[length=2.2mm]},font=\small]
+\begin{scope}[x=1cm,y=1cm]
+  \fill[cI!12] (0,0) circle (0.8);
+  \draw[ink,line width=0.9pt] (0,0) circle (0.8);
+  \draw[ink,line width=2.2pt] (0,0) circle (2.0);
+  \node[cI] at (0,0) {$\odot\,I$};
+  \foreach \a in {20,110,200,290} \node[cI,fill=white,inner sep=0.5pt] at (\a:2.0) {\footnotesize$\otimes$};
+  \foreach \rr in {0.5,1.25,1.65}{\draw[cB,line width=0.8pt,postaction={decorate},
+     decoration={markings,mark=at position 0.13 with {\arrow{Latex[length=2mm]}},mark=at position 0.63 with {\arrow{Latex[length=2mm]}}}] (0,0) circle (\rr);}
+  \draw[->,softgray] (0,0) -- (-35:0.8) node[pos=0.75,below left=-1pt,font=\footnotesize] {$a$};
+  \draw[->,softgray] (0,0) -- (235:2.0) node[pos=0.7,left,font=\footnotesize] {$b$};
+  \node[cB,font=\footnotesize] at (1.42,1.45) {$\vec B$};
+  \node[font=\footnotesize,align=center] at (0,-2.55) {\EK{(a) cross section; $B=0$ for $r>b$}{(a) 단면; $r>b$에서 $B=0$}};
+\end{scope}
+\begin{scope}[xshift=3.9cm,yshift=-1.9cm]
+\begin{axis}[width=8.4cm,height=5.2cm,xmin=0,xmax=3.4,ymin=0,ymax=1.15,axis lines=left,
+  xlabel={$r/a$},ylabel={$B\ [\mu_0 I/(2\pi a)]$},
+  xtick={0,1,2.5},xticklabels={$0$,$1$,$b/a=2.5$},ytick={0,0.4,1},
+  tick label style={font=\footnotesize},label style={font=\footnotesize},clip=false]
+  \addplot[cB,line width=1.3pt,domain=0:1] {x};
+  \addplot[cB,line width=1.3pt,domain=1:2.5,samples=60] {1/x};
+  \addplot[cB,line width=1.3pt] coordinates {(2.5,0) (3.4,0)};
+  \draw[cB,densely dotted] (axis cs:2.5,0.4) -- (axis cs:2.5,0);
+  \node[font=\scriptsize,anchor=south] at (axis cs:0.5,0.55) {$\propto r$};
+  \node[font=\scriptsize,anchor=south west] at (axis cs:1.6,0.62) {$\propto 1/r$};
+  \node[font=\scriptsize,anchor=south] at (axis cs:3.0,0.03) {$0$};
+  \node[font=\scriptsize,softgray,anchor=north west,align=left] at (axis cs:0.05,0.25) {\EK{core: $U_1$}{내부 도체: $U_1$}};
+  \node[font=\scriptsize,softgray,anchor=north west,align=left] at (axis cs:1.25,0.25) {\EK{gap: $U_2$}{도체 사이: $U_2$}};
+\end{axis}
+\node[font=\footnotesize] at (3.1,-1.5) {(b)};
+\end{scope}
+\end{tikzpicture}
