@@ -1,0 +1,195 @@
+\unit{해설 4}{전자기파 I 해설}{전자기파 I 해설}{Solutions for Unit 4}{전자기파 I 해설}\label{sol:ch4}
+
+\begin{hardsol}{4.1}{단자를 끊은 축전기 안의 순환 자기장}{4-1}
+\stp{1단계. (a) 먼저 극판 전체의 전하 보존을 쓴다}
+면적 평균 전도도는 $\bar\sigma=2\int_0^R\sigma(r)r\,\ud r/R^2=2\sigma_0$이다. 양극 전하 $\epsilon_0\pi R^2 E$의 감소율이 전체 누설 전류이므로 $\epsilon_0\dot E=-2\sigma_0 E$이다. 따라서
+\begin{align*}
+ E(t)&=E_0e^{-2\sigma_0t/\epsilon_0},\\
+ J_{\rm tot}&=\sigma(r)E+\epsilon_0\dot E
+ =\boxed{\sigma_0E(2r^2/R^2-1)} .
+\end{align*}
+$r=R/\sqrt2$에서 부호가 바뀐다. 안쪽에서는 변위 전류가 더 크며 극판을 따라 전하가 재분포한다.
+\stp{2단계. (b) 국소 밀도 대신 감싼 전류를 적분한다}
+$2\pi rB_\phi=2\pi\mu_0\int_0^{\min(r,R)}J_{\rm tot}(s)s\,\ud s$이므로
+\[
+ \boxed{B_\phi=\frac{\mu_0\sigma_0 E}{2}
+ \begin{cases}r(r^2/R^2-1),&0\le r<R,\\0,&r\ge R.\end{cases}}
+\]
+$|B_\phi|$의 내부 미분은 $1-3r^2/R^2$에 비례한다. 양 끝에서 0이므로 $r=R/\sqrt3$이 최대점이다. $R/\sqrt2$에서는 감싼 전류의 절댓값이 최대이지만 그 전에 이미 둘레의 증가가 더 빨라진다.
+\stp{3단계. (c) 옆면의 에너지 흐름을 누적한다}
+$\hat z\times\hat\phi=-\hat r$이므로 $S_r=-EB_\phi/\mu_0>0$이다.
+$y=a^2/R^2$, $U_0=\epsilon_0 E_0^2\pi R^2d/2$라 쓰면
+\begin{align*}
+ W_{\rm out}&=\pi a^2d\,\sigma_0(1-y)\int_0^\infty E^2\,\ud t
+ =\boxed{\tfrac12 U_0 y(1-y)},\\
+ Q_a&=2\pi d\int_0^a\sigma(r)r\,\ud r
+ \cdot\frac{\epsilon_0E_0^2}{4\sigma_0}
+ =\tfrac12 U_0 y(1+y).
+\end{align*}
+내부 전기 에너지 감소량 $U_0y$에서 $Q_a$를 빼면 첫 식이다.
+$y(1-y)=1/4-(y-1/2)^2$이므로
+\[
+ \boxed{a=R/\sqrt2,\qquad W_{\rm out}/U_0=1/8}
+\]
+이다.
+\begin{caution}
+$a\to R$이면 모든 초기 에너지가 전체 줄열이 된다. 단자가 열려 있다는 조건을 각 위치에 적용하면 내부의 에너지 이동을 놓친다. 시간에 따라 변하는 자기장이 만드는 전기장 보정은 준정적 근사에서 생략했다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{4.2}{한 시각의 장으로 복원하는 역류 펄스}{4-2}
+\stp{1단계. (a) 맥스웰 방정식을 진행 방향별로 묶는다}
+$\partial_t B=-\partial_x E$, $\partial_t E=-c^2\partial_x B$이다.
+각각 시간 미분 후 다른 식을 대입하면 $\partial_t^2 F=c^2\partial_x^2 F$가 $F=E,B$에 대해 성립한다. 두 식을 선형 결합하면
+\[
+ (\partial_t\pm c\partial_x)(E\pm cB)=0 .
+\]
+따라서 $(E\pm cB)/2$는 $x\mp ct$가 일정한 선 위에서 보존된다. $s=ct/a$로 두고 초기값을 그 선을 따라 옮기면
+\begin{gather*}
+ F_+=(1+u-s)G(u-s),\qquad F_-=-(u+s)G(u+s),\\
+ \boxed{E=F_++F_-,\qquad cB=F_+-F_-} .
+\end{gather*}
+\stp{2단계. (b) 에너지의 교차항이 소거된다}
+밀도는 $\epsilon_0(F_+^2+F_-^2)$, 흐름은 $\epsilon_0 c(F_+^2-F_-^2)$이다. 전 실수축에서 $\int e^{-2u^2}\,\ud u=\sqrt{\pi/2}$이고 부분적분으로 $\int u^2e^{-2u^2}\,\ud u$는 그 $1/4$이다. 홀수항은 사라지므로 $A=\epsilon_0aE_0^2\sqrt{\pi/2}$라 하면
+\[
+ \boxed{U_+=5A/4,\qquad U_-=A/4,\qquad
+ \dot x_{\rm cen}=c\,\frac{U_+-U_-}{U_++U_-}=\frac{2c}{3}} .
+\]
+마지막 식은 두 밀도 분포가 모양을 유지하며 각각 $\pm c$로 평행 이동하기 때문이다.
+\stp{3단계. (c) 한 점에서의 부호를 추적한다}
+$x=0$이면 $F_+=(1-s)G(s)$, $F_-=-sG(s)$이다.
+$S_x=\epsilon_0 c E_0^2(1-2s)e^{-2s^2}$이므로 $t_*=a/(2c)$에서 반전한다.
+왼쪽을 양으로 센 누적량은 $\ud t=(a/c)\,\ud s$를 써서
+\begin{align*}
+ -\int_{t_*}^{\infty}S_x\,\ud t
+ &=\epsilon_0 aE_0^2\int_{1/2}^{\infty}(2s-1)e^{-2s^2}\,\ud s\\
+ &=\boxed{\epsilon_0 aE_0^2\left[
+ \frac{e^{-1/2}}2-\sqrt{\frac{\pi}{8}}\,
+ \operatorname{erfc}(1/\sqrt2)\right]} .
+\end{align*}
+여기서 $\operatorname{erfc}(z)=2\int_z^\infty e^{-w^2}\,\ud w/\sqrt\pi$이다.
+수치로 $t_*=1.00\,\mathrm{ns}$, $\dot x_{\rm cen}=2.00\times10^8\,\mathrm{m/s}$이다.
+\begin{caution}
+$s\to\infty$에서 원점의 흐름은 음의 쪽에서 0에 접근한다. 총에너지 중심이 오른쪽으로 이동해도 국소 흐름은 반대일 수 있다. 중첩장에 $E=cB$를 강제하면 왼쪽 진행 성분이 사라진다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{4.3}{감쇠파의 위상으로 복원하는 전도도}{4-3}
+\stp{1단계. (a) 공간 미분에서 감쇠 인자를 남긴다}
+$\psi=kx-\omega t$, $A=E_0e^{-\alpha x}$라 두면
+$\partial_t B_z=-\partial_x E_y=A(\alpha\cos\psi+k\sin\psi)$이다.
+정적 성분이 없으므로 시간 적분으로
+\[
+ \boxed{B_z=\frac A\omega(k\cos\psi-\alpha\sin\psi)} .
+\]
+$-\partial_x B_z=\mu_0\sigma E_y+c^{-2}\partial_t E_y$에 대입하면
+\[
+ \frac{2\alpha k\cos\psi+(k^2-\alpha^2)\sin\psi}{\omega}
+ =\mu_0\sigma\cos\psi+\frac{\omega}{c^2}\sin\psi .
+\]
+따라서 $\boxed{2\alpha k=\mu_0\sigma\omega,\quad k^2-\alpha^2=\omega^2/c^2}$이다.
+\stp{2단계. (b) 시간 지연과 열 발생을 분리한다}
+$B_z$는 $\cos(\psi+\delta)=\cos(\omega t-kx-\delta)$에 비례한다. 고정 위치에서 자기장 최대가 $\delta/\omega$만큼 늦다.
+\[
+ \delta=\arctan(\alpha/k),\qquad
+ \frac{cB_{\rm amp}}{E_{\rm amp}}=
+ \sqrt{\frac{k^2+\alpha^2}{k^2-\alpha^2}} .
+\]
+한 주기 동안 $\cos\psi\sin\psi$의 평균은 0이고 $\cos^2\psi$의 평균은 $1/2$이다.
+\begin{align*}
+ \langle S_x\rangle&=\frac{kA^2}{2\mu_0\omega},\\
+ -\partial_x\langle S_x\rangle
+ &=\frac{\alpha k A^2}{\mu_0\omega}
+ =\frac{\sigma A^2}{2}=\langle J_yE_y\rangle .
+\end{align*}
+깊이 $x$까지 소모된 비율은 $1-e^{-2\alpha x}$이므로 $\boxed{x_{1/2}=\ln2/(2\alpha)}$이다.
+\stp{3단계. (c) 분산 관계로 미지수를 복원한다}
+\begin{align*}
+ \omega&=c\sqrt{k^2-\alpha^2}=1.20\times10^9\,\mathrm{rad/s},\\
+ \sigma&=\frac{2\alpha k}{\mu_0\omega}\simeq0.01989\,\mathrm{S/m},\\
+ \delta&\simeq30.96^\circ,\qquad cB_{\rm amp}/E_{\rm amp}=\sqrt{34}/4\simeq1.458,\\
+ x_{1/2}&\simeq0.1155\,\mathrm m,\qquad
+ \int_0^\infty\langle J_y E_y\rangle\,\ud x
+ =\frac{\sigma E_0^2}{4\alpha}\simeq23.87\,\mathrm{W/m^2}.
+\end{align*}
+\begin{caution}
+$\alpha\to0^+$이면 위상차가 사라지고 진폭비는 1, 절반 깊이는 무한대로 간다. 정확히 무손실이면 줄열은 0이다. 무한 깊이 적분과 무손실 극한의 순서를 바꿀 수 없다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{4.4}{멀어지는 거울 사이의 펄스 시계}{4-4}
+\stp{1단계. (a) 반사 사건의 시각을 소거한다}
+$t_n$에 오른쪽으로 출발하여 $T$에 움직이는 거울을 만난다면
+$c(T-t_n)=L+\beta cT$이다. 귀로의 거리도 반사 당시의 거리이므로
+\[
+ T=\frac{t_n+L/c}{1-\beta},\qquad
+ t_{n+1}=2T-t_n=b t_n+\frac{2L}{c(1-\beta)},\quad
+ b=\frac{1+\beta}{1-\beta}.
+\]
+$t_n+L/(\beta c)$가 공비 $b$인 등비수열이므로
+\[
+ \boxed{t_n=\frac{L}{\beta c}(b^n-1),\qquad
+ \frac{t_{n+1}-t_n}{t_n-t_{n-1}}=b\quad(n\ge1)} .
+\]
+\stp{2단계. (b) 반송파와 펄스 양 끝을 따로 추적한다}
+후퇴하는 거울계로 갈 때와 반사 후 돌아올 때 진동수에 각각 $b^{-1/2}$이 곱해진다. 고정 거울에서는 변하지 않는다. 앞끝과 뒤끝의 귀환 시각을 빼면 상수항이 지워져 시간 간격은 매번 $b$배가 된다.
+\[
+ \boxed{f_n=f_0 b^{-n},\qquad \Delta_n=\Delta_0 b^n,\qquad
+ U_n=U_0 b^{-n}} .
+\]
+에너지는 광자 수가 보존되므로 진동수에 비례한다. $j$번째 움직이는 거울 반사에서 빛의 운동량이 $U_{j-1}/c$에서 $-U_j/c$로 바뀐다. 따라서
+\begin{align*}
+ J_n&=\sum_{j=1}^n\frac{U_{j-1}+U_j}{c}
+ =\frac{U_0}{c}\frac{b+1}{b-1}(1-b^{-n})
+ =\boxed{\frac{U_0}{\beta c}(1-b^{-n})},\\
+ W_n&=\beta c J_n=\boxed{U_0-U_n}.
+\end{align*}
+일정 속도를 유지하는 외력이 이 일을 회수한다.
+\stp{3단계. (c) 세 번의 왕복을 합산한다}
+$b=2$, $L/(\beta c)=15\,\mathrm{ns}$이므로
+\begin{align*}
+ t_3&=105\,\mathrm{ns},& f_3&=60\,\mathrm{THz},&\Delta_3&=80\,\mathrm{ps},\\
+ J_3&=7.00\times10^{-11}\,\mathrm{N\,s},&
+ W_3&=7.00\,\mathrm{mJ},&U_3&=1.00\,\mathrm{mJ}.
+\end{align*}
+\begin{caution}
+$\beta\to0$이면 $b^n\simeq1+2n\beta$이므로 $t_n\to2nL/c$, $J_n\to2nU_0/c$이나 일은 0으로 간다. 고정 거울의 충격량을 움직이는 거울의 합에 섞지 않는다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{4.5}{반사광도 앞으로 가는 비스듬한 입사}{4-5}
+\stp{1단계. (a) 거울계에서 법선 파수만 뒤집는다}
+입사파의 $p=fu$이다. $f'=\gamma f(1-\beta u)$,
+$p'=\gamma f(u-\beta)>0$에서 반사한 뒤 $(f',-p')$에 역변환을 적용한다.
+\begin{align*}
+ D&=\gamma(f'-\beta p')/f
+ =\boxed{\frac{1-2\beta u+\beta^2}{1-\beta^2}},\\
+ Du_r&=\gamma(-p'+\beta f')/f
+ =\frac{2\beta-(1+\beta^2)u}{1-\beta^2},\\
+ u_r&=\boxed{\frac{2\beta-(1+\beta^2)u}{1-2\beta u+\beta^2}} .
+\end{align*}
+고정된 접선 좌표에서 거울을 따라 위상의 시간 미분은 입사파의 경우 $-2\pi f(1-\beta u)$이다. 위 두 식에서 $D-\beta Du_r=1-\beta u$이므로 반사파도 같다.
+\stp{2단계. (b) 반사파와 경계의 상대 위치를 비교한다}
+분모 $H=1-2\beta u+\beta^2=(\beta-u)^2+1-u^2$는 양수이다.
+\[
+ u_r-\beta=\frac{(\beta-u)(1-\beta^2)}{H}<0 .
+\]
+따라서 반사광이 앞으로 가도 거울이 더 빠르다. 분자 $2\beta-(1+\beta^2)u$의 작은 근을 $\beta_* =u/(1+\sqrt{1-u^2})$라 하면 필요한 범위는 $\boxed{\beta_*<\beta<u}$이다.
+진동수비 식을 정리하면 $(1+D)\beta^2-2u\beta+1-D=0$이므로
+\[
+ \boxed{\beta_\pm=\frac{u\pm\sqrt{D^2+u^2-1}}{1+D}} .
+\]
+$D'(\beta)=2[2\beta-(1+\beta^2)u]/(1-\beta^2)^2$이다.
+양 끝 $0,u$에서 $D=1$이고 $\beta_*$에서 최솟값 $\sqrt{1-u^2}$을 갖는다. 따라서 $\sqrt{1-u^2}<D<1$일 때만 두 후보가 모두 가능하다. 작은 근은 $u_r<0$, 큰 근은 $u_r>0$에 해당한다.
+\stp{3단계. (c) 방향 정보로 속도를 선택한다}
+근호 안은 $1/9$이므로 $\beta_-=1/7$, $\beta_+=1/2$이다. 양의 방향 조건으로 $v=c/2=1.50\times10^8\,\mathrm{m/s}$를 얻는다.
+$f_r=520\,\mathrm{THz}$이고 $Du_r=1/3$에서 $u_r=5/13$이다.
+반사 에너지는 $DU$이며 접선 운동량은 변하지 않는다. 따라서
+\begin{align*}
+ J_x&=\frac{U}{c}(u-Du_r)\simeq\boxed{1.33\times10^{-11}\,\mathrm{N\,s}},\\
+ W&=\beta cJ_x=U(1-D)=\boxed{2.00\,\mathrm{mJ}} .
+\end{align*}
+\begin{caution}
+$u\to1$에서 $D\to(1-\beta)/(1+\beta)$, $u_r\to-1$로 수직 입사 결과를 회복한다. $\beta\to u^-$에서는 $D\to1$이지만 경계와 법선 속도가 같아지는 극한이라 실제 충돌 조건은 엄격한 부등식이다.
+\end{caution}
+\end{hardsol}

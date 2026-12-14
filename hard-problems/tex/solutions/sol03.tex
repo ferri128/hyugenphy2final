@@ -1,0 +1,182 @@
+\unit{해설 3}{패러데이 법칙, 인덕턴스와 교류 회로 해설}{패러데이 법칙과 교류 회로 해설}{Solutions for Unit 3}{패러데이 법칙, 인덕턴스와 교류 회로 해설}\label{sol:ch3}
+
+\begin{hardsol}{3.1}{두 번 감은 전압계와 전류의 역전}{3-1}
+\stp{1단계. (a) 공통 귀로의 전압을 소거한다}
+제2가지를 거꾸로 지나므로 그 저항 항에 음수가 붙는다. 코일 자체 유도 기전력 $-L\dot I_1$을 왼쪽으로 옮기면
+\begin{align*}
+ L\dot I_1+R_1I_1-R_2I_2&=\mathcal E,\\
+ V_m-R_2I_2&=n\mathcal E,\qquad I_2=-I_1-I_m .
+\end{align*}
+$p=R_2R_m/(R_2+R_m)$, $h=R_2/(R_2+R_m)$로 두면
+$R_2I_2=-pI_1-nh\mathcal E$이다. 따라서
+\[
+ L\dot I_1+(R_1+p)I_1=(1-nh)\mathcal E .
+\]
+유한한 기전력에서 $I_1(0^+)=0$이다. 정상해를 빼면 시정수 $\tau=L/(R_1+p)$인 지수 감쇠가 남는다.
+\[
+ \boxed{I_1=\frac{(1-nh)\mathcal E}{R_1+p}(1-e^{-t/\tau}),
+ \qquad V_m=n(1-h)\mathcal E-pI_1}
+\]
+\stp{2단계. (b) 계기가 바꾸는 전류와 경로 효과를 구분한다}
+정상 전류가 음수가 될 조건은 $\boxed{n>1+R_m/R_2}$이다.
+이상적인 계기에서는 $h\to0$, $p\to R_2$라서 $I_1$은 경로와 무관하다. 두 판독값은 각각 $-R_2I_1$과 $\mathcal E-R_2I_1$이다. 차 $V_m(1)-V_m(0)=\mathcal E$는 두 계기 경로로 만든 한 바퀴의 순환 적분이다.
+\stp{3단계. (c) 판독값으로 시각을 역산한다}
+$p=2\,\Omega$, $h=2/3$이므로 $\tau=1.25\,\mathrm{ms}$이고
+$I_1=-(1-e^{-t/\tau})\,\mathrm A$이다. $V_m=(10-2e^{-t/\tau})\,\mathrm V$가 단조 증가하여 목표값에 이르면 $e^{-t/\tau}=1/4$이다. 계기 전류는 판독값을 $R_m$으로 나누고 나머지는 접점 법칙으로 구한다.
+\[
+ \boxed{t=\tau\ln4\simeq1.733\,\mathrm{ms},\quad
+ (I_1,I_2,I_m)=\left(-\frac34,-\frac{29}{12},\frac{19}{6}\right)\mathrm A}
+\]
+\begin{caution}
+$n=0$이고 $R_m\to\infty$이면 음의 판독값이 나온다. 두 단자가 같아도 리드선이 감싼 선속이 다르면 판독값이 달라진다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{3.2}{유도 가속 후 풀려나는 대전 입자}{3-2}
+\stp{1단계. (a) 원판의 선속으로 토크를 적분한다}
+$+z$에서 볼 때 반시계 방향을 양으로 잡는다. 홈의 반력은 토크도 일도 주지 않는다. 축대칭이므로 $2\pi R E_\phi=-\dot\Phi$이고
+\begin{align*}
+ \Phi_i-\Phi_f&=2\pi B_0\int_0^R\frac{\alpha r^3}{R^2}\,\ud r
+ =\tfrac12\pi\alpha B_0R^2,\\
+ \ell_z&=\int qR E_\phi\,\ud t=\frac{q}{2\pi}(\Phi_i-\Phi_f).
+\end{align*}
+$\omega_c=qB_0/m$으로 두면 $v_*=\ell_z/(mR)=\alpha\omega_c R/4$이다. 자기력은 순간 속도와 수직이므로
+\[
+ \boxed{\ell_z=\frac{\alpha qB_0R^2}{4},\qquad
+ W=\frac{m v_*^2}{2}=\frac{\alpha^2 q^2 B_0^2 R^2}{32m}}
+\]
+\stp{2단계. (b) 회전 중심과 원점을 구별한다}
+이탈점을 $(R,0)$으로 잡으면 속도는 $+y$, 자기력은 $+x$ 방향이다. 곡률 반지름 $\rho=mv_*/(qB_0)=\alpha R/4$인 시계 방향 원운동의 중심은 $(R+\rho,0)$이다. 이탈 후 시간 $t$에 대해
+\[
+ r^2=(R+\rho)^2+\rho^2-2(R+\rho)\rho\cos(\omega_c t).
+\]
+따라서 $\boxed{R\le r\le R(1+\alpha/2),\quad t_{\max}=\pi/\omega_c}$이다.
+한편 반지름 방향 속도는 $F_\phi=-qB_0\dot r$를 만든다. 따라서
+\[
+ \frac{\ud}{\ud t}(mr^2\dot\phi)=rF_\phi
+ =-\frac{\ud}{\ud t}\left(\frac{qB_0r^2}{2}\right).
+\]
+\stp{3단계. (c) 시간과 길이의 척도를 대입한다}
+$\omega_c=10^4\,\mathrm{s^{-1}}$, $\rho=R$이므로
+\begin{align*}
+ v_*&=400\,\mathrm{m/s}, & W/m&=8.00\times10^4\,\mathrm{J/kg},\\
+ r_{\max}&=0.120\,\mathrm m, &t_{\max}&\simeq0.314\,\mathrm{ms}.
+\end{align*}
+\begin{caution}
+$\alpha\to0$이면 궤도 폭은 0으로 간다. 정확히 0에서는 첫 최대 시각이 구별되지 않는다. 초기 가장자리 장을 원판 전체에 쓰면 각운동량이 두 배가 된다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{3.3}{결합 코일의 지연 전류와 열 분배}{3-3}
+\stp{1단계. (a) 합과 차의 감쇠 시간을 분리한다}
+$L\dot I_1+M\dot I_2+RI_1=0$과 첨자를 바꾼 식을 더하고 뺀다.
+$S_\pm=I_1\pm I_2$에 대해 $(L\pm M)\dot S_\pm+RS_\pm=0$,
+$S_\pm(0)=I_0$이다. $\tau_\pm=(L\pm M)/R$, $a=e^{-t/\tau_+}$, $b=e^{-t/\tau_-}$라 두면
+\[
+ \boxed{I_1=\tfrac12 I_0(a+b),\qquad I_2=\tfrac12 I_0(a-b)} .
+\]
+$\dot I_2=0$은 $b/a=\tau_-/\tau_+$이다. 왼쪽은 1에서 0으로 단조 감소하므로 양의 봉우리는 하나다.
+\begin{align*}
+ t_p&=\frac{\tau_+\tau_-}{\tau_+-\tau_-}\ln\frac{\tau_+}{\tau_-},\\
+ I_{2p}&=\frac{I_0}{2}\left(1-\frac{\tau_-}{\tau_+}\right)e^{-t_p/\tau_+}.
+\end{align*}
+\stp{2단계. (b) 열량 적분의 교차항을 보존한다}
+$\int_0^\infty a^2\,\ud t=\tau_+/2$이고 $b^2$도 같은 방식이다. 곱 $ab$의 감쇠율은 두 감쇠율의 합이므로 위 부호를 제1회로로 택하면
+\begin{align*}
+ Q_{1,2}&=\frac{RI_0^2}{4}\left(\frac{\tau_++\tau_-}{2}
+ \ \pm\frac{2\tau_+\tau_-}{\tau_++\tau_-}\right),\\
+ \boxed{Q_1=\frac{LI_0^2}{4}(2-k^2)}&,\qquad
+ \boxed{Q_2=\frac{LI_0^2}{4}k^2}.
+\end{align*}
+각 회로식에 자신의 전류를 곱해 합하면
+\[
+ \frac{\ud}{\ud t}\left[\frac L2(I_1^2+I_2^2)+MI_1I_2\right]
+ =-R(I_1^2+I_2^2).
+\]
+최종 에너지가 0이므로 합은 처음의 $LI_0^2/2$와 같다.
+\stp{3단계. (c) 빠른 모드의 소멸을 해석한다}
+$\tau_+=6\,\mathrm{ms}$, $\tau_-=2\,\mathrm{ms}$이므로
+\[
+ t_p=3\ln3\,\mathrm{ms}\simeq3.296\,\mathrm{ms},\quad
+ I_{2p}=\frac{4}{3\sqrt3}\,\mathrm A\simeq0.770\,\mathrm A .
+\]
+$Q_1=84\,\mathrm{mJ}$, $Q_2=12\,\mathrm{mJ}$이다.
+$k\to1^-$이면 $\tau_-\to0$이고 $t_p\to0$, $I_{2p}\to I_0/2$이다. 고정된 $t>0$에서는 두 전류가 모두 $(I_0/2)e^{-Rt/(2L)}$에 접근한다.
+\begin{caution}
+$k\to0$이면 $Q_2\to0$이다. 반대 극한에서 처음부터 $k=1$로 놓으면 차 모드 식이 $RS_-=0$이 되어 주어진 초기값을 만족시킬 수 없다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{3.4}{결합 공진기의 전력 최대점 분열}{3-4}
+\stp{1단계. (a) 제2회로를 소거한다}
+$Z=R+iX$라 두면 $ZI_1+iKI_2=V$, $iKI_1+ZI_2=0$이다.
+따라서 $I_2=-iKV/(Z^2+K^2)$이고
+\begin{align*}
+ \boxed{Z_{\rm in}=Z+K^2/Z}&=R\left(1+\frac{K^2}{R^2+X^2}\right)
+ +iX\left(1-\frac{K^2}{R^2+X^2}\right),\\
+ P_2=R|I_2|^2&=\boxed{\frac{RV^2K^2}{(R^2+K^2-X^2)^2+4R^2X^2}} .
+\end{align*}
+\stp{2단계. (b) 분모를 완전제곱으로 바꾼다}
+분모는 $(X^2+R^2-K^2)^2+4R^2K^2$이다. $C$가 증가하면 $X$는 $-\infty$에서 $\omega L$ 직전까지 증가한다. $K<\omega L$이므로 양쪽 후보가 모두 허용된다.
+\[
+ \boxed{\begin{array}{c|c|c}
+ &X_{\rm opt}&P_{\max}\\ \hline
+ K\le R&0&RV^2K^2/(R^2+K^2)^2\\
+ K>R&\pm\sqrt{K^2-R^2}&V^2/(4R)
+ \end{array}}
+\]
+각 해마다 $C=1/[\omega(\omega L-X_{\rm opt})]$이다.
+입력 허수부는 $X=0$에서 항상 0이다. 그러나 $K>R$이면 그곳에서 $|X|$를 조금 키울 때 분모가 감소한다. 따라서 역률 1인 국소 최소점도 있다.
+\stp{3단계. (c) 전류비로 효율을 구한다}
+상호 유도는 평균 전력을 소모하지 않는다. $|I_2/I_1|^2=K^2/(R^2+X^2)$이므로
+\[
+ \eta=\frac{|I_2|^2}{|I_1|^2+|I_2|^2}
+ =\frac{K^2}{R^2+X^2+K^2}.
+\]
+$K=5\,\Omega$이므로 $X=-3,+3\,\Omega$에서 각각 $C\simeq76.92,142.86\,\mu\mathrm F$이다. 양쪽 모두 $P_2=36\,\mathrm W$, $\eta=0.500$이다.
+$X=0$이면 $C=100\,\mu\mathrm F$, $P_2=(57600/1681)\,\mathrm W\simeq34.27\,\mathrm W$, $\eta=25/41\simeq0.610$이다.
+\begin{caution}
+$K=R$에서 분모의 첫 변화는 $X^4$이다. 이차 미분만으로 극값을 놓칠 수 있다. $K\to0$이면 전달 전력은 0이며 실효값 계산에 $1/2$을 추가하지 않는다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{3.5}{유도 제동을 받는 막대의 첫 반동}{3-5}
+\stp{1단계. (a) 전류를 소거하고 감쇠를 분류한다}
+렌츠 법칙에 따라 $m\dot v=-gI$, $L\dot I+RI=gv$이다.
+$\gamma=R/(2L)$, $\omega_0=g/\sqrt{mL}$라 두면
+\[
+ \ddot v+2\gamma\dot v+\omega_0^2v=0,\qquad \dot v(0)=0.
+\]
+$\gamma>\omega_0$이면 $a=\sqrt{\gamma^2-\omega_0^2}$에 대해
+$v/v_0=e^{-\gamma t}[\cosh(at)+(\gamma/a)\sinh(at)]>0$이다.
+등호에서도 괄호는 $1+\gamma t$이다. 따라서 반동의 필요충분조건은 $\boxed{R<2g\sqrt{L/m}}$이다. 이때 $\nu=\sqrt{\omega_0^2-\gamma^2}$로 쓰면
+\begin{align*}
+ v&=v_0e^{-\gamma t}\left(\cos\nu t+\frac\gamma\nu\sin\nu t\right),\\
+ I&=-m\dot v/g=\frac{gv_0}{L\nu}e^{-\gamma t}\sin\nu t .
+\end{align*}
+\stp{2단계. (b) 첫 영점과 첫 극솟값을 구분한다}
+첫 영점은 제2사분면에 있다. 이때 $\sin\nu t_s=\nu/\omega_0$이므로
+\[
+ t_s=\frac{\pi-\arctan(\nu/\gamma)}{\nu},\qquad
+ I_s=v_0\sqrt{m/L}\,e^{-\gamma t_s}.
+\]
+두 운동식에 각각 $v,I$를 곱해 더하면 $(mv^2/2+LI^2/2)'=-RI^2$이다. 첫 역방향 속력의 극대는 다음 전류 영점 $t=\pi/\nu$에서 생긴다.
+\[
+ \boxed{Q_s=\tfrac12 mv_0^2(1-e^{-2\gamma t_s}),\qquad
+ |v_{\min}|=v_0e^{-\gamma\pi/\nu}}
+\]
+두 식을 시간 적분하면 $gx=LI+Rm(v_0-v)/g$이다.
+$v,I\to0$이므로 $\boxed{x_\infty=Rmv_0/g^2}$이고 $x_s-x_\infty=LI_s/g$이다.
+\stp{3단계. (c) 잔류 자기 에너지를 계산에 넣는다}
+$\gamma=1\,\mathrm{s^{-1}}$, $\nu=\sqrt3\,\mathrm{s^{-1}}$이므로
+\begin{align*}
+ t_s&=\frac{2\pi}{3\sqrt3}\,\mathrm s\simeq1.209\,\mathrm s,
+ &Q_s&\simeq4.099\,\mathrm J,\\
+ |v_{\min}|&\simeq0.489\,\mathrm{m/s},&
+ x_\infty&=1.500\,\mathrm m .
+\end{align*}
+첫 정지 시 $I_s\simeq0.895\,\mathrm A$라서 최종 위치를 $0.448\,\mathrm m$ 지난다.
+\begin{caution}
+$R\to0^+$에서 첫 정지까지의 열은 0으로 간다. 정확히 $R=0$이면 계속 진동하므로 최종 위치의 극한을 그대로 적용할 수 없다. 속도가 0일 때도 전류가 남아 반동을 일으킨다.
+\end{caution}
+\end{hardsol}

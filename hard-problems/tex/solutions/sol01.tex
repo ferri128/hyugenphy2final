@@ -1,0 +1,178 @@
+\unit{해설 1}{자기력과 자기장 II 해설}{자기력과 자기장 II 해설}{Solutions for Unit 1}{자기력과 자기장 II 해설}\label{sol:ch1}
+
+\begin{hardsol}{1.1}{유한한 코일이 기울어지는 임계장}{1-1}
+\stp{1단계. (a) 서로 마주 보는 두 요소}
+$C=\cos\theta$, $S=\sin\theta$, $M=NI\pi a^2$라 쓰자. 전류를 따라
+\[
+ \vec r=a(C\cos\phi,\sin\phi,-S\cos\phi),\qquad
+ \ud\vec F=NI B_z(\ud y,-\ud x,0).
+\]
+$\phi+\pi$에서 장은 같고 접선은 반대이므로 $\boxed{\vec F=0}$이다. 반면 지레팔도 반전하므로 토크는 더해진다. $\ud\tau_y=z\,\ud F_x$에서
+\begin{align*}
+ \tau_y&=-NIa^2 S\int_0^{2\pi}(B_0-ga^2 C^2\cos^2\phi)\cos^2\phi\,\ud\phi\\
+ &=-MS(B_0-3qC^2),\qquad
+ \boxed{U=-M(B_0 C-qC^3)} .
+\end{align*}
+이때 $\ud\vec F$는 같은 위치의 $N$개 전류 요소를 합한 힘이다. 코사인의 제곱과 네제곱의 적분은 각각 $\pi,3\pi/4$이고 $\tau_y=-\ud U/\ud\theta$이다.
+
+\stp{2단계. (b) 평형의 개수와 곡률}
+$U'=0$에서 $S=0$ 또는 $C^2=B_0/(3q)$이다. 각도에 대한 이차 미분은
+\[
+ U''=MC(B_0-3qC^2+6qS^2).
+\]
+$B_0>3q$이면 $0$은 안정, $\pi$는 불안정이다. $B_0<3q$이면 두 판정이 뒤바뀌며, 새로 생긴 네 평형 중 $C>0$인 두 점은 안정, $C<0$인 두 점은 불안정이다.
+$B_0=3q$에서는 $U'=3Mq\sin^3\theta$이다. 작은 변위 $\delta$에 대해
+\[
+ U(\delta)-U(0)\simeq \tfrac34 Mq\delta^4,\qquad
+ U(\pi+\delta)-U(\pi)\simeq-\tfrac34 Mq\delta^4 .
+\]
+따라서 $0$만 안정이고 선형 복원력은 없다.
+
+\stp{3단계. (c) 기울어진 코일의 진동}
+$J\ddot\delta=-U''(\theta_*)\delta$이므로 $C_*=\cos\theta_*>0$에서
+\[
+ \boxed{\omega^2=\frac MJ
+ \begin{cases}
+ B_0-3q & B_0\ge 3q,\\
+ 6qC_*(1-C_*^2)& B_0<3q .
+ \end{cases}}
+\]
+$q=0.400\,\mathrm T$, $M=2\pi\,\mathrm{A\,m^2}$이므로 $C_*=1/2$이다.
+$\boxed{\theta_*=60^\circ,\quad\omega\simeq16.81\,\mathrm{rad/s}}$이다.
+\begin{caution}
+$g\to0$이면 $\omega^2\to MB_0/J$이다. 중심장만 쓰면 테두리에서 장이 반전되는 효과와 안정 평형의 분기를 모두 놓친다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{1.2}{두 원형 코일 사이의 사차 진동}{1-2}
+\stp{1단계. (a) 축상장의 곡률}
+한 도선에서 축 방향 거리가 $s$이면 $\ud\vec\ell\times\vec R$의 축 성분은 $a^2\ud\phi$이고 횡성분은 대칭으로 사라진다. $f(s)=(a^2+s^2)^{-3/2}$로 두면
+\begin{align*}
+ B(z)&=\frac{\mu_0 I a^2}{2}\{f(z-h)+f(z+h)\},\\
+ f''(s)&=\frac{3(4s^2-a^2)}{(a^2+s^2)^{7/2}} .
+\end{align*}
+쌍극자의 에너지 $-\mu B$에서 $F_z=\mu B'$이다. $B'(0)=0$이고 $B''(0)=0$이려면 $\boxed{2h=a}$이다.
+
+\stp{2단계. (b) 사차항의 부호}
+$u=z/a$라 놓고 두 도선의 기여를 중심장 $B_c$로 나눈다.
+\begin{align*}
+ B_c&=\frac{\mu_0 I}{a}(4/5)^{3/2},\\
+ \frac{B(z)}{B_c}&=\frac12\sum_{\sigma=\pm1}
+ [1+\tfrac45(u^2+\sigma u)]^{-3/2}
+ =1-\frac{144}{125}u^4+O(u^6).
+\end{align*}
+실제로 $(1+x)^{-3/2}$의 이차부터 사차까지의 계수는 $15/8,-35/16,315/128$이다. $u^4$의 계수는 이들에 각각 $(4/5)^2,3(4/5)^3,(4/5)^4$을 곱한 합이다. 홀수항은 상쇄된다. 따라서
+\[
+ \boxed{U-U(0)\simeq Dz^4,\qquad D=\frac{144\mu B_c}{125a^4}>0}
+\]
+이며 복원력이 $-4Dz^3$으로 시작하는 안정 평형이다.
+
+\stp{3단계. (c) 전환점까지 걸리는 시간}
+에너지 보존으로 $m\dot z^2/2=D(A^4-z^4)$이다. 원점부터 전환점까지의 시간을 네 배 하고 $s=z/A$로 바꾸면
+\[
+ \boxed{T\simeq\frac4A\sqrt{\frac{m}{2D}}
+ \int_0^1\frac{\ud s}{\sqrt{1-s^4}}}.
+\]
+적분은 약 $1.31103$이고 $B_c\simeq0.8992\,\mathrm{mT}$, $T\simeq32.59\,\mathrm s$이다. 생략한 육차항에 의한 상대 보정은 $O((A/a)^2)$이다.
+\begin{caution}
+$A\to0$이면 $T\to\infty$이다. 선형 진동수가 0이어도 유한 진폭에서는 되돌아온다. 쌍극자 방향을 반대로 고정하면 사차항의 부호도 바뀐다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{1.3}{원통 전류막 안의 영점과 안장점}{1-3}
+\stp{1단계. (a) 거리와 방향을 함께 전개}
+띠에서 관측점까지의 벡터를 $(X,Y)$라 하면 $X+iY=w-ae^{i\phi}$이다. 무한 도선의 장은 $(-Y,X)/(X^2+Y^2)$에 비례하므로
+\begin{align*}
+ B_y+iB_x
+ &=\frac{\mu_0a}{2\pi}\int_0^{2\pi}
+ \frac{K_z(\phi)}{w-ae^{i\phi}}\,\ud\phi\\
+ &=-\frac{\mu_0}{2\pi}\sum_{j=0}^\infty
+ (w/a)^j\int_0^{2\pi} K_z(\phi)e^{-i(j+1)\phi}\,\ud\phi .
+\end{align*}
+$|w|<a$이므로 급수를 항별 적분할 수 있다. 코사인을 두 지수함수로 나누면 $j=0,1$만 남고 적분은 각각 $\pi K_1,\pi K_2$이다. $G=\mu_0K_2/(2a)$로 쓰면
+\[
+ \boxed{B_x=-Gy,\qquad B_y=-\mu_0 K_1/2-Gx}.
+\]
+
+\stp{2단계. (b) 힘의 두 고유 방향}
+영점은 $\boxed{(x_*,0)=(-aK_1/K_2,0)}$이며 $K_1<K_2$일 때만 내부에 있다. $\xi=x-x_*$로 옮기면 $I\hat z\times\vec B$의 성분에서
+\[
+ \lambda\ddot\xi=IG\xi,\qquad \lambda\ddot y=-IGy .
+\]
+$\gamma=\sqrt{IG/\lambda}$라 하면 $\xi=Ae^{\gamma t}+Be^{-\gamma t}$, $y=C\cos\gamma t+D\sin\gamma t$이다. 한 방향에서 자라는 해가 있으므로 안장점이다.
+
+\stp{3단계. (c) 두 복원 계수의 일치}
+가로 복원 계수가 $k-IG$로 바뀐다. 이를 세로의 $IG$와 같게 두면
+\[
+ \boxed{k=2IG,\qquad\omega=\sqrt{IG/\lambda}} .
+\]
+$G=0.03142\,\mathrm{T/m}$이므로 $x_*=-4.00\,\mathrm{cm}$,
+$k\simeq0.6283\,\mathrm{N/m^2}$, $\omega\simeq3.963\,\mathrm{rad/s}$이다.
+\begin{caution}
+$K_2\to0$이면 내부장은 균일해지고 영점은 이미 원통 밖으로 벗어났다. 내부 급수로 외부 영점을 예측할 수 없다. $k$는 단위 길이당 용수철 상수다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{1.4}{늘어나지 않는 고리의 모양 불안정성}{1-4}
+\stp{1단계. (a) 경계의 일}
+접선 방향 힘이 없어 장력은 일정하다. 호 $\ud s$의 안쪽 장력 합력 $T\,\ud s/a$와 바깥쪽 자기력 $IB(a)\,\ud s$를 맞추면 $\boxed{T=IaB(a)}$이다.
+국소 법선 변위 $\delta l$에 대해 쓸고 간 부호 있는 면적은 $\delta l\,\ud s$이다. 따라서
+\[
+ \delta W=I\oint B\,\delta l\,\ud s
+ =I\,\delta\int_S B\,\ud A,\qquad U=-I\int_S B\,\ud A .
+\]
+고정 전류에서 기계적 일을 계산한 것이며 이상적인 길이 구속은 일을 하지 않는다.
+
+\stp{2단계. (b) 둘레를 먼저 보정}
+$\eta=r-a$이고 프라임을 $\phi$ 미분이라 쓰면
+\begin{align*}
+ \sqrt{r^2+(r')^2}&=a+\eta+\frac{(\eta')^2}{2a}+O(u^3/a^2),\\
+ \Delta L&=\frac{\pi u^2}{a}(2c+n^2/2)+O(u^3/a^2).
+\end{align*}
+따라서 $\boxed{c=-n^2/4}$이다. $H(r)=\int_0^r B(s)s\,\ud s$를 전개하고 $\int\eta\,\ud\phi=2\pi c u^2/a$, $\int\eta^2\,\ud\phi\simeq\pi u^2$를 쓴다.
+\begin{align*}
+ \Delta U&=-I\int_0^{2\pi}\left[aB(a)\eta+
+ \tfrac12\{B(a)+aB'(a)\}\eta^2\right]\ud\phi+O(u^3),\\
+ \Aboxed{\Delta U^{(2)}&=\frac{\pi Iu^2}{2}
+ \left[(n^2-1)B(a)-aB'(a)\right]} .
+\end{align*}
+
+\stp{3단계. (c) 가장 먼저 불안정해지는 모드}
+일차 길이 조건이 상수 모드를 없애고, 사인과 코사인의 직교성으로 서로 다른 모드의 이차 교차항은 사라진다. 도심의 일차 변위는 $\int_0^{2\pi}\eta(\cos\phi,\sin\phi)\,\ud\phi$에 비례하므로 도심을 고정하면 $n=1$도 제외된다. 계수는 $n$에 따라 증가하므로
+\[
+ \boxed{\text{병진 허용}\colon B'(a)<0,\qquad
+ \text{도심 고정}\colon aB'(a)<3B(a)} .
+\]
+주어진 거듭제곱 장에서는 계수가 $n^2-5$에 비례한다. 자유로우면 $n=1,2$, 도심 고정이면 $n=2$의 두 위상만 불안정하다.
+\begin{caution}
+균일장에서는 $n=1$이 병진 대칭 때문에 중립이다. 일반적으로 이차항이 0이면 고차항을 확인해야 한다. 둘레 보정을 빼면 균일장에서도 병진을 불안정으로 오판한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{1.5}{자기장 반전면을 가로지르는 입자의 표류}{1-5}
+\stp{1단계. (a) 속력과 속도 성분을 분리}
+로런츠 힘은 일을 하지 않으므로 $v_x^2+v_y^2=v^2$이다. 한편
+\[
+ m\dot v_y=-qbx\dot x=-\frac{qb}{2}\frac{\ud x^2}{\ud t},
+ \qquad \boxed{v_y=-\frac{qbx^2}{2m}} .
+\]
+따라서 $v_x=0$인 첫 위치는 $\boxed{L=\sqrt{2mv/(qb)}}$이다. 그곳에서 $m\dot v_x=qbLv_y=-qbLv<0$이므로 입자는 돌아선다.
+
+\stp{2단계. (b) 네 구간의 변위}
+$s=|x|/L$라 두면 $|v_x|=v\sqrt{1-s^4}$이고 $v_y=-vs^2$이다. $0,L,0,-L,0$ 순으로 지나는 네 구간 모두 $\ud t=L|\ud s|/(v\sqrt{1-s^4})$이다. $x$와 $v_x$의 부호가 달라져도 $v_y$는 양수가 되지 않는다.
+\[
+ D_j=\int_0^1\frac{s^j\,\ud s}{\sqrt{1-s^4}},\qquad
+ \boxed{T=4LD_0/v,\quad \Delta y=-4LD_2}.
+\]
+
+\stp{3단계. (c) 공간 척도의 소거}
+$u=s^4$로 바꾸면 $D_j=\tfrac14\int_0^1 u^{(j-3)/4}(1-u)^{-1/2}\,\ud u$이다.
+$D_0\simeq1.31103$, $D_2\simeq0.59907$이므로
+\[
+ \boxed{\overline v_y=-vD_2/D_0\simeq-0.45695v}.
+\]
+$b$는 $L$과 $T$를 같은 비율로 바꾼다. 수치로는 $L=0.100\,\mathrm m$, $T\simeq13.11\,\mu\mathrm{s}$, $\Delta y\simeq-0.2396\,\mathrm m$, $\overline v_y\simeq-1.828\times10^4\,\mathrm{m/s}$이다.
+\begin{caution}
+$b\to0^+$에서 한 주기 평균은 유한하지만 주기는 무한대로 간다. 유한한 관측 시간에 먼저 $b\to0$을 취하면 직선 운동이 된다. 두 극한은 서로 바꿀 수 없다.
+\end{caution}
+\end{hardsol}

@@ -1,0 +1,230 @@
+\section*{심화 보너스 해설 (Set B)}
+
+\begin{hardsol}{4.6}{원통 공진기에서 가장 민감한 유전체 위치}{4-6}
+\stp{1단계. (a) 벽과 축의 경계 조건}
+$E_z=E$라 쓰자. 패러데이 법칙의 $\phi$ 성분과 앙페르--맥스웰 법칙의 $z$ 성분에서
+\[
+ -E'=i\omega B_\phi,\qquad
+ (rB_\phi)'=-i\omega\mu_0\epsilon rE,\qquad
+ (rE')'+\omega^2\mu_0\epsilon rE=0
+\]
+을 얻는다. 끝판에서는 전기장이 법선 방향이고 옆벽에서는 $E(R)=0$이다. 진공에서 $k=\omega/c$라 두면 축에서 유한한 해는 $J_0(kr)$에 비례한다. 첫 영점을 택하면
+\begin{align*}
+ k_0&=\chi/R,\qquad \boxed{\omega_0=c\chi/R},\\
+ E^{(0)}&=E_m J_0(k_0r),\qquad
+ \boxed{B_\phi^{(0)}=-i(E_m/c)J_1(k_0r)}.
+\end{align*}
+
+\stp{2단계. (b) 장의 미지 보정량 소거}
+삽입 후 방정식에 $E^{(0)}$, 전 방정식에 $E$를 곱해 빼고 적분한다. 경계항 $[r(E^{(0)}E'-E{E^{(0)}}')]_0^R$은 축의 정칙성과 벽 조건 때문에 0이다. 유전체 경계에서도 접선장 $E,B_\phi$가 연속이라 내부 경계항이 상쇄된다. 따라서
+\[
+ (\omega^2-\omega_0^2)\int_0^R rE^{(0)}E\,dr
+ =-\omega^2\delta\int_{\mathcal A}rE^{(0)}E\,dr .
+\]
+양변의 적분 앞에 이미 일차 인자가 있으므로 같은 축 진폭으로 맞춘 $E$를 $E^{(0)}$로 대체할 수 있다. $f_0=\omega_0/(2\pi)$라 하면
+\[
+ \boxed{\frac{\Delta f}{f_0}=-\frac{\delta}{2}
+ \frac{\int_{\mathcal A}rJ_0^2(k_0r)\,dr}
+      {\int_0^R rJ_0^2(k_0r)\,dr}+O(\delta^2)}.
+\]
+첫 영점 전에는 $J_0>0$이고 $(xJ_0')'=-xJ_0<0$이므로 $J_0$는 감소한다. 같은 부피의 두 얇은 층을 바꿀 때 안쪽을 채우면 분자가 증가한다. 따라서 $|\Delta f|$는 $0\le r\le R\sqrt p$에서 최대, $R\sqrt{1-p}\le r\le R$에서 최소다.
+
+\stp{3단계. (c) 베셀함수 경계값 계산}
+$J_1'=J_0-J_1/x$를 쓰면 $[x^2(J_0^2+J_1^2)/2]'=xJ_0^2$이다. 반지름 $sR$까지의 가중 비율은
+\[
+ F(s)=\frac{s^2[J_0^2(\chi s)+J_1^2(\chi s)]}{J_1^2(\chi)}.
+\]
+$J_1(\chi)=0.5191475$, $F(1/2)=0.647195$, $1-F(\sqrt3/2)=0.00907160$이므로
+\begin{align*}
+ f_0&=\boxed{1.14822\,\mathrm{GHz}},\\
+ \Delta f_{\rm core}&\simeq\boxed{-7.431\,\mathrm{MHz}},\qquad
+ \Delta f_{\rm rim}\simeq\boxed{-104.2\,\mathrm{kHz}}.
+\end{align*}
+\begin{caution}
+$p=1$이면 두 배치는 같고 정확한 비 $f/f_0=(1+\delta)^{-1/2}$의 일차 전개와 맞는다. $p\to0$에서 벽 바로 안쪽은 장의 영점이므로 부피만으로 추정하면 편이 크기를 과대평가한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{4.7}{쌍극자 펄스가 구면을 통과할 때의 에너지}{4-7}
+\stp{1단계. (a) 지연 시각의 공간 미분}
+$\partial_t\vec E=c^2\nabla\times\vec B$이다. $r$ 성분에서는 $\partial_\theta\sin^2\theta=2\sin\theta\cos\theta$를 쓴다. $\theta$ 성분에서는 $t$를 고정하여
+\[
+ -\partial_r\left(\frac{p'}r+\frac{p''}c\right)
+ =\frac{p'}{r^2}+\frac{p''}{cr}+\frac{p'''}{c^2}
+\]
+를 얻는다. $\partial_tu=1$이고 초기장이 0이므로 시간 적분하면
+\begin{align*}
+ E_r&=\boxed{\frac{2\cos\theta}{4\pi\epsilon_0}
+ \left(\frac{p}{r^3}+\frac{p'}{cr^2}\right)},\\
+ E_\theta&=\boxed{\frac{\sin\theta}{4\pi\epsilon_0}
+ \left(\frac{p}{r^3}+\frac{p'}{cr^2}+\frac{p''}{c^2r}\right)}.
+\end{align*}
+
+\stp{2단계. (b) 무한히 멀리 남는 항과 나머지}
+구면을 통과하는 성분은 $S_r=E_\theta B_\phi/\mu_0$이다. $\int\sin^2\theta\,d\Omega=2\pi\int_0^\pi\sin^3\theta\,d\theta=8\pi/3$이고 $K=1/(6\pi\epsilon_0)$라 두면
+\begin{align*}
+ P_r&=K\left[\frac{pp'}{r^3}+\frac{pp''+p'^2}{cr^2}
+       +\frac{2p'p''}{c^2r}+\frac{p''^2}{c^3}\right],\\
+ P_\infty&=\frac{Kp''^2}{c^3},\qquad
+ \boxed{P_r=P_\infty+\frac{dW_r}{dt}},\\
+ W_r&=K\left[\frac{p^2}{2r^3}+\frac{pp'}{cr^2}
+                      +\frac{p'^2}{c^2r}\right]\\
+ &=\boxed{\frac{K}{2r^3}
+ \left[\left(p+\frac{rp'}c\right)^2+\left(\frac{rp'}c\right)^2\right]}\ge0 .
+\end{align*}
+구면마다 같은 지연 시각 구간을 비교한다. 적분한 전미분 항은 양 끝 $W_r$의 차다. 도달 전 상태가 0이므로 펄스 후에도 $p,p'$가 0으로 돌아오면 모든 구면에서 같은 총에너지를 얻는다. 유한한 총 복사 에너지를 위해 $\int p''^2\,du<\infty$도 필요하다.
+
+\stp{3단계. (c) 펄스 절반까지의 통과량}
+$p,p'$가 양 끝에서 연속이므로 $p''$에는 충격 항이 없다. 내부에서는 $p''=2\pi^2p_0\cos(2\pi u/T)/T^2$이다. 제곱은 중점에 대해 대칭이다.
+\begin{align*}
+ U_{\rm rad}&=\frac K{c^3}\int_0^T p''^2\,du
+ =\frac{2K\pi^4p_0^2}{c^3T^3},\\
+ U_{\rm mid}&=\frac{U_{\rm rad}}2+\frac{Kp_0^2}{2r^3},
+ \qquad \boxed{\frac{U_{\rm mid}}{U_{\rm rad}}=\frac12+\frac{1}{4\pi}}.
+\end{align*}
+중점에서 $p=p_0,p'=0$을 썼다. $r=9.549\,\mathrm{cm}$에서
+\[
+ \boxed{U_{\rm rad}=43.23\,\mathrm{pJ},\qquad
+ U_{\rm mid}=25.06\,\mathrm{pJ}}.
+\]
+\begin{caution}
+$r\to\infty$에서 $u$를 고정하면 $W_r\to0$이고 중점까지 정확히 절반이 지난다. 유한 거리에서는 $W_r$가 양수여도 그 시간 미분은 음수일 수 있다. 순간 전력 전체를 영구히 빠져나가는 복사로 해석하면 안 된다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{4.8}{전자기장 에너지 밀도가 최소인 관성계}{4-8}
+\stp{1단계. (a) 두 불변량으로 하한 만들기}
+수직면에서 $T\vec a=\boldsymbol\beta\times\vec a$라 하자. $T$는 반대칭이고 $(T\vec a)\cdot(T\vec b)=\beta^2\vec a\cdot\vec b$이다. 아래 두 식에서 우변의 벡터는 수직 성분만 쓴다.
+\begin{align*}
+ E_\perp'^2-F_\perp'^2
+ &=\gamma^2(1-\beta^2)(E_\perp^2-F_\perp^2),\\
+ \vec E'_\perp\cdot\vec F'_\perp
+ &=\gamma^2(1-\beta^2)\vec E_\perp\cdot\vec F_\perp.
+\end{align*}
+첫 식의 교차항은 반대칭으로 상쇄되고 둘째 식에서 각 벡터는 자신의 $T$ 변환에 수직이다. 평행 성분을 더하면 $A=E^2-F^2$, $B_*=\vec E\cdot\vec F$가 보존된다. $M=E^2+F^2$, $P=|\vec E\times\vec F|$, $D=\sqrt{A^2+4B_*^2}$라 쓰면
+\[
+ M'^2=D^2+4P'^2,\qquad
+ \boxed{u'\ge\epsilon_0D/2}.
+\]
+등호는 $\vec E'\times\vec F'=0$일 때 성립한다.
+
+\stp{2단계. (b) 에너지 흐름을 없애는 속도}
+$\hat n=(\vec E\times\vec F)/P$로 놓고 $\boldsymbol\beta=\beta\hat n$을 대입한다. 두 장이 모두 부스트에 수직이므로 외적의 $\hat n$ 성분은
+\[
+ \hat n\cdot(\vec E'\times\vec F')
+ =\gamma^2[(1+\beta^2)P-\beta M].
+\]
+두 근의 곱은 1이고 $M>2P$이다. 작은 근만 물리적으로 가능하다.
+\[
+ \boxed{\beta_*=\frac{M-D}{2P}=\frac{2P}{M+D}},\qquad
+ \boxed{E'^2=\frac{D+A}{2},\quad F'^2=\frac{D-A}{2}}.
+\]
+$B_*$가 양이면 같은 방향, 음이면 반대 방향이다. 이 최소계에서 공통 축과 각 $\xi$를 이루는 방향으로 속력 $wc$의 추가 부스트를 하자. 처음 외적이 0이므로 변환식에서 교차항이 사라져
+\[
+ M''=D\left(\cos^2\xi+\frac{1+w^2}{1-w^2}\sin^2\xi\right).
+\]
+따라서 정지 또는 공통 축을 따라 어느 쪽으로든 광속 미만으로 움직이는 계가 전부다. 공간 축 회전은 에너지 밀도를 바꾸지 않는다.
+
+\stp{3단계. (c) 같은 크기의 두 장}
+주어진 단위에서 $A=0$, $B_*=15$, $M=50$, $P=20$, $D=30$이다. $\boldsymbol\beta_*=\hat z/2$, $\gamma=2/\sqrt3$이므로
+\begin{align*}
+ \vec E'&=\frac{2}{\sqrt3}(5-2,3/2,0)\,\mathrm{V/m}
+ =\vec F'=\boxed{(2\sqrt3,\sqrt3,0)\,\mathrm{V/m}},\\
+ u_{\min}&=\boxed{1.3281\times10^{-10}\,\mathrm{J/m^3}}.
+\end{align*}
+\begin{caution}
+평행에 가까워져 $P\to0$이면 유리화한 식에서 $\beta_*\to0$이다. 반대로 같은 크기의 두 장이 직각이 되면 $D=0$, $\beta_*\to1$이다. 이때 하한 0은 두 장이 모두 사라져야 달성되는데 유한한 역부스트로 원래 장을 복원할 수 없어 불가능하다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{4.9}{위상 오차에 견디는 양면 흡수막}{4-9}
+\stp{1단계. (a) 두 입사파에 대한 경계 조건}
+왼쪽으로 나가는 진폭을 $r$, 오른쪽으로 나가는 진폭을 $t$라 하자. 막의 전기장 $E_s$는 양쪽에서 같고, $H_y$는 진행 방향에 따라 부호가 달라진다. $N=n_1+n_2$라 두면
+\begin{align*}
+ a+r&=b+t=E_s,\qquad n_1(a-r)-n_2(t-b)=gE_s,\\
+ E_s&=\frac{2(n_1a+n_2b)}{N+g},\qquad
+ \boxed{r=E_s-a,\quad t=E_s-b}.
+\end{align*}
+막에서 단위 면적당 평균 발열률은 $G|E_s|^2/2$이다. 두 입사 세기의 합으로 나누면
+\[
+ \boxed{\mathcal A=\frac{4g}{(N+g)^2}
+       \frac{|n_1a+n_2b|^2}{n_1|a|^2+n_2|b|^2}}.
+\]
+완전 흡수라면 두 출사 세기가 각각 0이어서 $a=b=E_s\ne0$이고 $g=N$이다. 역으로 이때 두 출사파가 모두 사라진다.
+
+\stp{2단계. (b) 오차 구간에서 최솟값을 최대화하기}
+$4g/(N+g)^2\le1/N$이고 등호는 $g=N$에서 성립한다. 상대 위상을 $\phi$라 하면 분자의 간섭항은 $2n_1n_2|ab|\cos\phi$이다. 폭 $2\delta$인 구간에서 최소 코사인을 가장 크게 하려면 구간을 0 중심으로 정한다. 두 끝에서 최솟값 $\cos\delta$가 된다.
+
+$x=\sqrt{n_1}|a|$, $y=\sqrt{n_2}|b|$, $h=\sqrt{n_1n_2}\cos\delta$라 하자. $x^2+y^2$가 고정되어 있으므로 최악 흡수율은
+\[
+ \mathcal A_{\rm worst}=\frac{n_1x^2+2hxy+n_2y^2}{N(x^2+y^2)}.
+\]
+분자를 극대화하는 라그랑주 승수 $\lambda$에 대해 $(\lambda-n_1)x=hy$, $(\lambda-n_2)y=hx$이다. 두 근 중 큰 근만 $x,y>0$이며 두 축의 값보다도 크다.
+\begin{align*}
+ \lambda_+&=\frac{N+\sqrt{(n_1-n_2)^2+4h^2}}{2},\\
+ \boxed{\mathcal A_*=\frac{\lambda_+}{N}},\qquad
+ &\boxed{\left|\frac ba\right|_*=\frac{\lambda_+-n_1}{n_2\cos\delta},
+ \quad G_*=\frac N{Z_0}}.
+\end{align*}
+
+\stp{3단계. (c) 한쪽이 고굴절률인 경우}
+$h=1$, $\lambda_+=(5+\sqrt{13})/2$이다. 설정 위상차는 0이며
+\begin{align*}
+ 1/G_*&=\boxed{75.4\,\Omega},\qquad
+ |b/a|_*=\boxed{(3+\sqrt{13})/4\simeq1.6514},\\
+ \mathcal A_*&=\boxed{(5+\sqrt{13})/10\simeq0.86056}.
+\end{align*}
+오차가 없을 때 완전 흡수하는 $|b/a|=1$ 설계는 최악의 경우
+$(1+16+8\cos\delta)/25=0.8400$이다. 보장 흡수율은 약 $2.06$ 퍼센트포인트 높아진다.
+\begin{caution}
+$\delta\to0$이면 최적 진폭비가 1, 보장 흡수율이 1로 간다. 진폭이 같아도 입사 세기 비는 $n_2/n_1$이다. 굴절률이 다른 양쪽에서 같은 전력을 보내면 일반적으로 완전 흡수되지 않는다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{4.10}{두 원편광의 도착 시간으로 푸는 회전각 모호성}{4-10}
+\stp{1단계. (a) 원편광별 전자 응답}
+$\hat z\times\vec e_s=-is\vec e_s$이다. 파의 자기장과 전자 속도의 곱은 이차항이므로 버린다. 전자 속도와 전류의 복소 성분을 $v_s,J_s$라 하면
+\begin{align*}
+ -i\omega m v_s&=-eE_s-is eB_0 v_s,\\
+ v_s&=-\frac{ieE_s}{m(\omega-s\Omega)},\qquad
+ J_s=-ne v_s=\frac{i\epsilon_0\omega_p^2}{\omega-s\Omega}E_s.
+\end{align*}
+패러데이 법칙으로 $\vec B_{\rm wave}=\vec k\times\vec E/\omega$이다. 횡파이므로 이를 앙페르--맥스웰 법칙에 넣으면
+$k_s^2 E_s=(\omega^2/c^2)E_s+i\omega\mu_0 J_s$이다. 따라서
+\[
+ \boxed{c^2 k_s^2=\omega^2-\frac{\omega\omega_p^2}{\omega-s\Omega}}.
+\]
+전진파의 양의 제곱근을 전개하고 $n,B_0$를 고정하여 미분한다. 이하에서는 일차식만 유지한다.
+\[
+ \boxed{k_s\simeq\frac{\omega}c-\frac{\omega_p^2}{2c(\omega-s\Omega)},
+ \qquad t_s\simeq\frac{D\omega_p^2}{2c(\omega-s\Omega)^2}}.
+\]
+
+\stp{2단계. (b) 위상차와 군지연의 역할}
+입력은 $\hat x=(\vec e_++\vec e_-)/\sqrt2$이다. 출구에서 공통 위상 $e^{i(k_++k_-)D/2}$를 떼면 $x$ 성분은 $\cos[(k_+-k_-)D/2]$, $y$ 성분은 $-\sin[(k_+-k_-)D/2]$이다. 따라서
+\[
+ \boxed{\Theta=\frac{(k_--k_+)D}2
+ \simeq\frac{D\omega_p^2\Omega}{2c(\omega^2-\Omega^2)}}.
+\]
+두 분모 $\omega\mp\Omega$가 모두 양수이다. $q=\sqrt{t_+/t_-}=(\omega+\Omega)/(\omega-\Omega)$는 $0<\Omega<\omega$에서 1부터 무한대까지 증가한다. 역산하면
+\begin{align*}
+ \Omega&=\omega\frac{q-1}{q+1},\qquad \boxed{B_0=m\Omega/e},\\
+ \omega_p^2&=\frac{2c}D t_+(\omega-\Omega)^2,\qquad
+ \boxed{n=\frac{m\epsilon_0}{e^2}\omega_p^2},\\
+ \Theta&=\boxed{\Omega\sqrt{t_+t_-}} .
+\end{align*}
+마지막 식은 두 지연의 기하평균을 취해 얻은 누적각이다. 각도를 잴 때 사라진 정수배가 이 식에는 남아 있다.
+
+\stp{3단계. (c) 반회전 수 복원}
+$q=3$이므로 $\Omega=\omega/2=\pi\times10^9\,\mathrm{rad/s}$이다. $\omega_p^2/\omega^2=ct_+/(2D)=4.875\times10^{-5}$를 사용하면
+\begin{align*}
+ B_0&=\boxed{17.86\,\mathrm{mT}},\qquad
+ n=\boxed{6.048\times10^{11}\,\mathrm{m^{-3}}},\\
+ \sqrt{t_+t_-}&=\tfrac{13}4\,\mathrm{ns},\qquad
+ \Theta=\boxed{\tfrac{13\pi}4=\tfrac\pi4+3\pi}.
+\end{align*}
+숨은 반회전은 3회다. 가장 큰 전개 변수가 $\omega_p^2/[\omega(\omega-\Omega)]=9.75\times10^{-5}$이므로 주어진 근사가 타당하다.
+\begin{caution}
+$B_0\to0$이면 두 도착 시간이 같고 회전각은 0이다. $\Omega\to\omega$에서는 분모가 작아져 일차식을 다시 점검해야 한다. 시간 영역에서 두 펄스가 갈라져도 여기서 복원하는 각은 같은 주파수 성분의 상대 위상으로 정의된다.
+\end{caution}
+\end{hardsol}

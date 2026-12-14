@@ -1,0 +1,72 @@
+%% =====================================================================
+%%  General Physics II (12426) -- High-Difficulty Problem Set & Solutions
+%%  80 High-Difficulty Problems (Set A + Set B across Units 1-8)
+%%  Compile with XeLaTeX: ..\scripts\build.ps1
+%% =====================================================================
+\documentclass[11pt,a4paper,oneside,openany]{book}
+\usepackage{gp2style}
+\hypersetup{
+  pdftitle={General Physics II -- 고난도 심화 예제 및 상세 해설집 (80문항)},
+  pdfsubject={General Physics II (12426) High-Difficulty Problems (Set A + Set B)},
+  pdfkeywords={general physics, electromagnetism, electromagnetic waves, optics, hard problems}}
+
+\begin{document}
+\pagenumbering{arabic}
+\setlangKO
+\input{cover}
+
+%% =====================================================================
+%%  PART I -- 고난도 문제편 (80문항)
+%% =====================================================================
+\renewcommand{\partfooter}{Part I · 고난도 문제편 (80문항)}
+\editionpart{I}{고난도 문제편}%
+  {일반물리학 2 기말 범위 심화 80문항 (단원별 Set A + 보너스 Set B)\\[4pt]
+   \normalsize 풀이 없이 먼저 도전하고, 각 문항 우측 상단의 [해설] 링크로 해설편으로 이동할 수 있습니다.}%
+  {Part I · 고난도 문제편}
+\tocpage{toc-problems}
+
+\input{problems/prob01}
+\input{problems/prob01b}
+\input{problems/prob02}
+\input{problems/prob02b}
+\input{problems/prob03}
+\input{problems/prob03b}
+\input{problems/prob04}
+\input{problems/prob04b}
+\input{problems/prob05}
+\input{problems/prob05b}
+\input{problems/prob06}
+\input{problems/prob06b}
+\input{problems/prob07}
+\input{problems/prob07b}
+\input{problems/prob08}
+\input{problems/prob08b}
+
+%% =====================================================================
+%%  PART II -- 상세 해설편 (80문항)
+%% =====================================================================
+\renewcommand{\partfooter}{Part II · 상세 해설편 (80문항)}
+\editionpart{II}{상세 해설편}%
+  {단계별 유도 · 극한 검증 · 물리적 직관 및 함정 분석\\[4pt]
+   \normalsize 모든 수치·기호 해답은 Python(SymPy/NumPy)으로 교차 검산되었습니다.}%
+  {Part II · 상세 해설편}
+\tocpage{toc-solutions}
+
+\input{solutions/sol01}
+\input{solutions/sol01b}
+\input{solutions/sol02}
+\input{solutions/sol02b}
+\input{solutions/sol03}
+\input{solutions/sol03b}
+\input{solutions/sol04}
+\input{solutions/sol04b}
+\input{solutions/sol05}
+\input{solutions/sol05b}
+\input{solutions/sol06}
+\input{solutions/sol06b}
+\input{solutions/sol07}
+\input{solutions/sol07b}
+\input{solutions/sol08}
+\input{solutions/sol08b}
+
+\end{document}

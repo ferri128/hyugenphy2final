@@ -1,0 +1,186 @@
+\unit{해설 5}{전자기파 II와 광선 모형 해설}{전자기파 II와 광선 모형 해설}{Solutions for Unit 5}{전자기파 II와 광선 모형 해설}\label{sol:ch5}
+
+\begin{hardsol}{5.1}{열 한계와 축추력을 동시에 만족하는 태양돛}{5-1}
+\stp{1단계. (a) 가로챈 빛의 운동량 수지}
+광선에 수직인 단면은 $Au$이다. 반사 때 법선 성분만 뒤집히므로 출사 방향은 $\hat z-2u\hat n$이다. 입사 운동량률에서 출사 운동량률을 빼면
+\begin{align*}
+ H&=(1-R)Pu,\qquad
+ \vec F=\frac{Pu}{c}[(1-R)\hat z+2Ru\hat n],\\
+ \boxed{\frac{cF_x}{P}=2Ru^2\sqrt{1-u^2}}&,\qquad
+ \boxed{\frac{cF_z}{P}=g(u)=(1-R)u+2Ru^3}.
+\end{align*}
+흡수항을 면에 투영하면 접선력의 크기는 $(1-R)Pu\sqrt{1-u^2}/c$이다.
+
+\stp{2단계. (b) 제약을 한 구간으로 축소}
+열 조건으로 $u\le U=\min(1,h/(1-R))$이다. $g(0)=0$이고 $g'=1-R+6Ru^2>0$이므로 필요충분조건은 $q\le g(U)$이다. 이때 $g(l)=q$의 유일한 양근 $l$부터 $U$까지 허용된다.
+\[
+ \frac{\ud}{\ud u}(u^2\sqrt{1-u^2})=\frac{u(2-3u^2)}{\sqrt{1-u^2}}.
+\]
+따라서 증가하다 감소하는 함수의 꼭짓점을 구간 안으로 제한하면 된다.
+\[
+ \boxed{u_*=\max\{l,\min(U,\sqrt{2/3})\},\qquad \theta_*=\arccos u_*}.
+\]
+
+\stp{3단계. (c) 어느 조건이 등호인가}
+$g(0.84)=q$, $U=0.85$이므로 자유 최적점은 허용 구간 왼쪽이다.
+$P/c=1.00\,\mathrm{mN}$를 곱하면
+\begin{align*}
+ \theta_*&=32.860^\circ,\qquad (F_x,F_z)=(0.61256,1.11633)\,\mathrm{mN},\\
+ H&=50.4\,\mathrm{kW},\qquad \boxed{h_{\min}=(1-R)l=0.168}.
+\end{align*}
+\begin{caution}
+$u=1$에서 압력은 $(1+R)I/c$이고 $u\to0$이면 모든 힘이 사라진다. 법선 운동량 변화에 이미 들어간 $u$와 투영 면적의 $u$는 각각 한 번씩 필요하다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{5.2}{구면 거울 코팅의 최적 위치}{5-2}
+\stp{1단계. (a) 면적 예산과 추력의 가중치}
+$u$가 $\ud u$만큼 증가하는 띠의 면적은 $2\pi a^2\ud u$이다. 그중 코팅 비율을 $m(u)$라 하면 $0\le m\le1$, $\int_0^1m\,\ud u=1/4$이다.
+흡수 시 입사 에너지당 축운동량 전달은 $1/c$, 반사 시에는 법선 반전과 축 투영으로 $2u^2/c$이다. 따라서
+\[
+ \boxed{\frac{F_z}{F_0}=\int_0^1 2u[1+m(u)(2u^2-1)]\,\ud u
+ =1+\int_0^1 m(u)w(u)\,\ud u},\quad w=4u^3-2u .
+\]
+$0<u<1/\sqrt2$에서 반사가 불리하고 그 위에서는 유리하다.
+
+\stp{2단계. (b) 같은 면적끼리 교환}
+최대화할 때 더 작은 $w$에 놓인 막을 더 큰 $w$의 빈 곳으로 옮기면 힘이 증가한다. 따라서 상위 $1/4$을 채우면 된다. 최소화는 순서를 거꾸로 한다. $w'=12u^2-2$이므로 최저점은 $1/\sqrt6$이고 이후 단조 증가한다. $w(3/4)>0=w(0)$이므로 최대 영역은 $[3/4,1]$이다.
+
+최소 영역은 최저점을 감싼 띠 $[d,d+f]$로, $f=1/4$이다. 경계에서 같은 값을 가져야 하므로
+\[
+ w(d+f)-w(d)=2f(6d^2+6df+2f^2-1)=0,\qquad
+ \boxed{d=\frac{\sqrt{6-3f^2}-3f}{6}} .
+\]
+실제로 양 끝은 $0.27682$, $0.52682$로 최저점을 사이에 두며 띠 밖의 값은 모두 더 크다.
+
+\stp{3단계. (c) 적분과 해석}
+$W(u)=u^4-u^2$가 원시함수이므로
+\begin{align*}
+ F_{\max}/F_0&=1+W(1)-W(3/4)=\boxed{1.246094},\\
+ F_{\min}/F_0&=1+W(d+f)-W(d)=\boxed{0.870246}.
+\end{align*}
+스치듯 반사된 광자는 여전히 앞으로 운동량을 운반한다. 이때 완전히 멈출 때보다 구에 덜 전달한다.
+\begin{caution}
+전면 코팅 극한에서는 $W(1)-W(0)=0$이어서 검은 구와 힘이 같다. 평면 거울의 두 배 법칙을 구 전체에 적용하거나 코팅 비용을 투영 면적으로 세면 이 결론과 최적 띠를 함께 놓치기 쉽다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{5.3}{손실 동축선에서 에너지의 행선지}{5-3}
+\stp{1단계. (a) 표면 전위에서 에너지 흐름까지}
+$D=\ln(b/a)$, $R=R_1+R_2$라 하자. 축대칭이고 $\partial_z^2\Phi=0$이므로 $\partial_r(r\partial_r\Phi)=0$이다. 각 단면에서 $\ln r$에 선형인 해에 두 경계값을 넣는다.
+\begin{align*}
+ \Phi&=(1-s)V_1+sV_2,\qquad
+ E_r=\frac{V}{rD},\quad E_z=I(R_1-Rs),\\
+ B_\phi&=\frac{\mu_0 I}{2\pi r},\qquad
+ \boxed{\vec S=\frac{I}{2\pi r}(E_r\hat z-E_z\hat r)} .
+\end{align*}
+여기서 자기장은 틈 안의 앙페르 고리가 안쪽 전류만 감싼 결과다.
+$s_*=R_1/R$에서 $S_r=0$이고 $r<a(b/a)^{s_*}$인 틈에서는 안쪽으로 흐른다.
+
+\stp{2단계. (b) 두 벽의 법선 구별}
+틈에서 도체로 향하는 법선은 안쪽에서 $-\hat r$, 바깥쪽에서 $+\hat r$이다.
+\begin{align*}
+ -2\pi aS_r(a)&=I^2R_1,\qquad 2\pi bS_r(b)=I^2R_2,\\
+ P(z)&=\int_a^b S_z\,2\pi r\,\ud r=IV(z)\int_0^1\ud s=IV(z),\\
+ -P'(z)&=I^2R,\qquad \boxed{P(0)-P(L)=I^2RL}.
+\end{align*}
+틈 자체에서는 $r^{-1}\partial_r(rS_r)=I^2R/(2\pi r^2D)=-\partial_z S_z$이므로 에너지가 소멸하지 않는다.
+
+\stp{3단계. (c) 입구의 어느 띠가 가열하는가}
+$\ud r/\ud z=S_r/S_z$와 $\ud s/\ud r=1/(rD)$를 결합한다.
+\[
+ \frac{\ud s}{\ud z}=\frac{IR(s-s_*)}{V},\qquad
+ \boxed{V(z)(s-s_*)=V_0(s_0-s_*)}
+\]
+이다. 실제로 $V'=-IR$이므로 곱의 미분이 0이다. $s_0$는 입구 좌표다.
+출구에서 $s=0,1$에 닿는 입구 좌표는 각각 $IR_1L/V_0$, $1-IR_2L/V_0$이다.
+$V(L)=3\,\mathrm V$이므로 $s_0<1/2$는 안쪽, $s_0>3/4$는 바깥쪽, 그 사이는 출구로 간다. 경계선은 출구 모서리에 닿는다.
+$\ud P(0)=24\,\mathrm W\,\ud s_0$에서
+\[
+ \boxed{(P_{\rm inner},P_{\rm outer},P_{\rm out})=(12,6,6)\,\mathrm W}.
+\]
+\begin{caution}
+두 저항을 함께 0으로 보내면 $S_r\to0$이고 모든 흐름선이 축과 나란해진다. $S_r=0$인 원통 하나가 출구로 가는 띠 전체를 뜻하지는 않는다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{5.4}{부분 정상파의 순간 역류량}{5-4}
+\stp{1단계. (a) 자기장의 상대 부호}
+$A=\cos(kz-\omega t)$, $B=\rho\cos(kz+\omega t)$라 쓰자. 역진파의 자기장은 부호가 바뀌어 $cB_y=E_0(A-B)$이다. $I_0=E_0^2/(2\mu_0c)$를 쓰면
+\begin{align*}
+ S_z&=2I_0(A^2-B^2),\\
+ w&=\tfrac12\epsilon_0 E_0^2[(A+B)^2+(A-B)^2]
+ =\frac{2I_0}{c}(A^2+B^2).
+\end{align*}
+$(\partial_t+c\partial_z)A^2=(\partial_t-c\partial_z)B^2=0$이므로 $\partial_t w+\partial_z S_z=0$이다. 제곱 평균을 취하면
+\[
+ \boxed{\frac{\langle S_z\rangle}{\langle w\rangle}
+ =c\frac{1-\rho^2}{1+\rho^2}} .
+\]
+
+\stp{2단계. (b) 평균을 고정한 채 진폭을 키우기}
+배각 공식으로 $S_z/I_0=m+C\cos(2\omega t-\psi)$라 쓴다. 상수항은 $m=1-\rho^2$이고 코사인과 사인 계수는 $m\cos 2kz$, $(1+\rho^2)\sin 2kz$이다. 따라서
+\[
+ C^2=m^2+4\rho^2\sin^2(2kz).
+\]
+한 주기 적분에서는 위상 $\psi$가 무관하다. 음수가 되려면 코사인이 $-m/C$보다 작아야 한다. $C$가 커질수록 이 구간이 넓어지고 기존 음의 구간에서도 절댓값이 커진다. 따라서 두 목적 모두
+\[
+ \boxed{kz=\pi/4+j\pi/2\quad(j\text{는 정수}),\quad C=1+\rho^2}
+\]
+에서 최대다.
+
+\stp{3단계. (c) 음의 구간만 적분}
+최솟값을 중심으로 위상 $v$를 재면 $S_z/I_0=m-C\cos v$이다.
+음의 구간은 $|v|<\beta=\arccos(m/C)=2\arctan\rho$이다. $T$ 동안 같은 구간을 두 번 지나므로 위상 한 주기의 평균을 사용한다.
+\begin{align*}
+ f_-&=\frac{\beta}{\pi},\\
+ \frac{Q_-}{I_0T}&=\frac1{2\pi}\int_{-\beta}^{\beta}(C\cos v-m)\,\ud v
+ =\boxed{\frac{2\rho-(1-\rho^2)\beta}{\pi}}.
+\end{align*}
+$\rho=1/2$에서는 $f_-=0.29517$, $Q_-/(I_0T)=0.096934$, 평균 수송 속력은 $0.600c$이다.
+\begin{caution}
+$\rho\to0$이면 역류는 사라진다. $\rho\to1$이면 최적 위치에서 절반의 시간 동안 역류하고 순수송은 0이다. 합성장에 진행파 관계 $S_z=cw$를 쓰면 역류를 설명할 수 없다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{5.5}{솔레노이드와 도전성 원통의 지연 발열}{5-5}
+\stp{1단계. (a) 원통 자체가 만드는 선속}
+$X=K+j$라 두자. 면전류를 가로지를 때마다 앙페르 법칙을 적용하면 안에서 밖으로 $B_z$는 $\mu_0X,\mu_0K,0$이다. 반지름 $a$인 고리에 패러데이 법칙을 쓰면
+\[
+ R_sj=-\frac{\mu_0a}{2}\dot X,\qquad
+ \boxed{\tau=\frac{\mu_0a}{2R_s},\quad \dot j+j/\tau=-\dot K}.
+\]
+증가 구간에는 상수 특수해 $-J=-K_0\tau/T$에 감쇠해를 더한다. $j(0)=0$과 $T$에서의 연속성을 적용하면 $x=T/\tau$에 대해
+\[
+ j(t)=\begin{cases}
+ -J(1-e^{-t/\tau}),&0\le t\le T,\\
+ -J(1-e^{-x})e^{-(t-T)/\tau},&t>T .
+ \end{cases}
+\]
+
+\stp{2단계. (b) 두 경계의 안쪽 선속}
+$S_r=E_\phi B_z/\mu_0$이므로 안으로 향하는 일률을 $P(r)=-2\pi rS_r$라 둔다. 접선 전기장은 연속이므로
+\[
+ P(a^+)-P(a^-)=-2\pi aR_sj(K-X)=2\pi aR_sj^2.
+\]
+$b$를 지나는 선속에는 안쪽 원판과 환형 영역이 모두 기여한다. $C=\mu_0\pi a^2$, $D=\mu_0\pi(b^2-a^2)$로 놓으면
+\begin{align*}
+ -2\pi bE_\phi(b)&=C\dot X+D\dot K,\qquad U_B=(CX^2+DK^2)/2,\\
+ P(b^-)-\dot U_B&=K(C\dot X+D\dot K)-\dot U_B\\
+ &=-Cj\dot X=\boxed{2\pi aR_sj^2}.
+\end{align*}
+
+\stp{3단계. (c) 전류 증가가 끝난 뒤의 열}
+$M=2\pi aR_sJ^2\tau=CJ^2$로 정규화한다. 시간을 $\tau$ 단위로 바꾸고 두 구간에서 $j^2$을 적분하면
+\begin{align*}
+ Q_1/M&=\int_0^x(1-e^{-v})^2\,\ud v
+ =x-2(1-e^{-x})+(1-e^{-2x})/2,\\
+ Q_2/M&=(1-e^{-x})^2\int_0^\infty e^{-2v}\,\ud v=(1-e^{-x})^2/2,\\
+ \boxed{Q=\frac{CK_0^2}{x^2}(x-1+e^{-x})}&,\qquad
+ \boxed{\frac{Q_2}{Q}=\frac{(1-e^{-x})^2}{2(x-1+e^{-x})}} .
+\end{align*}
+$x=1$이면 $Q=0.58093\,\mathrm{mJ/m}$, $Q_2/Q=0.54308$이다.
+\begin{caution}
+$x\to\infty$에서 $Q\to0$이다. 준정적 모형의 급격한 증가 극한 $x\to0$에서는 $Q\to CK_0^2/2$이고 거의 전부 유지 중에 발생한다. $K$가 일정해져도 $X$는 계속 변한다.
+\end{caution}
+\end{hardsol}

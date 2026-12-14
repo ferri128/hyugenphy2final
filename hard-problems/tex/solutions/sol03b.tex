@@ -1,0 +1,243 @@
+\section*{심화 보너스 해설 (Set B)}
+
+\begin{hardsol}{3.6}{사다리 회로의 끝에 갇힌 진동}{3-6}
+\stp{1단계. (a) 경계에서 한 셀을 거슬러 가기}
+$z=i\omega L/2$, $Y=i\omega C$라 쓰면 가운데 전압은 $V_{n+1}+zI_{n+1}$이다. 여기에 $Y$를 곱한 전류를 $I_{n+1}$에 더하고 왼쪽 코일의 전압 강하를 반영한다.
+\[
+ \binom{V_n}{I_n}=
+ \begin{pmatrix}1+zY&2z+z^2Y\\Y&1+zY\end{pmatrix}
+ \binom{V_{n+1}}{I_{n+1}}.
+\]
+행렬식이 1이므로 고윳값은 $e^{iq},e^{-iq}$이다. 대각합을 비교하고 오른쪽 진행에 해당하는 $0<q<\pi$를 택한다.
+\begin{align*}
+ \cos q&=1-\omega^2LC/2,\qquad
+ \boxed{\omega=\omega_c\sin(q/2),\quad \omega_c=2/\sqrt{LC}},\\
+ v_g&=d\,\frac{d\omega}{dq}=\frac{d}{\sqrt{LC}}\sqrt{1-x^2},
+ \qquad x=\omega/\omega_c.
+\end{align*}
+둘째 행에서 $YZ=e^{iq}-\cos q$이다. $R_0=\sqrt{L/C}$로 두면
+\[
+ \boxed{Z=\frac{\sin q}{\omega C}=R_0\sqrt{1-x^2}}.
+\]
+양의 평균 전력은 셀을 따라 계속 멀리 운반된다. 유한 시간 동안 켜 둔 전원이 공급한 에너지는 파가 도달한 셀들에 저장된다.
+
+\stp{2단계. (b) 감쇠하는 해와 끝단의 전류 조건}
+$x>1$이면 $\cos q<-1$이다. $q=\pi-i\kappa$로 두면 $\kappa>0$일 때만 먼 곳의 에너지 합이 수렴한다. $\cosh(\kappa/2)=x$로부터
+\begin{align*}
+ \rho&=e^{-iq}=-e^{-\kappa}
+       =-\bigl(x-\sqrt{x^2-1}\bigr)^2,\\
+ Z&=\frac{i\sinh\kappa}{\omega C}
+    =\boxed{iR_0\sqrt{x^2-1}}.
+\end{align*}
+끝 노드에서 $I_0+i\omega C_sV_0=0$이므로 $\omega C_s R_0\sqrt{x^2-1}=1$이다. 좌변은 0에서 무한대로 단조 증가한다. 양변이 양수이므로 제곱한 뒤 양의 근을 취할 수 있다.
+\[
+ x\sqrt{x^2-1}=\frac{C}{2C_s},\qquad
+ \boxed{\omega_s=\omega_c\sqrt{\frac{1+\sqrt{1+(C/C_s)^2}}{2}}}.
+\]
+통과 대역과 그 양 끝에서는 감쇠하는 고유해가 없으므로 다른 국소 진동은 없다.
+
+\stp{3단계. (c) 전압비로 끝단 용량 설계}
+$\omega_c=2.00\times10^6\,\mathrm{rad/s}$, $R_0=100\,\Omega$이다. $x=0.600$에서
+\[
+ \boxed{Z=80.0\,\Omega,\qquad v_g=4.00\times10^4\,\mathrm{m/s}}.
+\]
+$\rho=-1/4$이면 $e^{\kappa/2}=2$라서 $x=5/4$, $\sqrt{x^2-1}=3/4$이다. 따라서
+\[
+ \boxed{C_s=\tfrac8{15}C=5.33\,\mathrm{nF},\qquad
+ \omega_s=2.50\times10^6\,\mathrm{rad/s}}.
+\]
+\begin{caution}
+$C_s\to0^+$이면 $\omega_s^2\sim2/(LC_s)$이다. 끝에서 처음 만나는 인덕턴스가 $L/2$임을 확인할 수 있다. $C_s\to\infty$이면 $\rho\to-1$로 국소화가 약해진다. 유한 사다리의 끝에서 반사된 파까지 포함하면 통과 대역의 실수 임피던스를 그대로 쓸 수 없다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{3.7}{편심 동축선의 복원력과 자속 구속}{3-7}
+\stp{1단계. (a) 좌표 원 사이의 자기 에너지}
+$H_s=h/D$를 두 좌표의 공통 척도 인자로 쓰자. $B_u=0$, $H_s B_v$가 상수이면 발산과 회전이 모두 0이고 두 도체에 수직인 장도 없다. 순환까지 정하면 두 후보의 차는 단일값 조화 퍼텐셜의 기울기이며 경계 법선 미분이 0이다. 부분적분으로 그 기울기의 제곱 적분이 0이므로 해는 유일하다. $v$ 증가 방향으로 순환이 양이 되도록 전류 부호를 정하면
+\begin{align*}
+ 2\pi H_s B_v&=\mu_0 I,\qquad
+ \boxed{\vec B=\frac{\mu_0 I D}{2\pi h}\,\hat{\boldsymbol v}},\\
+ \frac{U}{\ell}&=\int_{u_b}^{u_a}\int_0^{2\pi}
+ \frac{B_v^2}{2\mu_0}H_s^2\,dv\,du
+ =\frac{\mu_0 I^2}{4\pi}(u_a-u_b).
+\end{align*}
+중심 좌표를 $X_j=\sqrt{h^2+j^2}$ ($j=a,b$)로 쓰면 $d=X_b-X_a$이다. $\Delta=u_a-u_b$로 두고 쌍곡함수의 차 공식을 적용한다.
+\begin{align*}
+ \cosh\Delta&=\frac{X_aX_b-h^2}{ab}=\frac{a^2+b^2-d^2}{2ab},
+ \qquad \sinh\Delta=\frac{hd}{ab},\\
+ \mathcal L(d)&=\boxed{\frac{\mu_0}{2\pi}
+ \operatorname{arcosh}\!\left(\frac{a^2+b^2-d^2}{2ab}\right)}.
+\end{align*}
+
+\stp{2단계. (b) 압력을 벡터로 합하기}
+안쪽 원통은 바깥 원통 중심의 왼쪽에 있다. 편심 증가 방향은 $-\hat x$이고 자기 압력은 도체 안쪽인 $+\hat{\boldsymbol u}$로 작용한다. 좌표식을 미분하면
+$\hat{\boldsymbol u}\cdot\hat x=(\partial_u x)/H_s=(1-\cosh u\cos v)/D$이다. $y$ 성분은 대칭으로 사라진다.
+\begin{align*}
+ f&=-\int_0^{2\pi}\frac{B_v^2}{2\mu_0}
+    (\hat{\boldsymbol u}\cdot\hat x)H_s\,dv\\
+ &=-\frac{\mu_0 I^2}{8\pi^2h}\int_0^{2\pi}(1-\cosh u_a\cos v)\,dv
+ =\boxed{-\frac{\mu_0 I^2}{4\pi h}}.
+\end{align*}
+$\Delta'=-d/(ab\sinh\Delta)=-1/h$이므로 $f=I^2\mathcal L'/2$이다.
+전류 고정 시 단위 길이당 전원이 한 일 $I\,\mathrm d\Lambda=I^2\,\mathrm d\mathcal L$에서 장 에너지 변화 $I^2\,\mathrm d\mathcal L/2$를 빼면 기계적 일 $f\,\mathrm d d$가 남는다. 자속 고정 시 전원 일은 0이며
+\[
+ f=-\left.\frac{\partial}{\partial d}\frac{\Lambda^2}{2\mathcal L}\right|_\Lambda
+   =\frac{\Lambda^2\mathcal L'}{2\mathcal L^2}=\frac{I^2}{2}\mathcal L'.
+\]
+
+\stp{3단계. (c) 폐회로에서의 준정적 이동}
+$\mathcal L_0=\mu_0\ln(b/a)/(2\pi)$이다. 최종 $\Delta=1.12323$, $h=ab\sinh\Delta/d=22.913\,\mathrm{mm}$를 얻는다.
+\begin{align*}
+ \mathcal L&=\boxed{0.22465\,\mu\mathrm{H/m}},\qquad
+ I=I_0\frac{\ln(b/a)}{\Delta}=\boxed{1.433\,\mathrm{kA}},\\
+ f&=\boxed{-8.960\,\mathrm{N/m}},\\
+ \frac{W_{\rm ext}}{\ell}
+ &=\frac{\mathcal L_0 I_0^2}{2}
+ \left(\frac{\mathcal L_0}{\mathcal L}-1\right)
+ =\boxed{0.06967\,\mathrm{J/m}}.
+\end{align*}
+\begin{caution}
+$d\to0$에서 $\Delta\to\ln(b/a)$, $1/h\sim2d/(b^2-a^2)$이므로 힘은 편심에 선형인 복원력이다. 전류를 고정한 채 장 에너지만 음의 미분으로 계산하면 전원의 일을 빠뜨려 방향이 뒤집힌다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{3.8}{격자형 위상 천이기의 최악 오차 설계}{3-8}
+\stp{1단계. (a) 두 출력 노드의 전류식 빼기}
+$x=\omega\tau$, $Y_L=1/(iRx)$, $Y_C=ix/R$로 놓는다. $P$에서는
+$Y_L(V_P-V_A)+Y_C(V_P-V_B)+(V_P-V_Q)/R=0$이다. $Q$의 식에서 $A,B$의 역할이 바뀐다. 두 식의 차와 입력 전류의 차를 이용하면
+\begin{align*}
+ H&=\frac{Y_L-Y_C}{Y_L+Y_C+2/R}
+   =\boxed{\frac{1-ix}{1+ix}},\\
+ \frac{I_A}{V_A-V_B}
+ &=\frac{Y_L+Y_C-(Y_L-Y_C)H}{2}
+ =\frac1R,\qquad \boxed{Z_{\rm in}=R}.
+\end{align*}
+입력으로 들어오는 전류는 $I_A=-I_B$이다. $|H|=1$이므로 실효 입력 전압이 $V$이면 양쪽 평균 전력은 모두 $V^2/R$이다.
+
+\stp{2단계. (b) 주파수 구간의 양 끝과 중앙 비교}
+$r=\sqrt{\tau_1/\tau_2}>1$, $u=\omega/\omega_0$라 두면 $\omega\tau_1=ru$, $\omega\tau_2=u/r$이다. 위상은 $-2\arctan x$이므로
+\[
+ \Delta=2(\arctan(ru)-\arctan(u/r)),\qquad
+ \tan\frac{\Delta}{2}=\frac{m}{u+1/u},\qquad m=r-1/r.
+\]
+$0<\Delta<\pi$에서 중앙 $u=1$이 최대, 양 끝이 최소다. $S=K+1/K$라 쓰면 각 극값은 $2\arctan(m/2)$와 $2\arctan(m/S)$이다. 최대 오차는
+\[
+ \max\left\{2\arctan(m/2)-\pi/2,\ \pi/2-2\arctan(m/S)\right\}.
+\]
+첫 항은 엄격히 증가하고 둘째는 엄격히 감소하며 $m=0$과 무한대에서 대소가 바뀐다. 두 항이 같은 유일한 점에서 두 반각은 서로 여각이므로 탄젠트의 곱이 1이다.
+\begin{align*}
+ m_*&=\sqrt{2S},\qquad
+ \boxed{\frac{\tau_1}{\tau_2}=\left(\frac{m_*+\sqrt{m_*^2+4}}2\right)^2},\\
+ \delta_*&=\boxed{2\arctan\sqrt{S/2}-\pi/2} .
+\end{align*}
+
+\stp{3단계. (c) 소자값 환산}
+$r=3.22550$이므로 $\tau_1=r/\omega_0$, $\tau_2=1/(r\omega_0)$이다. $L_j=R\tau_j$, $C_j=\tau_j/R$를 적용한다.
+\begin{align*}
+ (L_1,C_1)&=\boxed{(32.26\,\mathrm{mH},3.226\,\mu\mathrm F)},\\
+ (L_2,C_2)&=\boxed{(3.100\,\mathrm{mH},0.3100\,\mu\mathrm F)},\\
+ \delta_*&=\boxed{21.10^\circ},\qquad
+ \omega=(0.250,\ 1.00,\ 4.00)\times10^4\,\mathrm{rad/s}.
+\end{align*}
+중앙에서 위상차가 목표보다 크고 두 끝에서 작다.
+\begin{caution}
+$K\to1$이면 $r\to1+\sqrt2$이고 오차가 0이 된다. $x=1$에서 $Y_L+Y_C=0$이므로 이 합으로 나누어 공통 전위를 구하면 안 된다. 두 노드의 차로 구한 출력은 이때도 $H=-i$로 확정된다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{3.9}{고조파로 찾는 철심의 초기 자속}{3-9}
+\stp{1단계. (a) 전압 적분과 푸리에 계수}
+처음부터 $t$까지 전압을 적분하면 $B-B_i=s(\cos\phi-\cos u)$이다. 따라서
+\[
+ \boxed{B=b-s\cos u,\qquad b=B_i+s\cos\phi}.
+\]
+$k=\ell/N$이라 쓰면 앙페르 법칙에서 $I=k(\alpha B+\eta B^3)$이다. $\cos^2u=(1+\cos2u)/2$, $4\cos^3u=3\cos u+\cos3u$로 분리한다.
+\begin{align*}
+ I_0&=k[\alpha b+\eta(b^3+3bs^2/2)],\\
+ I_1&=-ks[\alpha+3\eta b^2+3\eta s^2/4],\\
+ I_2&=3k\eta bs^2/2,\qquad I_3=-k\eta s^3/4.
+\end{align*}
+삼차 성분으로 비선형 계수를, 이차 성분으로 평균장을 정한 뒤 기본파에서 선형 계수를 읽는다.
+\[
+ \boxed{\eta=-\frac{4I_3}{ks^3},\quad
+ b=-\frac{s I_2}{6I_3},\quad
+ \alpha=-\frac{I_1}{ks}-3\eta(b^2+s^2/4)}.
+\]
+
+\stp{2단계. (b) 에너지와 최적 투입 시각}
+$vI\,dt=NAI\,dB=A\ell H\,dB$이다. $W(0)=0$을 기준으로
+\[
+ \boxed{W(B)=A\ell\left(\frac{\alpha B^2}{2}+\frac{\eta B^4}{4}\right)}.
+\]
+$H$는 홀함수이고 $H'>0$이므로 $|I|$의 최대는 $|B|$가 최대인 끝점에서 생긴다. 한 주기 동안 $B$가 $[b-s,b+s]$를 모두 지나므로 최대 절댓값은 $s+|b|$이다. 가능한 $b$의 구간 $[B_i-s,B_i+s]$에서 0에 가장 가까운 점을 고른다.
+\begin{align*}
+ \cos\phi_*&=
+ \begin{cases}
+ -B_i/s & (|B_i|\le s),\\
+ -\operatorname{sgn}B_i & (|B_i|>s)
+ \end{cases}
+ \qquad B_*=\max(s,|B_i|),\\
+ \min_\phi\max_t |I|&=k(\alpha B_*+\eta B_*^3),
+ \qquad W_{\rm peak}=W(B_*).
+\end{align*}
+코사인 조건을 만족하는 모든 위상이 해이다.
+
+\stp{3단계. (c) 측정값 대입}
+$s=1.00\,\mathrm T$, $k=0.00500\,\mathrm m$로부터
+\begin{align*}
+ \eta&=200\,\mathrm{A/(m\,T^3)},\qquad b=0.500\,\mathrm T,\\
+ \alpha&=400-3(200)(0.500^2+1/4)=100\,\mathrm{A/(m\,T)},\\
+ B_i&=b-s\cos\pi=\boxed{1.50\,\mathrm T},\qquad I_0=\boxed{1.125\,\mathrm A}.
+\end{align*}
+$B_i>s$이므로 $\phi=\pi$는 최적이다. $B_*=1.50\,\mathrm T$에서
+\[
+ W_{\rm peak}=5.00\times10^{-5}\bigl[50(1.50)^2+50(1.50)^4\bigr]\,\mathrm J.
+\]
+\[
+ \boxed{|I|_{\rm peak}=4.125\,\mathrm A,\qquad W_{\rm peak}=18.28\,\mathrm{mJ}}.
+\]
+\begin{caution}
+$b=0$이면 짝수 고조파와 직류 성분이 함께 사라진다. $\eta\to0$이면 $I_3$도 사라져 고조파 비로 평균장을 구할 수 없다. 비선형 철심에 선형 매질의 $BH/2$를 쓰면 사차 에너지 항을 두 배로 센다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{3.10}{타원판에 두 번째 와전류가 생기는 조건}{3-10}
+\stp{1단계. (a) 유선 함수의 경계값 문제}
+주어진 표현은 $\nabla\cdot\vec J=0$을 자동으로 만족한다. 가장자리의 법선 전류가 0이면 경계를 따른 $\psi$의 미분이 0이다. $\vec E=\vec J/\sigma$에 패러데이 법칙을 적용하면
+\[
+ -\nabla^2\psi/\sigma=-(A+Gx),\qquad \psi|_{\rm edge}=0.
+\]
+$p=a^{-2},q=b^{-2}$, $F=1-px^2-qy^2$라 두자. $\nabla^2 F=-D_0$, $\nabla^2(xF)=-D_1 x$이며 $D_0=2(p+q)$, $D_1=2(3p+q)$이다. 따라서
+\[
+ \boxed{\psi=-\sigma F\left(\frac A{D_0}+\frac{Gx}{D_1}\right)}.
+\]
+두 해의 차 $w$는 경계에서 0인 조화함수이다. 부분적분하면 $\int|\nabla w|^2\,dS=-\int w\nabla^2w\,dS=0$이므로 차는 0이다.
+
+\stp{2단계. (b) 내부 영선과 소용돌이 중심}
+$X=x/a$, $Y=y/b$, $h=GaD_0/(AD_1)$로 두면 상수 인자를 제외한 유선 함수는 $g=(1-X^2-Y^2)(1+hX)$이다. $h>1$에서만 $X=-1/h$가 내부를 가르며 양쪽에서 $g$의 부호가 반대이다.
+\[
+ \boxed{G>G_c=\frac A a\frac{3p+q}{p+q}}.
+\]
+$\partial_Yg=-2Y(1+hX)$이다. 내부 영선에서는 $\partial_Xg=h(1-X^2-Y^2)>0$이므로 중심은 반드시 $Y=0$에 있다. 나머지 조건은 $h-2X-3hX^2=0$이다.
+\[
+ \boxed{x_\pm=a\frac{-1\pm\sqrt{1+3h^2}}{3h},\qquad y_\pm=0}\quad(h>0).
+\]
+양의 근은 항상 내부에 있고 음의 근은 $h=1$에서 경계에 닿은 뒤 $h>1$에서 내부에 있다. 각 부호 영역에서 경계값이 0이고 내부 정지점이 하나여서 각각 극대와 극소이며 순환 방향이 반대다. $G>A/a$만으로는 두 번째 중심이 생기지 않는다.
+
+\stp{3단계. (c) 전체 줄열}
+경계항이 사라지고 $x$의 홀수 항은 대칭으로 상쇄된다. $X=r\cos v$, $Y=r\sin v$를 써서 $\int F\,dS=\pi ab/2$, $\int x^2F\,dS=\pi a^3b/12$를 얻는다.
+\begin{align*}
+ P&=\frac t\sigma\int|\nabla\psi|^2\,dS
+   =-t\int\psi(A+Gx)\,dS\\
+ &=\boxed{\pi abt\sigma\left(\frac{A^2}{2D_0}
+             +\frac{G^2a^2}{12D_1}\right)}.
+\end{align*}
+$D_0=1000\,\mathrm{m^{-2}}$, $D_1=1400\,\mathrm{m^{-2}}$이므로 $G_c=28.0\,\mathrm{T/(m\,s)}$, $h=2$이다.
+\[
+ \boxed{x_+=4.343\,\mathrm{cm},\quad x_-=-7.676\,\mathrm{cm},
+ \quad y_\pm=0,\quad P=3.523\,\mathrm W}.
+\]
+\begin{caution}
+$G\to0$에서 $x_+\to0$이고 음의 근은 판 밖으로 사라진다. 이때 $a=b$라면 $J_\phi=-\sigma Ar/2$로 원판의 패러데이 법칙과 일치한다. 국소 회전의 부호만으로 폐곡선인 전류 유선의 개수를 정할 수 없다.
+\end{caution}
+\end{hardsol}

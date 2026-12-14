@@ -1,0 +1,207 @@
+\unit{해설 8}{전 단원 통합 심화 해설}{전 단원 통합 심화 해설}{Solutions for Unit 8}{전 단원 통합 심화 해설}\label{sol:ch8}
+
+\begin{hardsol}{8.1}{도체 레일에서 용수철 에너지를 전하로 옮기기}{8-1}
+\stp{1단계. (a) 전기와 역학의 일률을 맞춘다}
+오른쪽으로 움직이면 위쪽 선속이 증가한다. 이를 억제하는 시계 방향 기전력은 $G\dot x$이고 $G=B\ell$이다. 위에서 보아 양의 전류는 오른쪽 막대에서 아래로 흘러 왼쪽 힘을 낸다.
+\[
+ \boxed{M\ddot x+kx=-G\dot q,\qquad L\ddot q+q/C=G\dot x}.
+\]
+각각 $\dot x,\dot q$를 곱해 더하면 우변이 상쇄된다. 적분하면
+\[
+ \boxed{\frac{M\dot x^2+kx^2+L\dot q^2+q^2/C}{2}=\frac{kX^2}{2}} .
+\]
+\stp{2단계. (b) 두 좌표를 복소평면에 놓는다}
+$g=G/\sqrt{ML}$로 두고 첫 식을 $\sqrt M$, 둘째 식을 $\sqrt L$로 나눈 뒤 둘째 식에 $\mathrm{i}$를 곱해 더한다.
+\[
+ \ddot z-{\rm i}g\dot z+\omega_0^2z=0 .
+\]
+$z\propto e^{{\rm i}\omega t}$이면 $\omega^2-g\omega-\omega_0^2=0$이다. 두 근을 $a,-b$로 쓰면
+\[
+ a=\omega_+=\frac{\sqrt{g^2+4\omega_0^2}+g}{2},\qquad
+ b=\omega_-=\frac{\sqrt{g^2+4\omega_0^2}-g}{2}.
+\]
+$g=10\,\mathrm{s^{-1}},\ \omega_0^2=75\,\mathrm{s^{-2}}$에서 $(a,b)=(15,5)\,\mathrm{rad/s}$이다. 초기 속도 0이려면 두 계수의 비가 $b:a$여야 하므로
+\[
+ \boxed{z(t)=\sqrt M X\frac{b e^{{\rm i}at}+a e^{-{\rm i}bt}}{a+b}} .
+\]
+\stp{3단계. (c) 속도 소멸과 좌표 회전을 동시에 요구한다}
+축전기에만 에너지가 남으려면 $\dot z=0$이고 $\Re z=0$이어야 한다. 미분하면 $\dot z$는 $e^{{\rm i}at}-e^{-{\rm i}bt}$에 비례한다. 따라서 두 지수는 같고 그 공통값은 $\pm{\rm i}$이다.
+\[
+ t=\frac{2\pi j}{a+b},\qquad at=(2k'+1)\frac{\pi}{2}
+ \quad(j=1,2,\ldots).
+\]
+$at,bt$가 모두 홀수 배의 $\pi/2$이므로 비는 유리수이다. 두 홀수의 합이 $4j$이므로 홀수 공약수로 약분한 뒤에도 기약비 $a:b=p:s$의 합은 4의 배수이다. 역으로 $\boxed{p+s\equiv0\pmod4}$이면 $p,s$가 홀수이고 $j=(p+s)/4$에서 조건이 성립한다. $4jp/(p+s)$가 정수이고 $p$와 $p+s$가 서로소여야 하므로 이 $j$가 최소다.
+
+여기서는 $3:1$이므로 $j=1$, $at=3\pi/2$에서 $z=-{\rm i}\sqrt M X$이다.
+\[
+ \boxed{t_*=\frac{\pi}{10}\,\mathrm s,\quad
+ q_*=-X\sqrt{M/L}=-40.0\,\mathrm{mC},\quad U_C=0.600\,\mathrm{mJ}} .
+\]
+\begin{caution}
+$B\to0$이면 $a=b$가 되어 $z=\sqrt M X\cos\omega_0t$이다. 두 모드의 위상이 일치하더라도 좌표가 순허수가 되지 않으면 용수철에 에너지가 남는다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{8.2}{원판 축전기에서 사라진 자기 에너지 항}{8-2}
+\stp{1단계. (a) 반지름 방향의 장 변화를 복원한다}
+원형 앙페르 경로와 $rz$ 평면의 작은 직사각형에 두 법칙을 적용하면
+\[
+ \frac1r\partial_r(rB_\phi)=c^{-2}\partial_t E_z,\qquad
+ \partial_r E_z=\partial_t B_\phi .
+\]
+첫 식에 의해 $B_\phi$는 시간에 대해 일차 이하이다. 적분 상수에 해당하는 $1/r$ 항은 축에서 발산해 제외된다. 둘째 식에서 $E_z$의 시간 의존 계수는 반지름에 무관하다. 따라서 $E_z=Kt^2+f(r)$이다.
+\begin{align*}
+ rB_\phi&=\int_0^r(2Kt/c^2)s\,\ud s=Ktr^2/c^2,\\
+ f'(r)&=Kr/c^2,\qquad f(0)=0,\\
+ \boxed{E_z=K(t^2+r^2/(2c^2))},&\qquad
+ \boxed{B_\phi=Ktr/c^2}.
+\end{align*}
+따라서 $\boxed{I_d=2\pi\epsilon_0 Ktr^2}$이다. 공간적으로 균일한 전기장은 변하는 자기장에 필요한 회전을 만들지 못한다.
+
+\stp{2단계. (b) 에너지 밀도를 따로 적분한다}
+$\hat z\times\hat\phi=-\hat r$이므로 $S_r=-E_z B_\phi/\mu_0$이다. 밑면과 윗면에서는 선속이 없다. $H=\epsilon_0\pi R^2dK^2$, $\tau=R/c$라 두면
+\[
+ \boxed{P_{\rm in}=-2\pi Rd S_r(R)=H(2t^3+t\tau^2)} .
+\]
+원판 평균 $\langle r^j\rangle=2\int_0^R r^{j+1}\,\ud r/R^2=2R^j/(j+2)$를 사용한다.
+\begin{align*}
+ U_E&=\frac{\epsilon_0\pi R^2d}{2}\langle E_z^2\rangle
+ =\frac H2\left(t^4+\frac{t^2\tau^2}{2}+\frac{\tau^4}{12}\right),\\
+ U_B&=\frac{\pi R^2d}{2\mu_0}\langle B_\phi^2\rangle
+ =\frac H4t^2\tau^2,\\
+ \dot U_E+\dot U_B&=H(2t^3+t\tau^2/2)+Ht\tau^2/2=P_{\rm in}.
+\end{align*}
+\stp{3단계. (c) 축적량과 순간 일률을 구분한다}
+$t=\tau$에서 두 에너지는 각각 $19H\tau^4/24,\ H\tau^4/4$이고 유입 전력은 $3H\tau^3$이다.
+\[
+ \boxed{\frac{U_B}{U_E}=\frac6{19},\qquad
+ \frac{\dot U_B}{P_{\rm in}}=\frac16}.
+\]
+$t<0$이면 $B_\phi$가 음이어서 바깥으로 에너지가 나간다. $t=0$에는 자기장이 사라지지만 $E_z=Kr^2/(2c^2)$가 남아 $U_E=H\tau^4/24$이다.
+\begin{caution}
+$|t|\gg\tau$이면 $U_B/U_E\simeq\tau^2/(2t^2)$로 작아진다. 이 장은 진행 평면파가 아니므로 $E=cB$나 전기와 자기 에너지의 등분을 적용할 수 없다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{8.3}{가속하는 완전 반사 거울과 유한 광펄스}{8-3}
+\stp{1단계. (a) 한 광자의 변화량과 초당 충돌 수를 분리한다}
+거울이 멀어지므로 입사와 반사 과정에 각각 $\sqrt{(1-\beta)/(1+\beta)}$가 곱해진다. 진동수비를 $D$라 두면
+\[
+ \boxed{D=f_r/f=(1-\beta)/(1+\beta)} .
+\]
+광자 수밀도 $I/(hfc)$에 거울과 빛의 간격이 줄어드는 속도 $c-v$를 곱하면 단위 면적당 충돌률은 $J=I(1-\beta)/(hf)$이다. 반사광의 운동량 부호가 바뀌므로
+\begin{align*}
+ P&=J(hf/c)(1+D)=\boxed{2ID/c},\\
+ Jhf(1-D)&=2I\beta D=Pv .
+\end{align*}
+\stp{2단계. (b) 거울이 만난 펄스 구간으로 시간을 바꾼다}
+단위 면적당 에너지와 운동량 방정식은 $\sigma c^2\dot\gamma=Pv$와 $\sigma c\,\ud(\gamma\beta)/\ud t=P$이다. 두 식을 무차원화해 더한다.
+\begin{align*}
+ \dot y&=\frac{P(1+\beta)}{\sigma c}
+ =\frac{2I}{\sigma c^2}(1-\beta),\qquad \dot\xi=1-\beta,\\
+ \boxed{y=1+2F\xi/T},&\qquad
+ \gamma(1-\beta)=1/y,\qquad
+ \beta=\frac{y^2-1}{y^2+1}.
+\end{align*}
+펄스 뒷단은 $\xi=T$에서 만난다. $\ud t/\ud\xi=(1+y^2)/2$를 적분하면
+\begin{align*}
+ t(\xi)&=\xi+F\xi^2/T+2F^2\xi^3/(3T^2),\\
+ \boxed{t_f/T=1+F+2F^2/3},&\qquad
+ \boxed{v_f=c\frac{(1+2F)^2-1}{(1+2F)^2+1}} .
+\end{align*}
+\stp{3단계. (c) 각 구간의 반사 에너지를 합산한다}
+단위 면적당 입사 에너지는 $I\,\ud\xi$이고 그중 $D=y^{-2}$배가 돌아간다. $Y=1+2F$라 두면
+\[
+ \frac{U_r}{IT}=\frac1T\int_0^T\frac{\ud\xi}{(1+2F\xi/T)^2}
+ =\frac1Y .
+\]
+거울이 얻은 단위 면적당 운동량은
+\[
+ (IT+U_r)/c=\sigma c F(1+1/Y)
+ =\sigma c(Y-1/Y)/2=\sigma c\gamma_f\beta_f .
+\]
+$F=1/2$이면 $Y=2$이므로
+\[
+ \boxed{t_f/T=5/3,\quad v_f=0.6c,\quad D_f=1/4,\quad U_r/(IT)=1/2}.
+\]
+\begin{caution}
+$F\to0$이면 $t_f/T\to1$, $P\to2I/c$이다. 마지막 광자의 진동수비를 펄스 전체에 적용하면 초기에 더 느렸던 거울의 반사 에너지를 과소평가한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{8.4}{복사압과 압력 굴절률을 분리하는 두 간섭계}{8-4}
+\stp{1단계. (a) 변위와 굴절률의 기여를 나눈다}
+정지 거울은 펌프광의 운동량을 반전시킨다. 평형에서 $kx=2IA/c$이다. 셀의 평행 파수는 변하지 않으므로 위상에 기여하는 한 방향 광로는 $L\sqrt{n^2-\sin^2i_j}$이다. 미분하면
+\[
+ h_j=\frac{n_0}{\sqrt{n_0^2-\sin^2i_j}},\qquad
+ \boxed{M_j=\frac2\lambda\left(\frac{2IA}{kc}+Lh_jb\Delta p\right)} .
+\]
+왕복에서 경사 광선의 횡이동에 따른 위상은 동일한 기준면에서 비교했다.
+
+\stp{2단계. (b) 공통 변위를 소거한다}
+$w_j=\lambda M_j/2$라 두면 $w_1=1.50\,\mu\mathrm m$, $w_2=1.75\,\mu\mathrm m$이다. $h_1=1,\ h_2=1.25$이므로 차를 취해 압력을 먼저 구하고 다시 대입한다.
+\begin{align*}
+ \Delta p&=\frac{w_2-w_1}{Lb(h_2-1)}=\boxed{1.00\times10^5\,\mathrm{Pa}},\\
+ x&=\frac{h_2w_1-w_2}{h_2-1}=\boxed{0.500\,\mu\mathrm m},\\
+ I&=\frac{kcx}{2A}=\boxed{7.50\times10^5\,\mathrm{W/m^2}} .
+\end{align*}
+$b\Delta p=2.00\times10^{-5}\ll n_0$여서 선형화와 일관된다.
+
+\stp{3단계. (c) 오차의 부호까지 선택한다}
+각 $w_j$의 최대 오차는 $e=\lambda(0.010)/2=2.50\,\mathrm{nm}$이다. 두 측정 오차가 서로 반대 부호로 최대가 되면 두 선형식 모두 절댓값 상한을 달성한다.
+\begin{align*}
+ |\delta p|_{\max}&=\frac{2e}{Lb(h_2-1)}=\boxed{2000\,\mathrm{Pa}},\\
+ |\delta I|_{\max}&=\frac{kc}{2A}\frac{(h_2+1)e}{h_2-1}
+ =\boxed{3.375\times10^4\,\mathrm{W/m^2}} .
+\end{align*}
+라디안으로 $h_2=(1-\sin^2 i_2/n_0^2)^{-1/2}
+=1+i_2^2/(2n_0^2)+O(i_2^4)$이므로 두 오차 모두 $\boxed{i_2^{-2}}$에 비례해 커진다.
+\begin{caution}
+$i_2=0$이면 두 식이 같아져 독립적인 정보가 하나 사라진다. 최악 오차는 각 오차의 허용 구간으로 구한다. 표준편차를 합성하는 제곱합의 제곱근은 이 상한을 보장하지 않는다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{8.5}{브루스터 프리즘 뒤의 두 색 박막 계측}{8-5}
+\stp{1단계. (a) 최소 편향과 브루스터 조건을 동시에 적용한다}
+빨강 굴절률을 $n_R$라 하자. 첫 면에서 $n_R\cos i=\cos r_R$이고 $\sin i=n_R\sin r_R$이다. 두 식을 곱해 $\sin 2i=\sin 2r_R$를 얻는다. $i>r_R$이므로 $i+r_R=90^\circ$이고 $\tan i=n_R$이다. 최소 편향에서는 두 내부각이 같아 둘째 면이 첫 면의 역경로 조건을 만족한다. 따라서 둘째 면도 반사율이 0이다.
+\begin{align*}
+ i&=\arctan(1.500)=56.30993^\circ,\\
+ \boxed{\Phi=2r_R=67.38014^\circ},&\qquad
+ \boxed{\delta_R=2i-\Phi=45.23973^\circ}.
+\end{align*}
+\stp{2단계. (b) 파랑은 고정된 첫 입사각에서 추적한다}
+파랑 굴절률을 $n_B$라 하면 내부 첫 굴절각 $r$, 둘째 입사각 $s$, 출사각 $e$는
+\begin{align*}
+ r&=\arcsin(\sin i/n_B)=33.18893^\circ,\\
+ s&=\Phi-r=34.19121^\circ,\qquad
+ e=\arcsin(n_B\sin s)=58.66858^\circ .
+\end{align*}
+$n_B\sin s<1$이므로 전반사는 없다. 편향각 차에서 공통인 $i-\Phi$가 상쇄된다.
+\begin{align*}
+ \psi&=e-i=\boxed{2.358647^\circ},\\
+ R_1&=\left(\frac{n_B\cos i-\cos r}{n_B\cos i+\cos r}\right)^2
+ =\boxed{1.39472\times10^{-5}},\\
+ R_2&=\left(\frac{\cos s-n_B\cos e}{\cos s+n_B\cos e}\right)^2
+ =\boxed{5.17181\times10^{-4}} .
+\end{align*}
+\stp{3단계. (c) 두 정수 차수를 먼저 제한한다}
+양쪽 외부 매질이 같아 두 경계의 반사 계수는 부호가 반대다. 입사각은 모두 브루스터 각보다 작아 단일 경계 반사 계수는 0이 아니다. 내부 왕복 위상이 $2\pi$의 정수 배이면 다중 반사의 합도 0이 된다. 빨강과 파랑의 차수를 각각 $m,l$이라 두면
+\[
+ 2tn_f=m\lambda_R,\qquad 2t\sqrt{n_f^2-\sin^2\psi}=l\lambda_B .
+\]
+주어진 범위에서 $3.9<m<6.517$이므로 $m=4,5,6$만 검사한다. 두 식을 나누면
+\[
+ \frac lm=\frac{\lambda_R}{\lambda_B}\sqrt{1-\sin^2\psi/n_f^2},
+ \qquad 1.1998<l/m<1.2002 .
+\]
+$m=4,6$이면 각각 $4.8,7.2$ 근처에 정수가 없다. $m=5$에서만 $l=6$이다. 따라서
+\begin{align*}
+ n_f&=\frac{\sin\psi}{\sqrt{1-(6\lambda_B/(5\lambda_R))^2}}
+ =\boxed{1.45518},\\
+ t&=\frac{5\lambda_R}{2n_f}=\boxed{1.03080\,\mu\mathrm m}.
+\end{align*}
+둘 다 허용 구간 안에 있다.
+\begin{caution}
+분산이 사라져 $\psi\to0$이면 두 간섭식은 $n_ft$만 측정한다. 이때 가능한 차수비에서는 굴절률 식이 $0/0$이 된다. 작은 각에서도 $\cos\theta_f$를 1로 놓으면 두 물리량을 분리할 정보가 사라진다.
+\end{caution}
+\end{hardsol}

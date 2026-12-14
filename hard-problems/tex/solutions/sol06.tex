@@ -1,0 +1,196 @@
+\unit{해설 6}{빛의 반사와 굴절 해설}{빛의 반사와 굴절 해설}{Solutions for Unit 6}{빛의 반사와 굴절 해설}\label{sol:ch6}
+
+\begin{hardsol}{6.1}{모든 광선이 동시에 돌아오는 매질}{6-1}
+\stp{1단계. (a) 수평 방향의 보존량}
+광선이 수평과 이루는 각을 $\theta$라 하자. 층의 법선은 수직이므로 스넬 법칙에서 보존되는 양은
+\[
+ p=n\cos\theta=\frac{n}{\sqrt{1+y'^2}}=n_0\cos\alpha
+\]
+이다. 여기서 프라임은 $x$ 미분이다. $u'=g\sqrt{1+u^2}\,y'$를 제곱하면
+\[
+ u'^2=g^2(\tan^2\alpha-u^2),\qquad \boxed{u''+g^2u=0}.
+\]
+두 번째 식은 $u'\ne0$에서 미분으로 얻는다. 전환점에서는 광학 길이의 적분함수 $n\sqrt{1+y'^2}$에 오일러--라그랑주 방정식을 적용하면
+$(py')'=n_y\sqrt{1+y'^2}$이다. 따라서 $y''=nn_y/p^2$는 연속이고 위쪽 전환점에서 음수다. 광선은 그 높이에 머무르지 않고 매끄럽게 내려온다.
+
+\stp{2단계. (b) 경로와 도착 시간}
+초기조건 $u(0)=0$, $u'(0)=g\tan\alpha$를 넣으면
+\begin{align*}
+ \boxed{\sinh(gy)=\tan\alpha\sin(gx)},\qquad
+ y_{\max}&=g^{-1}\operatorname{arsinh}(\tan\alpha),\\
+ x_f&=\pi/g .
+\end{align*}
+$\ud s/\ud x=n/p$이므로 $v=gx$로 바꾸어 적분한다.
+\[
+ ct_f=\int_0^{x_f}\frac{n^2}{p}\,\ud x
+ =\frac{2n_0}{g\cos\alpha}\int_0^{\pi/2}
+ \frac{\ud v}{1+\tan^2\alpha\sin^2v}.
+\]
+$w=\tan v$로 두면 적분은 $\int_0^\infty \ud w/(1+w^2\sec^2\alpha)
+=\pi\cos\alpha/2$이다. 따라서 $\boxed{t_f=\pi n_0/(gc)}$로 모든 발사각에서 같다.
+
+\stp{3단계. (c) 유한한 높이}
+$y_{\max}=2.7465\,\mathrm{cm}$, $x_f=15.708\,\mathrm{cm}$, $t_f=0.78540\,\mathrm{ns}$이다. 높이 한계 $h$에 대해 $\tan\alpha<\sinh(gh)$가 필요충분하므로
+$\boxed{0<\alpha<\arctan(\sinh 0.600)=32.483^\circ}$이다.
+\begin{caution}
+$\alpha\to0$에서 $y\simeq(\alpha/g)\sin(gx)$이고 시간은 축상 거리 $\pi/g$를 속력 $c/n_0$로 간 값이다. 정확히 축상인 광선에는 고립된 다음 교차점이 없다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{6.2}{두 색을 분리하는 프리즘의 허용 오차}{6-2}
+\stp{1단계. (a) 임계각을 첫 면으로 환산}
+$\sin r=\sin i/n$을 사용해 둘째 면의 스넬 법칙 우변을 계산한다.
+\begin{align*}
+ q_n(i)&=n\sin(A-r)=\sin A\sqrt{n^2-\sin^2 i}-\cos A\sin i,\\
+ q_n'(i)&=-\cos i\left(\cos A+
+ \frac{\sin A\sin i}{\sqrt{n^2-\sin^2 i}}\right)<0 .
+\end{align*}
+$q_n<1$이면 $\sin e=q_n$, $q_n>1$이면 전반사다. $q_n=1$일 때 $r=A-\arcsin(1/n)$이므로
+\[
+ i_n=\arcsin\!\left(\sin A\sqrt{n^2-1}-\cos A\right).
+\]
+두 색 모두 이 해가 입사 범위 안에 있고 $i_n$은 $n$에 따라 증가한다. 따라서
+\[
+ \boxed{i_r<i<i_v},\qquad i_r\simeq27.92049^\circ,\quad i_v\simeq30.94724^\circ .
+\]
+
+\stp{2단계. (b) 가장 가까운 경계까지의 여유}
+$\Delta<\min(i_0-i_r,i_v-i_0)$이므로 두 여유가 같을 때 상한이 가장 크다.
+\begin{align*}
+ i_0&=(i_r+i_v)/2\simeq29.43386^\circ,\\
+ \sup\Delta&=(i_v-i_r)/2\simeq1.51337^\circ .
+\end{align*}
+$e$는 감소하므로 $i_0+1^\circ$에서 최소, $i_0-1^\circ$에서 최대다. 각각 $\arcsin q_{n_r}$에 대입하면
+\[
+ \boxed{75.8022^\circ\le e\le83.6074^\circ}
+\]
+이다.
+
+\stp{3단계. (c) 임계점 근방의 제곱근}
+$\xi=\pi/2-e$라 두면
+\[
+ 1-\xi^2/2+O(\xi^4)=\cos\xi=1+q_{n_r}'(i_r)\eta+O(\eta^2).
+\]
+따라서 라디안으로
+$\boxed{\xi=\sqrt{-2q_{n_r}'(i_r)}\sqrt\eta+O(\eta^{3/2})
+\simeq1.17749\sqrt\eta}$이다. $e'=q'/\sqrt{1-q^2}$가 발산하므로 유한한 기울기의 일차식은 쓸 수 없다.
+\begin{caution}
+$n_v\to n_r$이면 구간 폭은 0으로 간다. 상한과 같은 오차를 허용하면 극단 광선 하나가 경계를 스친다. 전반사 판정은 둘째 면의 법선에서 한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{6.3}{2차 무지개의 각도와 광선 집중률}{6-3}
+\stp{1단계. (a) 두 번 반사된 방향}
+각 현과 양 끝 반지름이 이등변삼각형을 이루므로 내부 입사각은 매번 $r$이다. 두 굴절과 두 반사를 합치면
+\[
+ D=2(i-r)+2(\pi-2r)=2\pi+2i-6r,\qquad
+ \sin i=n\sin r .
+\]
+먼저 $D$를 최소화한다. $r'=\cos i/\sqrt{n^2-\sin^2 i}$는
+\[
+ r''=-\frac{(n^2-1)\sin i}{(n^2-\sin^2 i)^{3/2}}<0
+\]
+에 의해 $1/n$에서 0으로 감소한다. $D'=0$이면 $3\cos i=n\cos r$이고, 제곱해 정리하면
+\[
+ \boxed{\sin^2i_*=(9-n^2)/8},\qquad D''=-6r''>0 .
+\]
+주어진 범위에서 최솟값은 $\pi$보다 크다. 실제로 고정 $i$에서 $D$는 $n$과 함께 증가하고 $n=1.32$에서 위 식을 넣어도 $D_{\min}>220^\circ$이다.
+최댓값은 두 끝 중 $D(0)=2\pi$이다($r(\pi/2)>\pi/6$).
+따라서 $\boxed{\alpha=D-\pi}$이고 정지점은 최소다. $\sin r_*=\sin i_*/n<1/n$이므로 두 번 모두 부분 반사다.
+
+\stp{2단계. (b) 색 이동과 곡률}
+최솟값을 미분할 때 $i_*$의 변화에 곱해지는 $\partial_i D$가 0이다. $i$를 고정한 스넬 법칙에서 $\partial_n r=-\tan r/n$이므로
+\[
+ \boxed{\frac{\ud\alpha_*}{\ud n}=\frac{6\tan r_*}{n}},\qquad
+ \boxed{K=\frac{6(n^2-1)\sin i_*}{(n^2-\sin^2 i_*)^{3/2}}}.
+\]
+$n=4/3$이면 $i_*=71.832^\circ$, $r_*=45.448^\circ$, $\alpha_*=50.978^\circ$이다.
+라디안 기준 $K=5.41733$이고 $\Delta\alpha_*\simeq+2.619^\circ$이다.
+
+\stp{3단계. (c) 두 갈래를 모두 세기}
+$\alpha-\alpha_*=\tfrac12K(i-i_*)^2+O((i-i_*)^3)$이므로 입사각 양쪽으로 폭 $h\simeq\sqrt{2\delta/K}$가 기여한다.
+입사 단면의 반지름 좌표 $b=a\sin i$에서 정규화 면적은
+$2b\,\ud b/a^2=\sin(2i)\,\ud i$이다. 따라서
+\[
+ \boxed{f(\delta)\sim 2\sin(2i_*)\sqrt{2\delta/K}}
+ \simeq0.0072004\quad(\delta=10^{-4}).
+\]
+각 갈래에서 $|\ud i/\ud\alpha|\sim1/\sqrt{2K(\alpha-\alpha_*)}$이므로 단위 각도당 광선 수는 $(\alpha-\alpha_*)^{-1/2}$에 비례해 발산한다.
+\begin{caution}
+$\delta\to0$이면 밀도는 발산해도 적분 비율은 0으로 간다. 1차 무지개의 $\pi-D$를 그대로 쓰면 각반지름 부호와 색 순서가 모두 뒤집힌다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{6.4}{비축 광선이 넓히는 광섬유 수광 범위}{6-4}
+\stp{1단계. (a) 반사해도 남는 두 성분}
+내부 축각을 $\beta$라 하면 $n_1\sin\beta=\sin i$이다. 옆면의 법선은 반지름 방향이므로 정반사에서 축 성분과 방위각 성분은 변하지 않는다. 위치 $\vec r$와 단위 진행벡터 $\hat k$에 대해 $(\vec r\times\hat k)_z$는 직진 중 일정하고, 반사 때도 $\Delta\hat k$가 반지름에 평행하여 보존된다.
+그 절댓값은 횡단면 직선과 중심 사이 거리 $d$에 $\sin\beta$를 곱한 값이다. 첫 직선이 $x$축과 평행하므로 $d=|y_0|$이다.
+
+충돌점에서 횡방향 단위벡터의 법선 성분 크기는 $\sqrt{1-d^2/a^2}$이다. 옆면 입사각 $\gamma$에 대해
+\begin{align*}
+ \cos\gamma&=\sin\beta\sqrt{1-d^2/a^2},\\
+ n_1\sin\gamma>n_2
+ &\iff \boxed{\sin^2 i\,(1-y_0^2/a^2)<n_1^2-n_2^2}.
+\end{align*}
+모든 충돌에서 같은 조건이다. 축과 평행하면 옆면 충돌 자체가 없다.
+
+\stp{2단계. (b) 원판에서 두 활꼴 잘라내기}
+$N=\sqrt{n_1^2-n_2^2}$라 하자. $\sin i<N$이면 전부 유도되고 등호에서는 면적이 0인 중심선만 임계다.
+$\sin i>N$일 때 $h=\sqrt{1-N^2/\sin^2 i}$라 두면 $|y_0|>ah$가 남는다. 균일한 입사속에서 면적 비율이 곧 일률 비율이다.
+\[
+ \boxed{f=\frac{4}{\pi a^2}\int_{ah}^a\sqrt{a^2-y^2}\,\ud y
+ =\frac2\pi(\arccos h-h\sqrt{1-h^2})}.
+\]
+마지막 식은 $y=a\cos v$를 대입해 얻으며 $h<1$이어서 양수다.
+
+\stp{3단계. (c) 반사 횟수와 도착 시간}
+$N^2=0.0596$이므로 $|y_0|/a>0.872697$이고 $f=0.053471$이다.
+축 속력은 모든 광선에서 $(c/n_1)\cos\beta$로 같다. $\sin\beta=1/3$이므로
+\[
+ \boxed{t=\frac{n_1L}{c\sqrt{1-\sin^2 i/n_1^2}}=63.640\,\mathrm{ns},
+ \qquad \Delta t=0}.
+\]
+\begin{caution}
+$h\to0$이면 $f\to1$이고 $h\to1$이면 $f\to0$이다. 중심 입사에서 얻은 수광 한계는 모든 입구 좌표에서의 절대 한계가 아니다. 현이 짧을수록 반사가 잦아도 축 속력은 같다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{6.5}{페르마 경로의 경쟁과 경계 지름길}{6-5}
+\stp{1단계. (a) 정지 경로의 갈래}
+$Y\sqrt{1+Y'^2}$에 $X$가 명시적으로 없으므로 $Y/\sqrt{1+Y'^2}=p$가 일정하다. 이는 수평 광선 성분에 굴절률을 곱한 양으로 두 끝을 연결하려면 양수다. $Y''=Y/p^2>0$이므로 최저점은 하나이고 그곳에서 $Y=p$이다. 같은 높이의 양 끝이 대칭이므로
+\[
+ \boxed{Y=p\cosh(X/p)},\qquad
+ \boxed{\ell=D(p)=2p\operatorname{arcosh}(2/p)},\quad 1<p<2 .
+\]
+$A(p)=\operatorname{arcosh}(2/p)$라 놓으면
+$D'=2A-4/\sqrt{4-p^2}$이다. 첫 항은 감소하고 빼는 양은 증가한다. $D'(1)>0$이고 $p\to2^-$에서 음의 무한대로 가므로 극대점은 하나다.
+
+\stp{2단계. (b) 모든 경로에 공통인 하한}
+이제 $p$는 임의 경로의 최저 높이다. 코시 부등식으로
+\[
+ Y\,\ud s\ge p|\ud X|+\sqrt{Y^2-p^2}\,|\ud Y|,
+ \qquad \ud s=\sqrt{\ud X^2+\ud Y^2}.
+\]
+수평 총변동은 $\ell$ 이상이고 높이 $p$에서 2까지 각 층을 적어도 두 번 지난다. 따라서
+\begin{align*}
+ J&\ge B(p)=p\ell+2\int_p^2\sqrt{Y^2-p^2}\,\ud Y\\
+ &=p\ell+2\sqrt{4-p^2}-p^2A(p),\\
+ \boxed{B'(p)=\ell-D(p)}& .
+\end{align*}
+적분에는 $Y=p\cosh v$를 쓰면 된다. 등호에는 되돌아감 없이 내려갔다 올라오며 $|\ud Y/\ud X|=\sqrt{Y^2-p^2}/p$여야 한다. 두 곡선에 필요한 폭은 $D(p)$다. $\ell=D(p)$이면 두 곡선이 바로 이어지고, $\ell>D(p)$이면 최저 높이에서 남는 폭만큼 수평으로 연결해야 한다. 이 수평 구간은 $p>1$에서는 내부 정지 조건을 위반하지만 $p=1$에서는 허용되는 경계 경로다.
+
+\stp{3단계. (c) 하한의 최소가 실현되는가}
+$D(1)=2.633916<\ell$, $D(1.1)=2.650937>\ell$, $D(2)=0$이다. 두 구간에서 $D(p)=\ell$을 이분법으로 풀고, 내부 해에는 $J=2\sqrt{4-p^2}+p^2A(p)$를 쓴다.
+\begin{align*}
+ p=1:\quad &J=\ell+2\sqrt3-A(1)\simeq4.787144,\\
+ p_1\simeq1.02080175:\quad &J\simeq4.787205,\\
+ p_2\simeq1.18826091:\quad &J\simeq4.785979 .
+\end{align*}
+$B'$의 부호는 차례로 양, 음, 양이다. 따라서 $[1,2]$에서 하한의 최소 후보는 $1,p_2$뿐이다. 더 작은 값은 $p_2$의 매끄러운 경로가 실제 달성한다. 등호 조건으로 그 모양도 유일하다.
+\[
+ \boxed{t_{\min}\simeq4.785979/(gc),\qquad Y=p_2\cosh(X/p_2)}.
+\]
+\begin{caution}
+$\ell\downarrow D(1)$이면 경계 직선의 길이는 0으로 가고 양쪽 곡선이 접한다. 페르마 원리의 정지 조건만으로는 전역 최소를 판별할 수 없다. 이 예에서는 더 낮게 내려간 내부 해가 경계 경로보다도 느리다.
+\end{caution}
+\end{hardsol}

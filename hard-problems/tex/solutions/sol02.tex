@@ -1,0 +1,209 @@
+\unit{해설 2}{앙페르 법칙과 전자기 유도 해설}{앙페르 법칙과 전자기 유도 해설}{Solutions for Unit 2}{앙페르 법칙과 전자기 유도 해설}\label{sol:ch2}
+
+\begin{hardsol}{2.1}{전류 밀도 기울기가 남긴 공동 내부장}{2-1}
+\stp{1단계. (a) 대칭인 분포를 옮겨 미분}
+$\vec u=(X-h,Y)$, $\rho=|\vec u|<s$로 놓는다. 보조 분포의 전류와 장은
+\begin{align*}
+ I_{\rm enc}&=2\pi\int_0^\rho(s^2-r^2)r\,\ud r
+ =\pi\rho^2(s^2-\rho^2/2),\\
+ \vec B_h&=\mu_0(s^2/2-\rho^2/4)\hat z\times\vec u .
+\end{align*}
+경계에서 보조 분포가 0이므로 평행 이동을 미분해도 표면 전류 항이 없다. $h=0$에서 분포의 미분은 내부에서 $2X$, 외부에서 0이다. 장도 전류에 선형이므로 $\vec B_h$를 미분해 $g/2$를 곱하고 균일 전류의 장을 더한다. $\vec r=(X,Y)$라 쓰면
+\begin{align*}
+ \vec B&=\mu_0\hat z\times\vec P_s(J_c;\vec r),\\
+ \Aboxed{\vec P_s(J_c;\vec r)
+ &=\frac{J_c}{2}\vec r+
+ g\left[\frac{X\vec r}{4}
+ +\left(\frac{|\vec r|^2}{8}-\frac{s^2}{4}\right)\hat x\right]} .
+\end{align*}
+
+\stp{2단계. (b) 두 원통에서 좌표의 원점 맞추기}
+작은 원통의 전류는 $J_0+gd+gX$여야 정확히 제거된다. 따라서 빼야 할 두 벡터의 차는
+\begin{align*}
+ \Delta\vec P&=\vec P_R(J_0;\vec r+d\hat x)-\vec P_a(J_0+gd;\vec r)\\
+ &=\left(P_c+\frac{gdX}{4}\right)\hat x-\frac{gdY}{4}\hat y,\\
+ P_c&=\frac{J_0d}{2}+\frac g8(3d^2-2R^2+2a^2).
+\end{align*}
+$\hat z$와의 외적으로 방향을 돌리면
+\[
+ \boxed{\vec B=\mu_0 P_c\hat y+\frac{\mu_0gd}{4}(Y\hat x+X\hat y)} .
+\]
+따라서 편차의 크기는 $\sqrt{X^2+Y^2}$에 비례하며 등편차 곡선은 동심원이다.
+
+\stp{3단계. (c) 균일도 판정}
+공동 벽 전체에서 최대다. 중심장이 0일 가능성도 있으므로 부호를 미리 정하지 않는다.
+\[
+ \boxed{\Delta B_{\max}=\mu_0gda/4,\qquad gda/4\le0.01|P_c|}.
+\]
+수치로 $P_c=5500\,\mathrm{A/m}$, 중심장은 $+y$ 방향 $6.912\,\mathrm{mT}$, 최대 편차는 $0.6283\,\mathrm{mT}$이다. 비율은 $9.09\%$로 조건을 만족하지 않는다.
+\begin{caution}
+$g\to0$이면 $\mu_0J_0d\hat y/2$로 돌아간다. $d\to0$에서도 기울기가 남으면 균일한 중심장이 생길 수 있다. 공동에서 둘레 적분이 0이라는 사실만으로 국소장이 0이라고 할 수 없다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{2.2}{멀어지는 코일에서 전류가 뒤집히는 순간}{2-2}
+\stp{1단계. (a) 선속의 두 변화율}
+거리 $r>0$에서 $B_y=\mu_0 I/(2\pi r)$이다. $K=\mu_0NH/(2\pi)$, $s=x/a$, $f(s)=\ln(1+1/s)$라 두면 $N\Phi=KI\int_x^{x+a}\ud r/r=KI f(s)$이다. 따라서
+\begin{align*}
+ \mathcal E_{\text{장}}&=-K\dot I f(s),&
+ \mathcal E_{\text{운동}}&=\frac{KIv}{x(s+1)},\\
+ \Aboxed{\mathcal E&=\frac{KIv}{x}\left[\frac1{s+1}-pf(s)\right]},&
+ i&=\mathcal E/R .
+\end{align*}
+양의 전류는 가까운 변에서 $+z$로 흐른다. 두 수직 변의 인력과 척력을 합하면
+\[
+ \boxed{F_x=-KIi\left(\frac1x-\frac1{x+a}\right)
+ =-\frac{KIi}{x(s+1)}} .
+\]
+
+\stp{2단계. (b) 반전의 유일성}
+부호는 $P(s)-p$로 정해진다. $P(s)=1/[(s+1)f(s)]$의 분모를 미분하면 $f(s)-1/s<0$이다. 이는 $\ln(1+u)<u$에서 따른다. 따라서 $P$는 $P(1)=1/(2\ln2)$에서 극한 1까지 엄밀히 증가한다.
+\[
+ \boxed{\frac1{2\ln2}<p<1}.
+\]
+이때 처음에는 $i<0$이므로 자기력이 운동을 돕고, 반전 후에는 $i>0$이므로 제동한다. 등속 유지에 필요한 외력의 일률은 $-F_xv=i\mathcal E_{\text{운동}}$이다. 줄열률 $Ri^2$에서 이를 뺀 $i\mathcal E_{\text{장}}$은 변하는 외부장과의 에너지 교환이다.
+
+\stp{3단계. (c) 선속 차로 전하 계산}
+$P(s_*)=0.80$을 $1<s_*<2$에서 이분하면 $s_*\simeq1.69273$이다. 따라서 $x_*=as_*\simeq0.1693\,\mathrm m$, $t_*=a(s_*-1)/v\simeq0.1385\,\mathrm s$이다.
+\[
+ \boxed{\int_0^{t_*}i\,\ud t
+ =-\frac{KI_0}{R}\left[s_*^p f(s_*)-\ln2\right]
+ \simeq-2.825\,\mu\mathrm{C}} .
+\]
+\begin{caution}
+$p\to0$이면 운동 기전력만 남아 항상 제동한다. $p=1/(2\ln2)$에서는 출발 순간만 전류가 0이다. 반전 시 선속은 0이 아니라 극대다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{2.3}{빗면에서 충전한 막대의 잔류 속도}{2-3}
+\stp{1단계. (a) 전류에 대한 닫힌 방정식}
+$k=B\ell\cos\alpha$, $F=mg\sin\alpha$라 쓰자. 선속 변화율과 힘의 빗면 성분에 각각 같은 투영 계수 $k$가 들어간다. 전하를 $q$라 하면
+\[
+ Ri+q/C=kv,\qquad \dot q=i,\qquad m\dot v=F-ki .
+\]
+첫 식을 미분하고 마지막 식을 대입하면 $R\dot i+(1/C+k^2/m)i=kF/m$이다.
+$M=m+Ck^2$, $\tau=RmC/M$, $i_s=CkF/M$으로 두면 $i(0)=0$에서
+\begin{align*}
+ \boxed{i(t)=i_s(1-e^{-t/\tau})},\qquad
+ q(t)&=i_s[t-\tau(1-e^{-t/\tau})],\\
+ v(t)=\frac{Ft-kq(t)}m
+ &=\frac FM t+\frac{k i_s\tau}{m}(1-e^{-t/\tau}) .
+\end{align*}
+장시간 가속도는 $F/M$이다. 전류가 일정해져도 축전기 전압이 계속 커지므로 유한한 종단 속도는 없다.
+
+\stp{2단계. (b) 외력이 중력을 상쇄한 뒤}
+전환 시 충격이 없어 $v,q$가 연속이며 회로식으로 $i$도 연속이다. $u=1-e^{-t_0/\tau}$라 쓰면 구동항이 사라져
+\[
+ i=i_su e^{-(t-t_0)/\tau},\qquad
+ q=q(t_0)+i_su\tau(1-e^{-(t-t_0)/\tau}).
+\]
+$mv+kq=Ft_0$가 보존되고 마지막에 $q_\infty=Ckv_\infty$이므로
+\[
+ \boxed{v_\infty=Ft_0/M,\qquad q_\infty=i_st_0}.
+\]
+
+\stp{3단계. 두 방법으로 구한 열}
+전환 전후의 $Ri^2$ 적분을 분리하면
+\begin{align*}
+ Q/(Ri_s^2)&=t_0-2\tau u+\tfrac{\tau}{2}(1-e^{-2t_0/\tau})
+ +\tfrac{\tau}{2}u^2,\\
+ \Aboxed{Q&=Ri_s^2(t_0-\tau u)} .
+\end{align*}
+한편 $q_\infty=Ckv_\infty$이므로 마지막 운동 에너지와 축전기 에너지의 합은 $Mv_\infty^2/2$이다. 순구동력의 일에서 이를 빼면 속도의 첫 항이 주는 $F^2t_0^2/(2M)$이 소거된다.
+\begin{align*}
+ F\int_0^{t_0}v\,\ud t-\tfrac12 Mv_\infty^2
+ &=\frac{Fk i_s\tau}{m}(t_0-\tau u)\\
+ &=Ri_s^2(t_0-\tau u)=Q .
+\end{align*}
+
+\stp{4단계. (c) 수치}
+$k=0.50\,\mathrm{T\,m}$, $M=0.20\,\mathrm{kg}$, $\tau=0.40\,\mathrm s$, $i_s=0.50\,\mathrm A$, $u=1/2$이다.
+\begin{align*}
+ v(t_0)&\simeq1.193\,\mathrm{m/s},& q(t_0)&\simeq0.03863\,\mathrm C,\\
+ v_\infty&\simeq0.6931\,\mathrm{m/s},& q_\infty&\simeq0.1386\,\mathrm C .
+\end{align*}
+총 줄열은 $\boxed{Q\simeq0.03863\,\mathrm J}$이다.
+\begin{caution}
+$C\to0^+$에서 $v_\infty\to Ft_0/m$, $Q\to0$이다. 전환 후에도 막대가 움직이므로 축전기가 저항만을 통해 완전히 방전된다고 가정할 수 없다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{2.4}{반대 방향으로 동기화되는 두 회전 막대}{2-4}
+\stp{1단계. (a) 반지름으로 가중한 장}
+$\vec v\times\vec B=\omega_j rB_j(r)\hat r$이다. 반대로 바깥 방향 전류 $i_j$가 받는 힘은 $-i_jB_j(r)\,\ud r\,\hat\phi$이다. 따라서
+\begin{align*}
+ k_j&=\int_0^{a_j}rB_j(r)\,\ud r
+ =\frac{B_{0j}a_j^2}{4}(2-\beta_j),\\
+ \mathcal E_j&=k_j\omega_j,\qquad
+ \tau_j=-i_j\int_0^{a_j}rB_j(r)\,\ud r=-k_ji_j .
+\end{align*}
+$i_1=i$, $i_2=-i$이다. $\boxed{\beta_j=2}$이면 해당 막대에서 두 적분이 모두 0이 된다.
+
+\stp{2단계. (b) 두 각속도 대신 기전력 차 추적}
+$D=k_1\omega_1-k_2\omega_2$, $D_0=D(0)$라 놓는다.
+\begin{align*}
+ Ri&=D,\qquad J_1\dot\omega_1=-k_1 i,\qquad J_2\dot\omega_2=k_2 i,\\
+ \dot D&=-Si,\qquad S=k_1^2/J_1+k_2^2/J_2 .
+\end{align*}
+따라서 $\tau=R/S$, $\boxed{i=(D_0/R)e^{-t/\tau}}$이다. 통과 전하 $q=(D_0/S)(1-e^{-t/\tau})$를 쓰면
+\[
+ \boxed{\omega_1=\Omega_1-k_1q/J_1,\qquad
+ \omega_2=\Omega_2+k_2q/J_2}.
+\]
+두 토크 식에 각각 $k_2,k_1$을 곱해 더하면 $k_2J_1\omega_1+k_1J_2\omega_2$가 보존된다. 회전 에너지의 변화율은 $-Di=-Ri^2$이다. 따라서
+\[
+ \boxed{Q=\frac{D_0^2}{R}\int_0^\infty e^{-2t/\tau}\,\ud t
+ =\frac{D_0^2}{2S}} .
+\]
+
+\stp{3단계. (c) 반대 부호의 결합}
+$(k_1,k_2)=(0.020,-0.010)\,\mathrm{T\,m^2}$, $D_0=2.0\,\mathrm V$이므로 $\tau=1.00\,\mathrm s$, $q_\infty=4.00\,\mathrm C$이다.
+\[
+ \boxed{(\omega_{1\infty},\omega_{2\infty})=(20,-40)\,\mathrm{rad/s},
+ \qquad Q=4.00\,\mathrm J}.
+\]
+초기 $5\,\mathrm J$ 중 마지막에 $1\,\mathrm J$가 회전 에너지로 남는다.
+\begin{caution}
+$k_2\to0$이면 둘째 막대의 각속도는 변하지 않는다. 최종 조건은 두 기전력의 일치다. 전체 각운동량은 외부장을 만드는 장치와 교환될 수 있다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{2.5}{자기장 영점에 갇히는 임계 제동}{2-5}
+\stp{1단계. (a) 속도를 위치의 함수로 표현}
+양의 순환 방향은 막대에서 $+y$이다. $\Phi=\ell\int_0^x B_z(s)\,\ud s$이므로
+\[
+ i=-\ell B_z(x)v/R,\qquad F_x=i\ell B_z(x)=-\ell^2B_z^2(x)v/R .
+\]
+$v>0$인 동안 $m v\,\ud v/\ud x=F_x$에서 $v$를 약분하고 적분한다.
+\[
+ V=\frac{\ell^2 B_0^2 L}{3mR},\qquad
+ \boxed{v(x)=v_0-V[1-(1-x/L)^3]} .
+\]
+속도가 증가하지 않으므로 $L$ 통과에는 $v_0>V$, $2L$ 통과에는 $v_0>2V$가 필요충분하다. 등호일 때는 $\int\ud x/v(x)$가 발산한다. $0<v_0\le2V$에서 극한 위치는 실수 세제곱근을 써서
+\[
+ \boxed{x_s=L[1-\sqrt[3]{1-v_0/V}]} .
+\]
+
+\stp{2단계. (b) 삼중근이 만드는 감쇠}
+$v_0=V$이면 $y=1-x/L$에 대해 $\dot y=-(V/L)y^3$이다. $y(0)=1$에서 $y^{-2}=1+2Vt/L$이므로
+\begin{align*}
+ x(t)&=L[1-(1+2Vt/L)^{-1/2}],\\
+ v(t)&=V(1+2Vt/L)^{-3/2},\\
+ \Aboxed{Q(t)&=\tfrac12 mV^2[1-(1+2Vt/L)^{-3}]} .
+\end{align*}
+마지막 식은 $Ri^2=-F_xv$를 적분한 것이다. $B_z(x_s)\ne0$인 내부 정지점에서는 $v\simeq\gamma(x_s-x)$, $\gamma=\ell^2B_z^2(x_s)/(mR)$이다. 이때 거리와 속도는 $e^{-\gamma t}$에 비례해 감소한다. 영점에서는 각각 $t^{-1/2},t^{-3/2}$에 비례한다.
+
+\stp{3단계. (c) 세 궤적}
+$V=3.00\,\mathrm{m/s}$이다. 통과하면 $v_{\rm out}=v_0-2V$이고 밖에서는 추가 발열이 없다. 잃은 운동 에너지로 계산하면
+\[
+\begin{array}{c|c|c}
+ v_0\ (\mathrm{m/s})&\text{극한 위치 또는 출구 속도}&Q_\infty\ (\mathrm J)\\ \hline
+ 3&x_s=1.000\,\mathrm m&0.225\\
+ 5&x_s=[1+(2/3)^{1/3}]\,\mathrm m\simeq1.874\,\mathrm m&0.625\\
+ 8&v_{\rm out}=2.00\,\mathrm{m/s}&1.500
+\end{array}
+\]
+\begin{caution}
+$R\to\infty$이면 $V\to0$이고 출구 속도는 초기 속도로 돌아간다. 장의 반전은 전류를 뒤집지만 힘은 계속 제동 방향이다. 속도식의 음수 구간으로 해를 연장하면 도달 불가능한 역주행을 예측한다.
+\end{caution}
+\end{hardsol}

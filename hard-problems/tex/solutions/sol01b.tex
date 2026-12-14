@@ -1,0 +1,263 @@
+\section*{심화 보너스 해설 (Set B)}
+
+\begin{hardsol}{1.6}{홀 전압의 부호 반전으로 운반자 네 변수 복원하기}{1-6}
+\stp{1단계. 두 전도도 더하기 (a)}
+$\vec w_s\times B\hat z=B(w_{sy},-w_{sx},0)$를 대입해 연립방정식을 푼다. $n_-=n$, $n_+=p$라 하면 전류에는 전하 부호가 한 번 더 들어간다.
+\[
+ \binom{J_{sx}}{J_{sy}}=
+ \frac{e n_s\mu_s}{1+\mu_s^2B^2}
+ \begin{pmatrix}1&s\mu_s B\\-s\mu_s B&1\end{pmatrix}
+ \binom{E_x}{E_y}.
+\]
+행렬을 더해 대각 원소를 $G$, 오른쪽 위 원소를 $T$라 두자. 개방 조건은 $-TE_x+GE_y=0$이다. 전자와 정공의 횡전류가 서로 상쇄될 수 있다. 각 종에 따로 0을 요구하면 $E_y/E_x=-uB$와 $vB$를 동시에 요구하게 된다.
+
+\stp{2단계. 저항률로 변환 (a)}
+$A=nu+pv$, $D=p-n$, $P=uv$, $C=pv^2-nu^2$라 놓는다. 행렬의 역행렬을 취하고 분자와 분모에서 $(1+u^2B^2)(1+v^2B^2)$를 약분하면
+\begin{align*}
+ \rho&=\frac{G}{G^2+T^2}
+ =\boxed{\frac{A+P(nv+pu)B^2}{e(A^2+D^2P^2B^2)}},\\
+ H&=\frac{T}{B(G^2+T^2)}
+ =\boxed{\frac{C+DP^2B^2}{e(A^2+D^2P^2B^2)}}.
+\end{align*}
+약한 장에서는 이동도가 제곱으로 가중된다. 강한 장에서는 $D\ne0$이면 수밀도 차이만 남는다.
+
+\stp{3단계. 역문제와 양의 해 (b)}
+극한값과 분자의 영점에서 차례로 얻는 값은
+\[
+ A=\frac1{e\rho(0)},\qquad D=\frac1{eH(\infty)},\qquad
+ C=eA^2H(0),\qquad P=\sqrt{\frac{-C}{DB_*^2}}.
+\]
+$C=A(v-u)+DP$이므로 $d=(C-DP)/A$, $S=\sqrt{d^2+4P}$를 쓰면
+\[
+ \boxed{u=\frac{S-d}2,\quad v=\frac{S+d}2,\quad
+ n=\frac{A-Dv}{S},\quad p=\frac{A+Du}{S}}.
+\]
+양의 유한한 $\rho(0),B_*$와 유한한 반대 부호의 두 홀 계수로 충분하다. 실제로 $S>|d|$이다. 두 밀도의 분자를 곱하면
+\[
+ npS^2=A^2-ADd-D^2P=A^2-DC>0.
+\]
+$A>0$이므로 두 밀도가 모두 양수이다. $P$와 $S$의 양의 제곱근이 정해져 다른 해가 없다.
+
+\stp{4단계. 수치 복원 (c)}
+SI 단위로 $A=1.05\times10^{22}$, $D=10^{21}$, $C=-1.475\times10^{22}$이므로 $P=1$, $d=-1.5$이다.
+\begin{align*}
+ (n,p)&=(4.00,5.00)\times10^{21}\,\mathrm{m^{-3}},\\
+ (u,v)&=(2.00,0.500)\,\mathrm{m^2/(V\,s)},\\
+ \boxed{\rho}&=3.20022\times10^{-3}\,\Omega\,\mathrm{m},\\
+ \boxed{E_y/J_x}&=-1.17615\times10^{-3}\,\Omega\,\mathrm{m}.
+\end{align*}
+\begin{caution}
+$p\to0$이면 $H=-1/(en)$, $\rho=1/(enu)$로 장 의존성이 사라진다. $p=n$을 먼저 대입하면 $H$가 상수이므로 강한 장의 $1/(eD)$를 쓸 수 없다. 홀 전압의 부호는 어느 쪽 전위를 먼저 빼는지에 따라 달라지므로 여기서는 전기장으로 정의한 부호를 유지한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{1.7}{바깥 자기장을 지우는 세 회전 구껍질}{1-7}
+\stp{1단계. 구면 적분을 한 축으로 줄이기 (a)}
+$\sigma=Q/(4\pi R^2)$, $\vec\omega=\omega\hat z$이면 $\vec K=\sigma\vec\omega\times\vec r'$이다. $\nabla(1/|\vec r-\vec r'|)$를 써서 문제의 $\vec A$에 회전을 취하면 비오--사바르 적분이 된다. $\vec r$ 방향을 극축으로 잡으면 방위각 적분에서 횡성분이 사라진다. $q$를 두 위치 벡터 사이 각의 코사인으로 두면
+\begin{align*}
+ \int\frac{\vec r'\,\ud S'}{|\vec r-\vec r'|}
+ &=2\pi R^3\hat r\int_{-1}^{1}\frac{q\,\ud q}{\sqrt{r^2+R^2-2rRq}},\\
+ \int_{-1}^{1}\frac{q\,\ud q}{\sqrt{r^2+R^2-2rRq}}
+ &=\left[\frac{(r^2+R^2)t-t^3/3}{2r^2R^2}\right]_{|r-R|}^{r+R}
+ \\&=\frac{2\min(r,R)}{3\max(r,R)^2}.
+\end{align*}
+여기서 $t$는 제곱근 자체다. 안팎에서 각각 정리하면
+\[
+ \vec A=\frac{\mu_0 Q}{12\pi}(\vec\omega\times\vec r)
+ \begin{cases}1/R&r<R,\\ R^2/r^3&r>R.\end{cases}
+\]
+
+\stp{2단계. 정확한 외부장 (a)}
+$\nabla\times(\vec\omega\times\vec r)=2\vec\omega$이다. 바깥에서는 $r^{-3}$의 미분이 추가되므로
+\begin{align*}
+ \vec B_{\rm in}&=\boxed{\frac{\mu_0 Q}{6\pi R}\vec\omega},\qquad
+ \vec m=\frac{QR^2}3\vec\omega,\\
+ \vec B_{\rm out}&=\boxed{\frac{\mu_0}{4\pi r^3}
+ [3(\vec m\cdot\hat r)\hat r-\vec m]}.
+\end{align*}
+외부장이 정확히 쌍극자장이므로 모멘트 하나를 소거하면 모든 외부점에서 상쇄된다.
+
+\stp{3단계. 허용 평면으로 정사영 (b)}
+각속도 세 개를 성분으로 갖는 벡터를 $\boldsymbol w$라 쓰고
+$\boldsymbol c=(1,1/2,1/3)$, $\boldsymbol d=(1,4,9)$로 놓는다.
+$\boldsymbol d\cdot\boldsymbol w=0$, $|\boldsymbol w|=\sqrt{2W/J}$이며 내부장은 $\boldsymbol c\cdot\boldsymbol w$에 비례한다. 따라서
+\begin{align*}
+ \boldsymbol p&=\boldsymbol c-
+ \frac{\boldsymbol c\cdot\boldsymbol d}{|\boldsymbol d|^2}\boldsymbol d
+ =\boldsymbol c-\frac6{98}\boldsymbol d,\\
+ \boldsymbol c\cdot\boldsymbol w&=\boldsymbol p\cdot\boldsymbol w
+ \le |\boldsymbol p|\sqrt{2W/J}.
+\end{align*}
+등호는 같은 방향일 때만 성립한다.
+\[
+ \boxed{\boldsymbol w=\sqrt{2W/J}\,\frac{\boldsymbol p}{|\boldsymbol p|}},
+ \qquad
+ \boxed{B_{\max}=\frac{\mu_0 Q}{6\pi a}\sqrt{2W/J}\,|\boldsymbol p|}.
+\]
+
+\stp{4단계. 오차가 남긴 모멘트 (c)}
+각속도 벡터의 크기는 $1000\,\mathrm{rad/s}$이며, 변화한 자기모멘트는 $\Delta m_z=Q(3a)^2(0.01\omega_3)/3$이다.
+\begin{align*}
+ \boldsymbol w&=(941.716,\ 255.901,\ -218.369)\,\mathrm{rad/s},\\
+ B_{\max}&=6.64585\times10^{-10}\,\mathrm T,\\
+ \boxed{B_z(4a)}&=\frac{\mu_0\Delta m_z}{2\pi(4a)^3}
+ =-2.04721\times10^{-13}\,\mathrm T.
+\end{align*}
+\begin{caution}
+$r\to0$에서 장은 유한하고 $r\to R^\pm$에서 법선 성분은 이어진다. 면전류 때문에 접선 성분은 뛴다. 세 번째 껍질은 음의 방향으로 돌므로 더 빨라지면 누설장도 음의 방향이다. 최적 각속도를 먼저 반올림한 뒤 세 큰 모멘트를 더하면 상쇄 오차가 커진다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{1.8}{같은 길이의 정다각형과 원이 만드는 장의 역전}{1-8}
+\stp{1단계. 한 변의 축 성분 (a)}
+반변 길이는 $Ru$, 내접 반지름은 $Rs$이며 $s=u\cot u$이다. $x=Rs$에서 $+\hat y$로 전류가 흐르는 변을 잡으면 관측점까지의 벡터와 선요소의 외적에서 축 성분은 $Rs\,\ud l$이다. 회전 대칭에 의해 횡성분의 합은 0이다. $t=s^2+u^2$라 쓰면
+\begin{align*}
+ B_n&=\frac{n\mu_0 I}{4\pi}
+ \int_{-Ru}^{Ru}\frac{Rs\,\ud l}{[R^2(s^2+y)+l^2]^{3/2}}
+ =\frac{\mu_0 I}{2R}\frac{s}{(s^2+y)\sqrt{t+y}},\\
+ B_{\rm circ}&=\frac{\mu_0 I}{2R(1+y)^{3/2}},\qquad
+ \boxed{F_n(y)=\frac{s(1+y)^{3/2}}{(s^2+y)\sqrt{t+y}}}.
+\end{align*}
+원에서는 모든 요소가 같은 거리이고 축 성분의 분자 적분은 $2\pi R^2$이다.
+
+\stp{2단계. 양 끝에서의 부등식 (b)}
+$\sin x/x$는 $(0,\pi/2)$에서 감소한다. 실제로 $\sin x-x\cos x$의 도함수가 $x\sin x>0$이다. 따라서
+\[
+ \sin u-u\cos u=\int_0^u x\sin x\,\ud x
+ >\frac{\sin u}u\int_0^u x^2\,\ud x
+ =\frac{u^2\sin u}3 .
+\]
+$0<s<1-u^2/3$이고 $u^2\le\pi^2/9<3/2$여서
+$s^2+u^2/2<(1-u^2/3)^2+u^2/2<1$이다.
+산술평균과 기하평균을 비교하면 $s\sqrt t\le s^2+u^2/2<1$이다. 그러므로 $F_n(0)>1$이고 $F_n(\infty)=s<1$이다.
+
+\stp{3단계. 단조성 (b)}
+양수에서 역수 함수가 볼록하므로
+\begin{align*}
+ 2\frac{\ud\ln F_n}{\ud y}
+ &=\frac3{1+y}-\frac2{s^2+y}-\frac1{t+y}\\
+ &\le\frac3{1+y}-\frac3{s^2+u^2/3+y}<0.
+\end{align*}
+연속이고 엄격히 감소하므로 교차점은 한 개다.
+
+\stp{4단계. 교차점에서 사라지는 이차항 (c)}
+$s=1-u^2/3-u^4/45+O(u^6)$을 대입하면
+\begin{align*}
+ F_n(y)&=1+u^2 f(y)+O(u^4),\qquad f(y)=-\frac13+\frac1{2(1+y)},\\
+ F_n(1/2)&=1-\frac{u^4}{30}+O(u^6).
+\end{align*}
+고정된 $y$가 $1/2$의 양쪽에 있으면 $f$의 부호가 다르므로 근은 $1/2$로 수렴한다. $f'(1/2)=-2/9$이고 $F_n-1$을 $u^2$로 나눈 식은 근방에서 매끄럽다. $y=1/2+du^2$를 넣어 $-2d/9-1/30=0$을 풀면
+\[
+ \boxed{(z_n/R)^2=\frac12-\frac3{20}(\pi/n)^2+O(n^{-4})}.
+\]
+정사각형은 $s=u=\pi/4$이다. $F_4(y)=1$을 $0<y<1$에서 이분하면 $y=0.4046517365$이므로
+\[
+ \boxed{z_4=6.36122\,\mathrm{cm},\qquad B=37.7422\,\mu\mathrm{T}}.
+\]
+\begin{caution}
+멀리서는 면적비 $n(Ru)(Rs)/(\pi R^2)=s$가 장의 비로 남는다. $n\to\infty$에서 모든 고정 높이의 장 비가 1이 되므로 극한을 먼저 취하면 교차 위치 정보가 사라진다. 변 하나의 장 전체를 $n$배 하면 횡성분까지 합산하게 된다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{1.9}{서로 끌어당기는 두 자석의 포획과 다중 회전 산란}{1-9}
+\stp{1단계. 원심 장벽 (a)}
+적도면의 첫 자석이 만드는 장은 $-\hat z$ 방향이다. 따라서 $U=-\vec m_2\cdot\vec B_1=-C/r^3$이다. 상대 각운동량의 크기 $J=Mvb$, 상대 에너지 $E=Mv^2/2$를 쓰면
+\[
+ E=\tfrac12 M\dot r^2+V(r),\qquad V(r)=\frac{J^2}{2Mr^2}-\frac C{r^3}.
+\]
+$V'=0$인 $r_m=3MC/J^2$에서 $V''=-3C/r_m^5<0$, $V(r_m)=C/(2r_m^3)$이다. 장벽이 입사 에너지와 같아지는 조건은
+\[
+ \boxed{r_c=(C/Mv^2)^{1/3},\qquad b_c=\sqrt3\,r_c}.
+\]
+장벽 높이는 $b^6$에 비례한다. $b<b_c$이면 접촉까지 진행하고 $b>b_c$이면 $V(r_c)>E$여서 $r_c$ 바깥에서 반사된다. 등호에서는 $E-V$가 $(r-r_c)^2$에 비례하므로 접근 시간이 로그 발산한다. $d<r_c$인 두 자석은 이때 접촉하지 않는다.
+
+\stp{2단계. 산란 적분 (b)}
+$u=r_c/r$, $h=b/r_c$이면 $\dot r^2/v^2=f(u)=1-h^2u^2+2u^3$이다. 입자는 $u=0$에서 가장 작은 양의 근 $u_0$까지 간다. $|\dot\varphi|=vb/r^2$로 시간을 없애고 왕복을 합하면
+\[
+ \boxed{r_{\min}=r_c/u_0,\qquad
+ \chi=2h\int_0^{u_0}\frac{\ud u}{\sqrt{f(u)}}-\pi}.
+\]
+
+\stp{3단계. 합쳐지는 두 근 (b)}
+$\eta=b/b_c-1$이라 하자. 임계 다항식은 $(1-u)^2(1+2u)$이다. $w=1-u$가 작으면
+\[
+ f=3w^2-6\eta+O(w^3+\eta w+\eta^2).
+\]
+따라서 두 근은 $w_\pm=\pm\sqrt{2\eta}+O(\eta)$이다. 세 번째 근은 $u=-1/2$ 부근이므로 $f$에서 두 인수 $(w-w_+)(w-w_-)$를 떼면 남는 인수는 $3+O(w+\eta)$이다. 이 오차가 적분에 주는 기여는 유한하다. 고정된 작은 $w_0>0$까지의 발산부는
+\begin{align*}
+ \chi&=2\int_{w_+}^{w_0}
+ \frac{\ud w}{\sqrt{(w-w_+)(w-w_-)}}+O(1)\\
+ &=2\operatorname{arcosh}\frac{2w_0-w_+-w_-}{w_+-w_-}+O(1)
+ =\boxed{-\ln\eta+O(1)}.
+\end{align*}
+
+\stp{4단계. 끝점 특이성 제거 (c)}
+$u=u_0-t^2$로 치환하고 $f(u_0)=0$을 빼면 적분의 분모에서 $t$를 소거할 수 있다.
+\[
+ \int_0^{u_0}\frac{\ud u}{\sqrt f}
+ =\int_0^{\sqrt{u_0}}\frac{2\,\ud t}
+ {\sqrt{h^2(u_0+u)-2(u_0^2+u_0u+u^2)}} .
+\]
+$C=2.00\times10^{-7}\,\mathrm{J\,m^3}$, $h=1.01\sqrt3$, $u_0=0.8708506385$를 적용하면
+\begin{align*}
+ (r_c,b_c)&=(0.125992,\ 0.218225)\,\mathrm m,\\
+ \boxed{r_{\min}=0.144677\,\mathrm m},&\qquad
+ \boxed{\chi=3.16150\,\mathrm{rad}}.
+\end{align*}
+\begin{caution}
+$C\to0$에서 $b$를 고정하면 $q=hu=b/r$로 쓴 다항식이 $1-q^2$로 가므로 $\chi\to0$이다. 큰 양의 근은 금지 영역 너머에 있다. 산란각에 역코사인을 적용하면 $\pi$를 넘는 편향과 회전 횟수를 잃는다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{1.10}{축상 자기 집속에서 작은 구멍의 통과율}{1-10}
+\stp{1단계. 나선의 현 길이 (a)}
+축 방향 속도 $vs$는 일정하다. 수직 속도는 자기력에 의해 각속력 $\omega$로 회전하므로 투영 궤도의 반지름은 $v\sqrt{1-s^2}/\omega$이다. 시간 $L/(vs)$ 동안 원 위의 두 점을 잇는 현 길이가 검출 반지름이다.
+\[
+ \boxed{\rho(s)=\frac{2v}{\omega}\sqrt{1-s^2}\,
+ |\sin(\lambda/s)|}.
+\]
+$s=1$은 직진한다. 나머지는 $\lambda/s=n\pi$로 정수 회전을 마쳐야 한다. 따라서 $s=2/3,1/2$인 두 원뿔 전체가 축에 모인다.
+
+\stp{2단계. 축 방향의 퇴화 (b)}
+$\ud\Omega=|\ud s|\,\ud\varphi$이므로 $s$ 구간 길이를 $1-c$로 나누면 확률이다. $g=\omega\rho/(2v)$라 두자. $s=1-\epsilon$이면 나선 반지름과 사인 인자가 동시에 사라진다.
+\begin{align*}
+ g&=\sqrt{2\epsilon}\,\lambda\epsilon[1+O(\epsilon)],\\
+ \Delta s_{\rm axis}
+ &=\left(\frac{\delta}{\sqrt2\lambda}\right)^{2/3}
+ +O(\delta^{4/3}).
+\end{align*}
+이 구간은 끝점에서 한쪽으로만 열린다.
+
+\stp{3단계. 내부 영점의 양쪽 폭 (b)}
+$s_n=2/n$에서 위상 도함수는 $-\lambda/s_n^2$이고 나선 반지름은 0이 아니다. 따라서
+\[
+ g(s)=\frac{\lambda\sqrt{1-s_n^2}}{s_n^2}|s-s_n|
+ +O((s-s_n)^2).
+\]
+세 영점의 고정된 작은 근방을 뺀 닫힌 집합에서 $g$의 최솟값은 양수다. 충분히 작은 구멍에서 다른 기여는 없다. 두 내부 구간을 양쪽으로 세면
+\[
+ \boxed{P=\frac1{1-c}\left[
+ \left(\frac{\delta}{\sqrt2\lambda}\right)^{2/3}
+ +\frac{2\delta}{\lambda}\sum_{n=3}^4
+ \frac{s_n^2}{\sqrt{1-s_n^2}}\right]+O(\delta^{4/3})}.
+\]
+
+\stp{4단계. 원식으로 구간 찾기 (c)}
+$L=4\pi v/\omega=0.125664\,\mathrm m$, $\delta=0.001$이다.
+근사식에서 축 기여 $0.004238128$과 내부 기여 $0.000512166$을 더한다.
+각 영점에서 허용 방향으로 $0.01$ 떨어진 점까지 $g=\delta$를 이분하면 다음 구간을 얻는다.
+\begin{align*}
+ &[0.499954062,0.500045950],\\
+ &[0.666571789,0.666761593],\\
+ &[0.997671690,1].
+\end{align*}
+빠진 구간이 없는지도 확인할 수 있다. 위상 $t=\lambda/s$에서 $g$의 로그 미분은
+$\lambda^2/[t(t^2-\lambda^2)]+\cot t$이다. 각 사인 영점 사이에서 엄격히 감소하므로 내부 최솟값이 없고 $g(c)>\delta$이다. 반올림 전 구간 길이로 계산하면
+\[
+ \boxed{P_{\rm approx}=0.00475029,\quad P_{\rm num}=0.00474546},
+ \qquad \frac{P_{\rm approx}}{P_{\rm num}}-1=0.1019\%.
+\]
+\begin{caution}
+$\delta\to0$에서 통과율은 0이지만 면적에 비례하지 않는다. $\lambda$가 $\pi$의 정수배에서 벗어나 고정되면 축에서는 사인 인자가 남아 그 구간 폭이 $O(\delta^2)$로 바뀐다. 방출각 자체를 균등하게 가중하면 이 차이를 놓친다.
+\end{caution}
+\end{hardsol}

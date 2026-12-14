@@ -1,0 +1,181 @@
+\unit{해설 7}{파동광학 I 해설}{파동광학 I 해설}{Solutions for Unit 7}{파동광학 I 해설}\label{sol:ch7}
+
+\begin{hardsol}{7.1}{경사 입사 이중 슬릿의 사라진 차수와 실제 극대}{7-1}
+\stp{1단계. (a) 평판 양쪽에서 같은 좌표의 위상을 비교한다}
+$k=2\pi/\lambda$라 두면 경계에 평행한 파수 $k\sin i$는 보존된다. 따라서 막과 공기에서 법선 파수는 각각 $k\sqrt{n^2-\sin^2 i}$와 $k\cos i$이다. 시간 인자를 $e^{-{\rm i}\omega t}$로 놓을 때 위 슬릿의 추가 위상은 $2\pi D$이다.
+\[
+ D=\frac{t}{\lambda}\left(\sqrt{n^2-\sin^2 i}-\cos i\right).
+\]
+개구 높이 $y$에서 입사 위상과 원거리 전파 위상의 합은 $-2\pi xy/d$이다. 중심을 기준으로 한 국소 좌표 $u$에 대해
+\begin{align*}
+ F_1&=\int_{-a/2}^{a/2}e^{-2\pi{\rm i}xu/d}\,\ud u
+ =a\frac{\sin bx}{bx},\qquad b=\pi a/d,\\
+ F&=F_1(e^{{\rm i}\pi x}+e^{2\pi{\rm i}D-{\rm i}\pi x}),\\
+ \boxed{I/I_0}&=\left(\frac{\sin bx}{bx}\right)^2\cos^2\!\bigl(\pi(x-D)\bigr),
+ \qquad I_0\propto4a^2 .
+\end{align*}
+\stp{2단계. (b) 회절 영점에서 보강 차수를 걸러낸다}
+연속 추적으로 정수 모호성이 없어 $D=1.5$이다.
+\[
+ \boxed{t=\frac{1.5\lambda}{\sqrt{1.50^2-0.60^2}-0.80}
+ =1.566\,\mu\mathrm m}.
+\]
+첫 회절 영점은 $x=\pm d/a=\pm2.5$이다. 따라서 $-2.5<1.5+m<2.5$에서
+$\boxed{m=-3,-2,-1,0}$이고 양 끝 $m=-4,1$은 사라진다. 이 범위에서 $\sin\theta=0.6+0.02x$는 모두 허용된다.
+\stp{3단계. (c) 포락선까지 미분한다}
+세기의 로그를 미분해 절반을 취하면
+\begin{align*}
+ g(x)&=b\cot(bx)-1/x+\pi\cot(\pi x),\\
+ g'(x)&=-b^2/\sin^2(bx)+1/x^2-\pi^2/\sin^2(\pi x)<0 .
+\end{align*}
+$0<\sin(bx)<bx$이고 $g$는 양 끝에서 각각 $+\infty,-\infty$로 간다. 따라서 유일한 근이 극대이다. $g(1/2)<0$이므로 $(0,1/2)$를 이분하여 세기에 대입하면
+\[
+ \boxed{x_*=0.474150,\qquad I_*/I_0=0.881284}.
+\]
+\begin{caution}
+$i\to0$이면 추가 광로는 $(n-1)t$이다. 경사 입사에서 굴절 광선의 이동 거리만 비교하면 출사점의 횡방향 차이를 빠뜨린다. $a/d\to0$일 때에야 이 구간의 극대가 $1/2$로 간다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{7.2}{유한 로이드 거울과 두 프레넬 장치의 등가 조건}{7-2}
+\stp{1단계. (a) 허상에서 스크린까지 직선을 긋는다}
+허상 $(0,-h)$와 $(D,y)$를 잇는 직선의 거울 교점은 $x_M=Dh/(y+h)$이다. $x_M$이 증가하면 $y$는 감소하므로
+\[
+ h(D/0.90-1)<y<h(D/0.30-1),\qquad
+ \boxed{0.50<y<3.00\quad(\mathrm{mm})}.
+\]
+반사 경로에서 직접 경로를 빼고 제곱근을 전개하면
+\[
+ \sqrt{D^2+(y+h)^2}-\sqrt{D^2+(y-h)^2}\simeq2hy/D .
+\]
+반전 한 번을 더하면 보강점은 $y=(m+1/2)p$, $p=\lambda D/(2h)=0.50\,\mathrm{mm}$이다. 따라서
+\[
+ \boxed{y=0.75,\ 1.25,\ 1.75,\ 2.25,\ 2.75\,\mathrm{mm}}
+\]
+이다.
+
+\stp{2단계. (b) 허상 간격과 조명 폭을 따로 정한다}
+꼭지각을 $A$라 하자. 두 내부각의 합은 $A$이고 작은 각의 스넬 법칙으로 두 외부각의 합은 $nA$이다. 편향각은 $\delta=(n-1)A$이다. 프리즘 높이 $u>0$에서 광선 기울기가 $u/a-\delta$로 바뀌므로 광원면으로 연장하면 높이 $a\delta$에서 만난다. 아래쪽은 부호가 반대다.
+\[
+ 2a\delta=2h,\qquad \boxed{A=\frac{h}{a(n-1)}=3.00\,\mathrm{mrad}} .
+\]
+$u=0^\pm$인 경계 광선이 스크린에서 $\mp(D-a)\delta$에 닿는다. 공통 폭은 $\boxed{2(D-a)\delta=3.00\,\mathrm{mm}}$이다. 중앙 위상이 같아서 $y=mp$이며 $|m|<3$이므로 $\boxed{5\text{개}}$이다.
+
+\stp{3단계. (c) 거울의 회전과 반사 위상을 구분한다}
+한 직선을 각 $\phi$인 면에 반사하면 방향각 $\psi$가 $2\phi-\psi$가 된다. 모서리에서 본 두 허상의 각도 차는 $2\gamma$이므로 현 길이가 $2a\sin\gamma$이다.
+\[
+ \boxed{\gamma=\arcsin(h/a)\simeq1.50\,\mathrm{mrad}},\qquad
+ \boxed{\Delta_{\min}=\lambda/2=250\,\mathrm{nm}} .
+\]
+두 광선 모두 한 번씩 반사하므로 상대 반전은 없다. 한 경로에 반 파장을 더해야 로이드의 반정수 위치에 밝은 줄이 온다.
+\begin{caution}
+$h\to0$이면 간격은 발산하지만 유한 거울의 겹침 폭은 0으로 간다. 로이드 장치에서 축상 암선은 관측 영역 밖이다. 이중프리즘의 $m=\pm3$은 근축 모형에서 정확히 경계에 놓인다. 실제 장치에서는 고차 굴절 보정과 가장자리 회절에 민감하므로 줄 수를 셀 때 모형의 경계 규칙을 명시해야 한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{7.3}{두 색을 동시에 지우는 경사 무반사막}{7-3}
+\stp{1단계. (a) 같은 출사 위상면에서 반사파를 더한다}
+$u=r_{0f}, v=r_{fs}$, $z=e^{{\rm i}\phi}$라 두자. 평행 파수가 같아 법선 파수만 남으므로 $\phi=4\pi q_f t/\lambda$이다. 막 안쪽에서 윗면의 반사 계수는 $-u$이고 두 투과 계수의 곱은 $1-u^2$이다.
+\[
+ r=u+(1-u^2)vz\sum_{j=0}^\infty(-uvz)^j
+ =\boxed{\frac{u+vz}{1+uvz}} .
+\]
+s편광은 $q_0<q_f<q_s$라서 $u,v<0$이다. $|z|=1$에서 분자가 0이려면 $u=v$와 $z=-1$이 동시에 필요하다. 계수를 교차 곱하면
+\[
+ \boxed{q_f^2=q_0q_s,\qquad 4q_ft=(2m+1)\lambda},\quad m\ge0 .
+\]
+\stp{2단계. (b) 두 홀수 배수의 최소 공통값을 찾는다}
+$q_0=0.8,\ q_s=1.6$이므로 $q_f=\sqrt{1.28}$이고
+\[
+ \boxed{n_f=\sqrt{1.64}=1.28062}
+\]
+이다. 파장비를 기약분수로 썼을 때 분자와 분모가 모두 홀수여야 하고 이 조건이면 충분하다. $450/630=5/7$이므로
+\[
+ 4q_ft_{\min}=7(450)=5(630)\quad(\mathrm{nm}),\qquad
+ \boxed{t_{\min}=696.058\,\mathrm{nm}} .
+\]
+\stp{3단계. (c) 편광을 바꾸거나 위상을 흔든다}
+p편광도 $z=-1$이다. 위 분수에 어드미턴스를 대입하고 통분하면 두 색 모두
+\[
+ R_p=\left(\frac{Y_0Y_s-Y_f^2}{Y_0Y_s+Y_f^2}\right)^2
+ =\boxed{1.68695\times10^{-3}},
+\]
+여기서 $Y_0=1/0.8,\ Y_s=2.92/1.6,\ Y_f=1.64/\sqrt{1.28}$이다.
+s편광에서는 $z=-e^{{\rm i}w}$, $w=4\pi q_f\Delta t/\lambda$로 두면
+\begin{align*}
+ R_s&=\frac{4u^2\sin^2(w/2)}{(1-u^2)^2+4u^2\sin^2(w/2)}
+ =\frac{u^2w^2}{(1-u^2)^2}+O(w^4),\\
+ |\Delta t|&\lesssim\frac{0.01(1-u^2)\lambda_{\min}}{4\pi q_f|u|}
+ =\boxed{1.7905\,\mathrm{nm}} .
+\end{align*}
+같은 오차가 짧은 파장에서 더 큰 위상 변화를 일으킨다.
+\begin{caution}
+수직 입사 극한에서 두 어드미턴스가 모두 $n$이 되어 $n_f^2=n_0n_s$로 돌아간다. 경사 입사에서는 두 색의 위상을 맞춰도 편광별 진폭 조건은 다르다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{7.4}{쐐기 눈금과 액체 뉴턴 링으로 두 곡률 복원하기}{7-4}
+\stp{1단계. (a) 두 실험에 같은 차수 기준을 쓴다}
+유리에서 틈으로 향하는 반사에는 반전이 없고 반대 경계에서만 반전된다. 두께 $t$인 틈의 반사 극소는 $2nt=m\lambda$이다. 공기 쐐기의 기울기를 $s$, 간격을 $p$라 하면
+\[
+ \boxed{\lambda=2sp=600\,\mathrm{nm}} .
+\]
+작은 고리에서는 $t\simeq Ar^2$이므로 같은 $m>0$에서 제곱 반지름의 비는 $1/n$이다. 따라서 $\boxed{n=4/3}$이다.
+
+\stp{2단계. (b) 두 구면의 높이를 더한다}
+각 면은 접평면에서 $R-\sqrt{R^2-r^2}=r^2/(2R)+r^4/(8R^3)+O(r^6)$만큼 멀어진다. $u=1/R_1,\ v=1/R_2$라 하면
+\begin{align*}
+ S&=u+v=2A,\qquad 8B=u^3+v^3=S^3-3uvS,\\
+ P&=uv=(S^3-8B)/(3S),\qquad
+ u,v=\frac{S\pm\sqrt{S^2-4P}}{2}.
+\end{align*}
+$S>0$에서 두 실근이 양수일 조건은 $0<P\le S^2/4$이다. 따라서
+\[
+ \boxed{A^3/4\le B<A^3},\qquad
+ \{u,v\}=\{5/2,5/3\}\,\mathrm{m^{-1}},\quad
+ \boxed{\{R_1,R_2\}=\{0.40,0.60\}\,\mathrm m}.
+\]
+\stp{3단계. (c) 고정 차수에서 반지름을 보정한다}
+$r=r_0+\Delta r$로 놓고 $Ar_0^2=m\lambda/(2n)$을 빼면 첫 보정 차수에서 $2Ar_0\Delta r+Br_0^4=0$이다.
+\[
+ \boxed{r_0=3.28634\,\mathrm{mm}},\qquad
+ \boxed{\Delta r=-\frac{B r_0^3}{2A}=-21.57\,\mathrm{nm}} .
+\]
+정확한 높이 $r^2/(R+\sqrt{R^2-r^2})$는 $r>0$에서 $r^2/(2R)$보다 크고 증가한다. 목표 두께에 더 작은 반지름에서 도달한다.
+\begin{caution}
+$B=A^3/4$이면 두 곡률이 같다. $B\to A^3$이면 한 면이 평면에 접근해 $r_m^2\simeq m\lambda R/n$이 된다. 이차항 자료만으로는 두 곡률의 합만 정해진다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{7.5}{격자 영점으로 푸는 두 색 마이컬슨 차수 모호성}{7-5}
+\stp{1단계. (a) 위상차를 한 주기 단위로 쓴다}
+현재 주기를 $d_T$, $s=d_T\sin\theta/\lambda$라 두면 이웃한 슬릿의 위상차 크기는 $2\pi s$이다. 한 슬릿 세기가 $I_1$일 때
+\[
+ \frac{I}{I_1}=\left|\sum_{j=0}^{N-1}e^{2\pi{\rm i}js}\right|^2
+ =\boxed{\frac{\sin^2(N\pi s)}{\sin^2(\pi s)}} .
+\]
+정수 $s$에서 진폭이 같은 위상으로 합쳐져 세기비는 $N^2$이다. $s=1$에서 $\sin\theta$가 주기에 반비례하므로
+\[
+ d_T/d=1+\alpha\Delta T=1.0002,\qquad
+ \boxed{\alpha=1.00\times10^{-5}\,\mathrm{K^{-1}}}.
+\]
+\stp{2단계. (b) 예전 각을 새 주기로 읽는다}
+가열 전 $\sin\theta_0=\lambda/d=0.25$이다. 가열 후 이 방향은 $s=d_T/d=1.0002$가 된다. 첫 영점 $s=1+1/N$과 비교하면 $\boxed{N=5000}$이다.
+
+\stp{3단계. (c) 정수 조건을 교차시킨다}
+막대 전체의 길이가 변하므로 왕복 변화량은
+\[
+ X=2[(n_0+\eta\Delta T)(L+\alpha L\Delta T)-n_0L]
+ \simeq2L(\eta+n_0\alpha)\Delta T .
+\]
+사전 범위는 $13.2<X<14.8$ (단위 $\mu\mathrm m$)이다. 첫 색에서 $X=0.5k$, 둘째에서 $X=0.625(l+0.4)$이다. 따라서 $4k=5l+2$에서 $k\equiv3\pmod5$이다. 후보 $27,28,29$ 중 $28$만 남는다.
+\begin{align*}
+ X&=\boxed{14.0\,\mu\mathrm m},\qquad \boxed{(M_1,M_2)=(28,22.4)},\\
+ \eta&=\frac{X}{2L\Delta T}-n_0\alpha
+ =\boxed{2.00\times10^{-5}\,\mathrm{K^{-1}}}.
+\end{align*}
+둘째 색만으로도 $l=21,22,23$이 가능하므로 어느 한 색도 단독으로는 충분하지 않다.
+\begin{caution}
+$\alpha\to0$이면 주극대가 제자리에 남아 영점 일치에 필요한 $N$은 발산한다. 앞면 고정, 뒷면 이동 조건에서 팽창분의 계수는 $n_0$이다. 양 끝 거울 사이 거리가 고정된 장치라면 대체되는 진공 길이도 빼야 한다.
+\end{caution}
+\end{hardsol}

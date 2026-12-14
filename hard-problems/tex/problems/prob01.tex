@@ -1,0 +1,47 @@
+\unit{단원 1}{자기력과 자기장 II}{자기력과 자기장 II}{Magnetic Forces and Magnetic Fields II}{자기력과 자기장 II}\label{prob:ch1}
+수치 계산에서는 $\mu_0=4\pi\times10^{-7}\,\mathrm{T\,m/A}$로 둔다. 전류는 관습적 전류이며 도선 자체에 의한 힘과 복사 손실은 무시한다.
+
+\begin{hardprob}{1.1}{유한한 코일이 기울어지는 임계장}{난이도 5/5}{1-1}
+원점 중심의 반지름 $a$인 강체 원형 코일이 $y$축 둘레로만 회전한다. 관성 모멘트는 $J$, 감은 수는 $N$, 일정한 전류는 $I>0$이다. 법선은 $(\sin\theta,0,\cos\theta)$이고 외부장은 $\vec B=(B_0-gx^2)\hat z$이다. $B_0,g>0$이며 축 마찰은 없다.
+\begin{enumerate}[label=(\alph*)]
+\item 테두리의 자기력을 직접 적분하여 합력과 축 토크를 구하고 유효 퍼텐셜을 구성하라.
+\item $q=ga^2/4$라 할 때 $0\le\theta<2\pi$의 모든 평형을 분류하라. 임계점은 선형화에 그치지 말라.
+\item 안정 평형 중 $\cos\theta>0$인 가지의 미소 진동 각진동수를 구하라. $a=0.10\,\mathrm m$, $N=100$, $I=2.0\,\mathrm A$, $B_0=0.30\,\mathrm T$, $g=160\,\mathrm{T/m^2}$, $J=0.020\,\mathrm{kg\,m^2}$일 때 예각 평형과 각진동수는 얼마인가?
+\end{enumerate}
+\end{hardprob}
+
+\begin{hardprob}{1.2}{두 원형 코일 사이의 사차 진동}{난이도 5/5}{1-2}
+반지름 $a$인 한 바퀴 원형 도선 두 개가 공통 $z$축의 $z=\pm h$에 있다. 두 전류 $I$는 $+z$ 쪽에서 볼 때 반시계 방향이다. 질량 $m$인 점 자기 쌍극자 $\mu\hat z$는 수평인 축을 따라 마찰 없이 이동하며 방향은 고정된다.
+\begin{enumerate}[label=(\alph*)]
+\item 비오--사바르 법칙으로 축상장 $B(z)$를 구하고 원점의 선형 복원력이 사라지는 간격을 찾아라.
+\item 그 간격에서 $B(z)/B(0)$의 첫 비상수항을 구하고 안정성을 판정하라.
+\item 진폭 $A\ll a$일 때 주기의 선도항을 정적분으로 구하라. $a=0.10\,\mathrm m$, $I=100\,\mathrm A$, $\mu=0.50\,\mathrm{A\,m^2}$, $m=0.010\,\mathrm{kg}$, $A=5.0\,\mathrm{mm}$에 대해 $B(0)$과 근사 주기를 계산하라.
+\end{enumerate}
+\end{hardprob}
+
+\begin{hardprob}{1.3}{원통 전류막 안의 영점과 안장점}{난이도 5/5}{1-3}
+반지름 $a$의 무한 원통 표면에 축 방향 면전류 $K_z(\phi)=K_1\cos\phi+K_2\cos2\phi$가 흐른다. $K_1,K_2>0$이고 $\phi$는 $+x$축에서 잰다. 내부에는 장에 영향을 주지 않는 가는 시험 도선이 $z$축과 평행하게 놓여 있다.
+\begin{enumerate}[label=(\alph*)]
+\item 폭 $a\,\ud\phi$인 띠를 무한 직선 전류로 보아 내부의 $B_x,B_y$를 구하라. 복소수 $w=x+iy$와 등비급수를 써도 된다.
+\item 장의 영점이 내부에 존재하는 조건을 구하라. 시험 도선의 전류가 $+z$ 방향 $I$, 선밀도가 $\lambda$일 때 영점 부근 두 주축의 운동을 구하라.
+\item 단위 길이당 $-k(x-x_*)\hat x$의 힘을 추가한다. $x_*$는 영점의 가로 좌표다. 두 방향의 진동수가 같아지는 $k$를 구하라. $a=0.10\,\mathrm m$, $(K_1,K_2)=(2,5)\,\mathrm{kA/m}$, $I=10\,\mathrm A$, $\lambda=0.020\,\mathrm{kg/m}$일 때 영점, $k$와 공통 각진동수를 계산하라.
+\end{enumerate}
+\end{hardprob}
+
+\begin{hardprob}{1.4}{늘어나지 않는 고리의 모양 불안정성}{난이도 5/5}{1-4}
+길이 $2\pi a$인 유연한 고리가 마찰 없는 $xy$ 평면 위에 있다. 굽힘 강성은 없고 전류 $I$는 $+z$ 쪽에서 보면 반시계 방향이다. 외부장 $B(r)\hat z$는 매끄럽고 $B(a)>0$이다. 원점 중심 원형 평형의 에너지 안정성을 조사한다.
+\begin{enumerate}[label=(\alph*)]
+\item 국소 장력과 자기력의 평형을 구하고, 경계를 바깥으로 조금 옮길 때의 일로부터 기계적 퍼텐셜이 $-I\int_S B\,\ud A$임을 보여라.
+\item 정수 $n\ge1$에 대해 $r=a+u\cos n\phi+c u^2/a$로 변형한다. 둘레가 이차까지 일정하도록 $c$를 정하고 퍼텐셜 변화의 이차항을 구하라.
+\item 병진을 허용할 때와 고리가 둘러싼 면적의 도심을 원점에 고정할 때, 모든 허용 모드에서 이차항이 양수일 조건을 각각 구하라. $B(r)=B_a(r/a)^4$에서 불안정한 모드를 모두 찾아라.
+\end{enumerate}
+\end{hardprob}
+
+\begin{hardprob}{1.5}{자기장 반전면을 가로지르는 입자의 표류}{난이도 5/5}{1-5}
+전기장 없이 $\vec B=bx\hat z$인 영역에서 양전하 $q$, 질량 $m$인 비상대론적 입자를 원점에서 $v\hat x$로 발사한다. $b>0$이다.
+\begin{enumerate}[label=(\alph*)]
+\item 시간을 소거하여 $v_y(x)$와 첫 전환점 $x=L$을 구하라. 전환점에서 실제로 되돌아오는지 확인하라.
+\item $x$ 운동 한 주기 $T$와 그동안의 $y$ 변위 $\Delta y$를 정적분으로 표현하라. 두 번째 반주기에 표류가 상쇄되지 않는 이유를 밝혀라.
+\item 평균 표류 속도가 $b$에 의존하는지 판정하라. $m=2.0\times10^{-26}\,\mathrm{kg}$, $q=1.6\times10^{-19}\,\mathrm C$, $b=1.0\,\mathrm{T/m}$, $v=4.0\times10^4\,\mathrm{m/s}$일 때 $L,T,\Delta y,\Delta y/T$를 구하라.
+\end{enumerate}
+\end{hardprob}

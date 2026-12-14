@@ -1,0 +1,317 @@
+\section*{심화 보너스 해설 (Set B)}
+
+\begin{hardsol}{6.6}{두 겉보기 깊이로 복원하는 수조의 층 구조}{6-6}
+\stp{1단계. (a) 역연장점의 방향별 미분을 구한다}
+층 안에서 법선과 이루는 각을 $r_j$라 쓰면 $n_j\sin r_j=q/\sqrt{1+q^2}$이다.
+$\alpha_j=1-n_j^{-2}$, $A_j=h_j/n_j$, $v_j=(1+\alpha_jq^2)^{-1/2}$로 두자.
+각 층의 수평 변위는 $h_j\tan r_j=A_j qv_j$이고 모두 같은 수평 방향이다.
+\[
+ \vec X=\vec q\,f(q),\qquad f(q)=\sum_j A_jv_j.
+\]
+$\vec q$와 수직인 변화에서는 $q$가 일차까지 일정하고 평행한 변화에서는 $qf$를 미분해야 한다.
+역연장점에서 각 미분값이 0이 되는 깊이는
+\[
+ \boxed{S=f(q)=\sum_j A_jv_j,\qquad
+ T=f+qf'=\sum_j A_jv_j^3}.
+\]
+$q>0$이면 $0<v_j<1$이므로 $T<S$이다. $q=0$에서는 두 값이 $\sum_j A_j$로 일치한다.
+
+\stp{2단계. (b) 각도 분산을 수평 좌표로 옮긴다}
+입사면 내의 작은 각을 $\delta i$, 방위각 변화를 $\delta\varphi$라 하면 단위구 접평면에서의 두 성분은 $\delta i$와 $\sin i\,\delta\varphi$이다.
+반면 기울기 변화는 각각 $\sec^2 i\,\delta i$와 $\tan i\,\delta\varphi$이다.
+$W=1+q^2$로 쓰면 평균 제곱 반경의 선도항은
+\[
+ \langle r^2\rangle=\sigma^2[W^2(T-D)^2+W(S-D)^2].
+\]
+$D$에 대해 완전제곱으로 정리하면
+\[
+ \boxed{D_*=\frac{WT+S}{W+1},\qquad
+ r_{\rm rms,min}=\frac{\sigma W}{\sqrt{W+1}}(S-T)}.
+\]
+축상에서는 이 차수의 반경이 0이고 더 높은 차수의 효과가 남는다.
+
+\stp{3단계. (c) 두께를 소거하여 미지의 굴절률을 찾는다}
+$A=S(0)$, $S=S(1)$, $T=T(1)$로 줄여 쓰고 $p=v_1(1)$, $v=v_2(1)$로 둔다.
+$S-pA=A_2(v-p)$, $T-p^3A=A_2(v^3-p^3)$이므로
+\begin{align*}
+ &K=\frac{T-p^3A}{S-pA}=v^2+pv+p^2,\\
+ &v=\frac{\sqrt{4K-3p^2}-p}{2},\qquad
+ \boxed{n_2=(2-v^{-2})^{-1/2}},\\
+ &\boxed{h_2=n_2\frac{S-pA}{v-p}},\qquad
+ \boxed{h_1=n_1(A-h_2/n_2)}.
+\end{align*}
+양의 $v$에서 이차식은 엄격히 증가한다. 물리적 해는 $1/\sqrt2<v<1$이고 두 두께가 양수여야 한다.
+$p=0.80178373$, $v\simeq0.83405766$이므로
+\begin{align*}
+ &\boxed{n_2\simeq1.33333,\quad h_1=12.000\,\mathrm{cm},\quad
+ h_2=40.000\,\mathrm{cm}},\\
+ &W=2,\qquad \boxed{D_*=24.83192\,\mathrm{cm},\quad
+ r_{\rm rms,min}=0.114386\,\mathrm{mm}}.
+\end{align*}
+\begin{caution}
+$n_2\to n_1$에서는 $S-pA$와 $T-p^3A$가 동시에 0에 접근한다. 같아지면 합계 두께만 안다. 모든 관측식이 층별 변위의 합이므로 순서를 뒤집어도 구별할 수 없다. 두 각변위의 분산이 같더라도 기울기의 두 분산은 비스듬히 볼 때 다르다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{6.7}{구형 렌즈의 최소 착란원과 다섯째 차 보정}{6-7}
+\stp{1단계. (a) 출사 직선과 중심 사이의 거리를 이용한다}
+입사각 $i=\arcsin x$, 내부 굴절각 $r=\arcsin(x/n)$이다. 구 안의 현과 두 반지름이 만드는 이등변삼각형 때문에 둘째 면의 입사각도 $r$이다.
+출사선은 축 쪽으로 $\delta=2(i-r)$만큼 기울며 중심과의 거리는 $R\sin i=Rx$이다.
+따라서 $F\cos\delta+Z\sin\delta=x$로부터
+\[
+ \boxed{F=x\sec\delta-Z\tan\delta=(L-Z)\tan\delta,\qquad
+ L=\frac{x}{\sin\delta}}.
+\]
+
+\stp{2단계. 필요한 전개 계수를 구한다}
+$\arcsin$을 전개하면 $\delta=Ax+Bx^3+Cx^5+O(x^7)$이며
+\[
+ A=2(1-n^{-1}),\qquad B=\frac{1-n^{-3}}{3},\qquad
+ C=\frac{3(1-n^{-5})}{20}.
+\]
+$\sin\delta=Ax+(B-A^3/6)x^3+(C-A^2B/2+A^5/120)x^5+O(x^7)$의 역수를 취하고 $\tan\delta$도 전개한다.
+\begin{align*}
+ &u=B/A-A^2/6=\frac{-n^2+3n-1}{2n^2},\\
+ &v=u^2-C/A+AB/2-A^4/120,\qquad w=B/A+A^2/3,\\
+ &\boxed{L(x)=\frac{1}{A}(1-ux^2+vx^4)+O(x^6)},\qquad
+ \tan\delta=Ax(1+wx^2+O(x^4)).
+\end{align*}
+$Z_0=1/A=n/[2(n-1)]>1$이고 $1<n<2$에서 $u>0$이므로 주변 광선은 더 앞에서 모인다.
+
+\stp{3단계. (b) 양쪽 최대 편차를 같게 한다}
+$h$가 충분히 작으면 $L$은 감소한다. $Z<L(h)$ 또는 $Z>Z_0$이면 모든 광선이 축의 같은 쪽이어서 스크린을 이 구간 쪽으로 움직이면 최대 편차가 줄어든다.
+내부에서 $F_x$의 부호는
+\[
+ G(x)-Z,\qquad G(x)=x\sin\delta+\frac{\cos\delta}{\delta'}
+\]
+의 부호이다. 실제로 $F_x=\delta'\sec^2\delta\,(G-Z)$이다.
+$G'=\cos\delta\,[x\delta'-\delta''/(\delta')^2]$이고
+$P=(1-x^2)^{-1/2}$, $Q=(n^2-x^2)^{-1/2}$라 놓으면
+\[
+ \delta'=2(P-Q),\qquad \delta''=2x(P^3-Q^3).
+\]
+$Q/P$는 축에서 $1/n>1/2$이므로 작은 $x>0$에서 $P^2+PQ+Q^2>4(P-Q)^2$이다.
+따라서 $G'<0$이다. 수치 조건에서도 $Q/P>0.66$으로 성립한다.
+$F$는 내부에서 한 번 양의 극대에 이른 뒤 감소하여 가장자리에서 음의 최솟값을 갖는다.
+$Z$를 키우면 양의 극댓값은 줄고 $-F(h,Z)$는 커지므로 두 값이 같을 때 유일한 최소이다.
+
+\stp{4단계. 세제곱항과 다섯제곱항을 차례로 맞춘다}
+$x=ht$, $1-AZ_*=ph^2+sh^4+O(h^6)$로 놓고 2단계의 식을 곱한다.
+\begin{align*}
+ F&=h^3 f(t)+h^5 g(t)+O(h^7),\\
+ f(t)&=t(p-ut^2),\qquad
+ g(t)=t[s+vt^4+wt^2(p-ut^2)].
+\end{align*}
+내부 극점 $t_0$에서 $p=3ut_0^2$이고 $f(t_0)=-f(1)$이므로
+$2t_0^3+3t_0^2-1=0$이다. 좌변은 $(2t_0-1)(t_0+1)^2$이어서
+$t_0=1/2$, $p=3u/4$이다.
+$f''(1/2)=-3u\ne0$이므로 극점은 $O(h^2)$ 이동한다. $f'(1/2)=0$이라 이 이동은 $F$에 $O(h^7)$부터 기여한다.
+따라서 다음 조건은
+\begin{align*}
+ 0&=g(1/2)+g(1)
+ =\frac{3s}{2}+\frac{33v}{32}-\frac{3wu}{16},\\
+ s&=-\frac{11v}{16}+\frac{wu}{8},\qquad
+ g(1/2)=-\frac{5v}{16}+\frac{wu}{8}.
+\end{align*}
+최소 착란원의 반경을 $B_*$라 하면
+\begin{align*}
+ &\boxed{Z_*=\frac{1-3uh^2/4-sh^4}{A}+O(h^6)},\\
+ &\boxed{B_*/R=\frac{u}{4}h^3+
+ \left(-\frac{5v}{16}+\frac{wu}{8}\right)h^5+O(h^7)}.
+\end{align*}
+
+\stp{5단계. (c) 정확한 광선으로 확인한다}
+$A=2/3$, $u=5/18$, $v=-1/24$, $w=1/2$이다.
+전개식에 넣고, 별도로 $Z=G(x)$를 $F(x,Z)+F(h,Z)=0$에 대입해 $0<x<h$에서 풀면
+\begin{align*}
+ \text{전개식}\quad &RZ_*=29.8586763\,\mathrm{mm},\qquad B_*=4.733643\,\mu\mathrm m,\\
+ \text{정확식}\quad &\boxed{RZ_*=29.8586692\,\mathrm{mm},\quad
+ B_*=4.734238\,\mu\mathrm m},\\
+ &\boxed{x_*/h=0.501847}.
+\end{align*}
+\begin{caution}
+$h\to0$에서 스크린 거리는 $RZ_0=30.0\,\mathrm{mm}$로 돌아가고 반경은 $h^3$에 비례한다. 축상 광선은 어느 평면에서도 높이가 0이다. 양의 최대 편차를 주는 광선을 축상 광선으로 놓거나 두 초점의 중간을 택하면 최소 착란원을 얻지 못한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{6.8}{구대칭 매질에서 빛의 감김 수와 시간 지연}{6-8}
+\stp{1단계. (a) 보존량으로 핵에 닿는 광선을 구별한다}
+중심과 입사선을 포함하는 평면에서 모든 경계 법선이 놓이므로 광선은 그 평면 안에 있다.
+광선과 반지름 직선 사이의 작은 각을 $\chi$라 하자. 균일한 얇은 층 안에서는 직선과 중심의 거리 $r\sin\chi$가 일정하다. 경계에서는 $n\sin\chi$가 연속이다. 무한원에서 $n\to1$이므로
+\[
+ \boxed{nr\sin\chi=b},\qquad nr=\sqrt{r^2+a^2}.
+\]
+$nr$은 증가함수이다. 따라서 $b\le b_c=\sqrt{R^2+a^2}$이면 외부에 전환점이 없거나 핵에 접하므로
+\[
+ \boxed{\sigma_{\rm abs}=\pi(R^2+a^2)}
+\]
+이다.
+
+\stp{2단계. 탈출 궤도를 적분한다}
+$b>b_c$에서는 최근접 거리 $d=\sqrt{b^2-a^2}>R$이다.
+나가는 쪽에서 $r\,\ud\phi/\ud r=\tan\chi=b/\sqrt{r^2-d^2}$이다.
+들어오는 쪽은 대칭이므로
+\[
+ |\phi|=\frac{b}{d}\arccos(d/r),\qquad
+ \boxed{r=d\sec(d\phi/b),\quad |\phi|<\frac{\pi b}{2d}}.
+\]
+여기서 $\phi$는 한 바퀴를 돌아도 0으로 되돌리지 않는다.
+
+\stp{3단계. (b) 감김 수를 입사 고리의 면적으로 바꾼다}
+양 끝의 극각 차가 $\pi b/d$이므로 $\Delta=\pi(b/d-1)$이다.
+$b/d$는 $b$가 커질수록 감소한다.
+$b/d\ge 2k+1$을 제곱하면
+\[
+ d^2\le\frac{a^2}{4k(k+1)},\qquad
+ \boxed{\sigma_{\ge k}=\pi\left[\frac{a^2}{4k(k+1)}-R^2\right]_+},
+\]
+여기서 $[x]_+=\max(x,0)$이다. 바깥 원판의 반지름 제곱 $a^2+d_{\max}^2$에서 흡수 원판의 반지름 제곱을 뺐다.
+
+\stp{4단계. 유한한 구에서 먼저 시간 차를 구한다}
+한쪽 경로의 길이 요소는 $\ud s=\ud r/\cos\chi$이다.
+$\cos\chi=\sqrt{r^2-d^2}/\sqrt{r^2+a^2}$를 써서 $H>b$에서
+\begin{align*}
+ t(H)&=\frac{2}{c}\int_d^H\frac{r^2+a^2}{r\sqrt{r^2-d^2}}\,\ud r\\
+ &=\frac{2}{c}\left[\sqrt{H^2-d^2}+\frac{a^2}{d}\arccos(d/H)\right].
+\end{align*}
+진공 시간은 $2\sqrt{H^2-b^2}/c$이다. 두 제곱근의 차는 유리화하면 분자가 $a^2$, 분모가 두 근의 합이어서 0으로 간다.
+\[
+ \boxed{\Delta t=\frac{\pi a^2}{cd}}.
+\]
+
+\stp{5단계. (c) 핵에 스치는 광선을 제외한다}
+$d>R$이므로 감김 수의 상한은 $(\sqrt{101}-1)/2=4.52494\ldots$이다.
+따라서
+\[
+ \boxed{k_{\max}=4,\qquad \sigma_{\ge3}=\pi a^2(1/48-0.01)
+ =3.06305\times10^{-3}\,\mathrm{m^2}}.
+\]
+$d=a/8$이면
+\begin{align*}
+ &\boxed{b/a=\sqrt{65}/8=1.007782,\qquad
+ \Delta/(2\pi)=(\sqrt{65}-1)/2=3.531129},\\
+ &\boxed{\Delta t=8\pi a/c=25.13274\,\mathrm{ns}}.
+\end{align*}
+\begin{caution}
+$a\to0$이면 흡수 단면적은 $\pi R^2$이고 편향과 지연이 모두 사라진다.
+$R\to0^+$에서는 흡수 단면적이 $\pi a^2$에 접근한다. $b\le a$인 광선에 허수인 $d$를 넣어 탈출식을 연장할 수 없다. 감김 수의 상한이 정수이면 접촉 제외 때문에 그 정수에는 도달하지 못한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{6.9}{원뿔 안을 균일하게 비추는 반사면 설계}{6-9}
+\stp{1단계. (a) 입사 원판과 출사 원뿔의 누적 일률을 대응시킨다}
+실제 면적 $2\pi r\sqrt{1+z'^2}\,\ud r$에는 입사각의 코사인 $1/\sqrt{1+z'^2}$를 곱해야 한다.
+따라서 축에서 $r$까지 들어오는 일률은
+\[
+ P(r)=2\pi\int_0^r\frac{I_0 s}{[1+(s/a)^2]^2}\,\ud s
+ =\pi I_0a^2\frac{r^2}{a^2+r^2}.
+\]
+투영 인자를 빠뜨리면 경사가 급한 부분의 입사량을 과대평가한다.
+$P(a)=\pi I_0a^2/2$를 원뿔 입체각으로 나누고 $P(r)/P(a)$를 입체각 비와 같게 두면
+\begin{align*}
+ &\boxed{\frac{\ud P}{\ud\Omega}=\frac{I_0a^2}{4(1-\cos\Theta)}},\\
+ &\frac{1-\cos\theta}{1-\cos\Theta}=\frac{2r^2}{a^2+r^2},\qquad
+ \boxed{\sin\frac{\theta}{2}=\frac{\sqrt C\,r}{\sqrt{a^2+r^2}}},
+ \quad C=1-\cos\Theta.
+\end{align*}
+
+\stp{2단계. (b) 반각으로부터 기울기를 정한다}
+위쪽 단위 법선은 $(-z'\hat r+\hat z)/\sqrt{1+z'^2}$이다.
+이 법선은 입사 방향을 뒤집은 $\hat z$와 출사 방향 사이를 이등분하므로
+\[
+ z'=-\tan(\theta/2)=-\frac{\sqrt C\,r}{\sqrt{a^2+(1-C)r^2}}.
+\]
+$0<C<1$에서 적분하고 $z(0)=0$을 적용하면
+\[
+ \boxed{z(r)=-\frac{\sqrt C}{1-C}
+ \left(\sqrt{a^2+(1-C)r^2}-a\right)}.
+\]
+단조 대응으로 $\theta$가 정해지고 높이 상수도 주어져 해는 유일하다.
+출사선은 바깥쪽으로 높아지고 거울은 낮아지므로 다시 만나지 않는다.
+높이 $\ell$에서 이미 출발한 광선은 $\ell\ge z(r)$이며 반경은
+\[
+ \rho_\ell=r+(\ell-z)\tan\theta,\qquad
+ \rho_\ell'=1-z'\tan\theta+(\ell-z)\sec^2\theta\,\theta'>0.
+\]
+해당하는 $r$의 집합은 한 구간이므로 같은 방위각의 광선은 교차하지 않는다. 다른 방위각의 광선도 축으로 향하지 않는다.
+
+\stp{3단계. (c) 수평 검출면으로 한 번 더 변환한다}
+$\rho=\rho_L$로 놓고 두 고리의 일률을 맞추면
+\[
+ \boxed{I_L(\rho(r))=I(r)\frac{r}{\rho\rho'}},\qquad
+ \theta'=\frac{2\sqrt C\,a^2}{(a^2+r^2)\sqrt{a^2+(1-C)r^2}}.
+\]
+축 근처에서는 $\rho/r\to1+2\sqrt C L/a$이다.
+$C=1/2$일 때 $z'(a)=-1/\sqrt3$, $a\theta'(a)=1/\sqrt3$이다.
+$D=-z(a)/a$라 쓰면
+\begin{align*}
+ D&=\sqrt3-\sqrt2=\boxed{0.317837},\\
+ \rho(a)/a&=1+(3+D)\sqrt3=\boxed{6.746663},\\
+ \rho'(a)&=2+4(3+D)/\sqrt3=9.662217.
+\end{align*}
+$I(a)=I_0/4$를 적용하면
+\begin{align*}
+ &\boxed{I_L(0)/I_0=(1+3\sqrt2)^{-2}=0.0363831},\\
+ &\boxed{I_L(\rho(a)^-)/I_0=\frac{a}{4\rho(a)\rho'(a)}=0.00383508}.
+\end{align*}
+원거리에서는 $\rho\sim L\tan\theta$이고
+$\ud A/\ud\Omega\sim L^2/\cos^3\theta$이다.
+따라서 가장자리와 중심의 세기 비는 $\boxed{\cos^3\Theta=1/8}$로 간다.
+\begin{caution}
+$\Theta\to0$에서 거울은 평면으로 가고 유한한 $L$에서는 원래 세기 분포가 유지된다. 일정한 입체각당 일률은 평면 위의 균일한 조사 세기를 보장하지 않는다. 가장자리에서는 입사 세기 자체가 중심의 $1/4$임도 반영해야 한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{6.10}{세 직교 거울의 재귀 반사와 방위각 손실}{6-10}
+\stp{1단계. (a) 펼친 공간에서 출구를 찾는다}
+반사할 때마다 해당 속도 성분만 부호가 바뀐다. 이동 거리 $\ell$에서 실제 좌표는
+$x_i(\ell)=|Hp_i-\ell u_i|$이다. 각 성분은 한 번만 뒤집힐 수 있다.
+세 성분이 모두 뒤집혔다고 가정하면 $\sum_i x_i=\ell\sum_i u_i-H$이다. 이 합이 $H$가 되는 조건은
+\[
+ \boxed{\ell_*=\frac{2H}{\sum_i u_i}=2H\|\vec w\|,\qquad
+ x_i(\ell_*)=H(2w_i-p_i)}.
+\]
+이때 모든 반사를 마치려면 $\boxed{p_i<2w_i\ \text{(모든 }i\text{)}}$여야 한다.
+역으로 이 부등식이 성립하면 $\sum_i|Hp_i-\ell u_i|$는 0과 $\ell_*$에서 $H$이며 처음에는 감소하고 끝에서는 증가하는 볼록함수이다.
+중간에서는 $H$보다 작으므로 더 이른 출구는 없다. 등호인 경계는 면적이 0이다.
+
+\stp{2단계. (b) 입구 삼각형의 면적을 계산한다}
+입구 법선과 광선 방향이 일정하여 면적비가 일률비와 같다.
+$\sum_i p_i=1$, $p_i\ge0$인 삼각형에서 $p_i\ge2w_i$인 부분은 해당 좌표에서 $2w_i$를 빼면 된다.
+남은 좌표 합이 $1-2w_i$이므로 면적비는 $[1-2w_i]_+^2$이다. 여기서 $[x]_+=\max(x,0)$이다.
+두 조건이 겹치면 남은 합은 $1-2w_i-2w_j=2w_k-1$이며 세 조건은 함께 성립할 수 없다.
+포함 배제 원리에 의해
+\[
+ \boxed{\eta=1-\sum_i[1-2w_i]_+^2+\sum_i[2w_i-1]_+^2}.
+\]
+정면에서는 꼭짓점마다 $1/9$씩 세 조각이 빠져 $\eta=2/3$이다.
+그곳의 광선은 마지막 좌표면까지 가기 전에 입구로 돌아온다.
+
+\stp{3단계. (c) 입사각과 방위각의 영향을 분리한다}
+세 코사인의 합은 0이고 제곱합은 $3/2$이다.
+$\vec w$의 법선 투영 길이는 $1/\sqrt3$, 나머지 길이는 $\sqrt{3/2}\,d$이므로
+\[
+ \boxed{\tan i=3d/\sqrt2}.
+\]
+$\sum_i(1-2w_i)^2=1/3+6d^2$이고 $1/2$을 넘는 성분은 많아야 하나이다.
+$M=\max_i\cos[\psi+2\pi(i-1)/3]$라 하면
+\[
+ \eta=\frac23-6d^2+2[2dM-1/3]_+^2.
+\]
+가장 가까운 코사인 극대 방향까지의 각은 $0$부터 $\pi/3$까지이므로 $1/2\le M\le1$이다.
+$d<1/3$에서는 $M=1/2$일 때 보정항이 0이다. 따라서
+\begin{align*}
+ &\boxed{\eta_{\min}=\frac23-6d^2,\qquad
+ \eta_{\max}=\frac23-6d^2+2[2d-1/3]_+^2}.
+\end{align*}
+$d\le1/6$에서는 모든 방위각이 동률이다.
+$d>1/6$에서는 $M\le1/(6d)$인 모든 방위각이 최소이고 $\psi=0\pmod{2\pi/3}$에서 최대이다.
+$d=1/4$를 넣으면
+\[
+ \boxed{i=27.93835^\circ,\qquad
+ \eta_{\min}=7/24=0.291667,\qquad \eta_{\max}=25/72=0.347222}.
+\]
+\begin{caution}
+$d\to0$이면 정면 결과가 복원된다. 한 $w_i\to0$이면 대응하는 좌표면을 칠 수 있는 면적이 0으로 간다. 잘린 삼각형의 겹침을 빼먹으면 이 극한에서 음의 효율을 얻을 수도 있다. 세 번 반사한 광선의 방향이 정확히 반전된다는 사실만으로 입사광 전부가 되돌아오지는 않는다.
+\end{caution}
+\end{hardsol}

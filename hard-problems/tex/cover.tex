@@ -1,0 +1,58 @@
+%% ======================================================================
+%% Cover page -- General Physics II High-Difficulty Problem Set
+%% ======================================================================
+\clearpage
+\pdfbookmark[-1]{Cover}{cover}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture, overlay]
+  % thin navy band at the top
+  \fill[navy] (current page.north west) rectangle ([yshift=-11mm]current page.north east);
+  \fill[keyblue] ([yshift=-11mm]current page.north west) rectangle ([yshift=-12.4mm]current page.north east);
+
+  % ---------------- title block
+  \node[anchor=north west, font=\sffamily\bfseries\fontsize{12}{12}\selectfont, text=keyblue]
+    at ([xshift=25mm,yshift=-42mm]current page.north west) {\addfontfeature{LetterSpace=12}ELECTROMAGNETISM \& OPTICS · CHALLENGE SET};
+  \node[anchor=north west, font=\sffamily\bfseries\fontsize{44}{48}\selectfont, text=navy]
+    at ([xshift=23.5mm,yshift=-52mm]current page.north west) {General Physics II};
+  \node[anchor=north west, font=\sffamily\bfseries\fontsize{24}{30}\selectfont, text=navy!85]
+    at ([xshift=25mm,yshift=-74mm]current page.north west) {고난도 심화 예제 및 상세 해설집};
+  \draw[navy, line width=1.6pt] ([xshift=25mm,yshift=-91mm]current page.north west) -- ++(80mm,0);
+  \node[anchor=north west, font=\sffamily\fontsize{14}{19}\selectfont, text=bodygray]
+    at ([xshift=25mm,yshift=-98mm]current page.north west) {자기학 · 전자기 유도 · 맥스웰 방정식 · 전자기파 · 기하 및 파동광학};
+  \node[anchor=north west, font=\sffamily\fontsize{11}{15}\selectfont, text=navy!75]
+    at ([xshift=25mm,yshift=-109mm]current page.north west) {기반 자료: \texttt{ferri128/hyugenphy2final} (Course 12426 · Units 1--7 + 종합 심화)};
+
+  % ---------------- artwork: plane electromagnetic wave
+  \begin{scope}[shift={([xshift=27mm,yshift=-178mm]current page.north west)}, x=1mm, y=1mm]
+    \draw[-{Stealth[length=2.6mm,width=1.8mm]}, line width=0.7pt, black!60] (0,0) -- (160,0)
+      node[right, font=\small, text=black!70] {$x$};
+    \draw[line width=1.1pt, keyblue!80, samples=160, domain=0:148, smooth] plot (\x,{26*cos(2.4*\x)});
+    \draw[line width=1.1pt, exteal!80, samples=160, domain=0:148, smooth]
+      plot ({\x-13*cos(2.4*\x)},{-9*cos(2.4*\x)});
+    \foreach \t in {0,6,...,148} {
+      \draw[keyblue!35, line width=0.45pt] (\t,0) -- (\t,{26*cos(2.4*\t)});
+      \draw[exteal!35, line width=0.45pt] (\t,0) -- ({\t-13*cos(2.4*\t)},{-9*cos(2.4*\t)});}
+    \node[keyblue, font=\small] at (8,31) {$\vec E$};
+    \node[exteal, font=\small] at (-11,-13) {$\vec B$};
+    \node[navy!80, font=\sffamily\small, anchor=east] at (160,-32) {$\vec S = \frac{1}{\mu_0}\vec E\times\vec B$};
+  \end{scope}
+
+  % ---------------- artwork: prism with dispersed rays
+  \begin{scope}[shift={([xshift=118mm,yshift=-262mm]current page.north west)}, x=1mm, y=1mm]
+    \fill[keyblue!8] (0,0) -- (52,0) -- (26,45) -- cycle;
+    \draw[navy!70, line width=0.8pt] (0,0) -- (52,0) -- (26,45) -- cycle;
+    \draw[amber, line width=1.1pt] (-62,8) -- (12.5,21.6);
+    \draw[amber!80!black, line width=0.9pt] (12.5,21.6) -- (39.5,21.6);
+    \draw[red!70!black, line width=0.9pt] (39.5,21.6) -- (74,10);
+    \draw[deeppurple, line width=0.9pt] (39.5,21.6) -- (70,0);
+  \end{scope}
+
+  % ---------------- edition line
+  \node[anchor=south west, font=\sffamily\bfseries\fontsize{12.5}{16}\selectfont, text=navy]
+    at ([xshift=25mm,yshift=26mm]current page.south west) {Part I · 고난도 문제편 \qquad Part II · 상세 해설 및 검산편};
+  \node[anchor=south west, font=\sffamily\fontsize{10}{13}\selectfont, text=navy!70]
+    at ([xshift=25mm,yshift=19mm]current page.south west) {GPT-6.3-Astra 심화 문항 제작 · Python 수식 검산 · XeLaTeX 조판};
+  \fill[navy] (current page.south west) rectangle ([yshift=7mm]current page.south east);
+\end{tikzpicture}
+\null
+\clearpage

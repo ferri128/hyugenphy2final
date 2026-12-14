@@ -1,0 +1,309 @@
+\section*{심화 보너스 해설 (Set B)}
+
+\begin{hardsol}{5.6}{타원편광을 돌리는 최적 편광판 배열}{5-6}
+\stp{1단계. (a) 첫 투영과 나머지 투영을 분리한다}
+첫 축을 $\hat x\sin D+\hat y\cos D$로 택해도 된다. 거울 대칭인 축도 같은 세기를 준다.
+두 성분의 위상차가 $\pi/2$이므로 투영 진폭의 절댓값 제곱에는 교차항이 없다.
+$k=1-q^2$라 놓으면 첫 판의 투과율은
+\[
+ \frac{|\sin D+\mathrm i q\cos D|^2}{1+q^2}
+ =\frac{1-k\cos^2D}{1+q^2}.
+\]
+그 뒤에는 직선편광이므로 각 간격의 작은 각 $d_j\in[0,\pi/2]$마다 $\cos^2d_j$가 곱해진다.
+축 방향을 $\pi$ 주기로 보는 원 위의 거리이므로 $\sum_j d_j\ge D$이다.
+한 간격이 직각이면 투과율은 0이다. 나머지 경우 $\ln\cos d$가 감소하고 이계도함수가 $-\sec^2d$이므로
+\[
+ \sum_j\ln\cos d_j\le M\ln\cos\left(\frac{\sum_j d_j}{M}\right)
+ \le M\ln\cos(D/M).
+\]
+따라서 최단 호를 등분해야 하며 되돌아가거나 더 감으면 이득이 없다.
+\[
+ \boxed{\mathcal T(D)=\frac{1-k\cos^2D}{1+q^2}\cos^{2M}(D/M)}.
+\]
+
+\stp{2단계. (b) 끝점과 내부해가 바뀌는 조건을 찾는다}
+$0<D<\pi/2$에서 로그 미분의 절반을 쓰면
+\begin{align*}
+ \frac{\mathcal T'}{2\mathcal T}
+ &=\frac{k\sin D\cos D}{1-k\cos^2D}-\tan(D/M)\\
+ &=\frac{\tan(D/M)}{1-k\cos^2D}\,[kG(D)-1],\\
+ G(D)&=\cos^2D+\cos D\cos(D/M)\frac{\sin D}{\sin(D/M)}.
+\end{align*}
+마지막 비의 로그 미분은 $\cot D-M^{-1}\cot(D/M)<0$이다.
+실제로 $x\cot x$의 도함수는 $(\sin x\cos x-x)/\sin^2x<0$이다.
+따라서 $G$는 $M+1$에서 0까지 엄격히 감소한다. 부호를 양 끝에서 비교하면
+\[
+ \boxed{q_c=\sqrt{\frac{M}{M+1}},\qquad
+ D_*=\begin{cases}0,&q\ge q_c,\\
+ G^{-1}(1/k),&q<q_c.\end{cases}}
+\]
+내부해에서 도함수는 양에서 음으로 바뀐다. 임계값과 같을 때도 모든 $D>0$에서 감소한다.
+
+\stp{3단계. 판 수가 많을 때의 손실}
+$k>0$을 고정하면 $\cos^{2M}(D/M)$은 구간 전체에서 1로 균등 수렴하므로 $D_*\to\pi/2$이다.
+$\epsilon=\pi/2-D_*$로 두면 정지 조건은
+$k\epsilon+O(\epsilon^3)=D_*/M+O(M^{-3})$이다.
+첫 판의 추가 손실은 이차이고 나머지 판에서는 $2M\ln\cos(D_*/M)=-D_*^2/M+O(M^{-3})$이다. 따라서
+\[
+ \boxed{\epsilon=\frac{\pi}{2kM}+O(M^{-2}),\qquad
+ \mathcal T_*=\frac{1}{1+q^2}
+ \left(1-\frac{\pi^2}{4M}+O(M^{-2})\right)}.
+\]
+
+\stp{4단계. (c) 수치와 스핀 수지}
+$G(D)=4/3$을 이분하면 $D_*=67.20082^\circ$이다.
+$x$축에서 $y$축으로 돌리는 배열에서는
+\[
+ \boxed{\alpha_1=22.79918^\circ,\quad d_j=16.80021^\circ,\quad
+ \mathcal T_*=0.500786}.
+\]
+모든 축을 $y$축에 대해 대칭 이동해도 된다. 원편광 기저로 분해하면 진폭은 $E_0(1\pm q)/\sqrt2$이고, 따라서 $P_\pm/P=(1\pm q)^2/[2(1+q^2)]$이다.
+출사광의 순스핀은 0이므로
+\[
+ \boxed{\tau_z=\frac{P_+-P_-}{\omega}
+ =\frac{2q}{1+q^2}\frac{P\lambda}{2\pi c}
+ =1.27324\times10^{-15}\,\mathrm{N\,m}}.
+\]
+\begin{caution}
+$q=1$이면 첫 판은 어느 방향이든 절반을 통과시킨다. 전부 평행할 때 최댓값 $1/2$을 얻는다.
+$k\to0$에서 큰 $M$ 전개는 균등하지 않다. 또 선편광의 축 회전각을 스핀 유량으로 해석하면 첫 판 이후에도 토크가 누적된다고 잘못 판단한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{5.7}{브루스터 판 더미에서 늦게 나오는 빛}{5-7}
+\stp{1단계. (a) 반사와 투과의 비가 어떻게 누적되는지 구한다}
+$\sin i=n\cos i$이므로 $\tan i=n$이다. 이에 따라
+\[
+ R=\cos^2(2i)=\left(\frac{n^2-1}{n^2+1}\right)^2,\qquad
+ \boxed{\rho=\frac{(n^2-1)^2}{4n^2}}.
+\]
+입사 $s$ 에너지를 1로 정규화한다. 경계 $j$를 지난 틈에서 오른쪽과 왼쪽으로 움직인 누적 에너지를 $F_j,B_j$라 하자. $F_0=1$, $B_m=0$이고
+\begin{align*}
+ F_j&=(1-R)F_{j-1}+RB_j,\\
+ B_{j-1}&=RF_{j-1}+(1-R)B_j.
+\end{align*}
+두 식에서 순통과량 $F_j-B_j=T_s$가 일정하며 $F_{j-1}-F_j=\rho T_s$이다.
+출구부터 거슬러 더하면
+\begin{align*}
+ F_j&=[1+(m-j)\rho]T_s,\qquad B_j=(m-j)\rho T_s,\\
+ \boxed{T_s=\frac{1}{1+m\rho}}&,\qquad
+ \boxed{\mathcal P=\frac{1-T_s}{1+T_s}=\frac{m\rho}{2+m\rho}}.
+\end{align*}
+마지막 식은 두 편광의 입사 에너지가 같고 $T_p=1$임을 썼다.
+
+\stp{2단계. (b) 끝내 투과하는 경로만 골라낸다}
+틈 $j$를 오른쪽 또는 왼쪽으로 지나고 있는 빛이 최종적으로 오른쪽 출구에 닿을 비율을 $A_j,C_j$라 하자. 다음 경계에서 갈라지는 경로를 더하면
+\begin{align*}
+ A_{j-1}&=(1-R)A_j+RC_{j-1},\\
+ C_j&=RA_j+(1-R)C_{j-1},\qquad C_0=0,\quad A_m=1.
+\end{align*}
+따라서 $A_j-C_j=A_{j-1}-C_{j-1}=s$이고 $C_j-C_{j-1}=\rho s$이다.
+$A_m=1$에서 $s=T_s$를 얻는다.
+\[
+ \boxed{A_j=(1+j\rho)T_s,\qquad C_j=j\rho T_s}.
+\]
+
+\stp{3단계. 투과한 펄스의 통과 횟수를 센다}
+한 경로가 같은 틈을 여러 번 지나면 매번 $\tau$가 더해진다.
+그중 투과로 끝나는 통과량은 $F_jA_j+B_jC_j$이다. 투과 에너지로 나누면
+\begin{align*}
+ \frac{\bar t_s}{\tau}
+ &=\sum_{j=1}^{m-1}\frac{F_jA_j+B_jC_j}{T_s}\\
+ &=\sum_{j=1}^{m-1}\left(1+\frac{2j(m-j)\rho^2}{1+m\rho}\right).
+\end{align*}
+$\sum_{j=1}^{m-1}j(m-j)=m(m^2-1)/6$이고 $p$파는 각 틈을 한 번씩 지난다.
+\[
+ \boxed{\bar t_s=(m-1)\tau+\frac{m(m^2-1)\rho^2\tau}{3(1+m\rho)},
+ \qquad \bar t_p=(m-1)\tau}.
+\]
+
+\stp{4단계. (c) 판 수를 정수로 정한다}
+$i=56.30993^\circ$, $\rho=25/144$이다. $m\rho\ge18$이므로
+$N\ge9/\rho=51.84$이다. $m=104$를 대입하면
+\begin{align*}
+ \boxed{N_{\min}=52,\quad \mathcal P=0.900277,\quad
+ T_{\rm all}=\frac{1+T_s}{2}=0.526239},\\
+ \bar t_s=696.02367\tau,\quad \bar t_p=103\tau,\qquad
+ \boxed{\bar t_s-\bar t_p=5.93024\,\mathrm{ns}}.
+\end{align*}
+\begin{caution}
+$R\to0$에서는 두 시간이 같아진다. $m=2$이면 $\bar t_s/\tau=(1+R^2)/(1-R^2)$로, 왕복마다 $R^2$배가 되는 단일 판의 결과와 같다. $F_j+B_j$만 더하면 입구로 되돌아간 광선의 시간도 섞인다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{5.8}{두 대전 구각에 나뉘는 장의 각운동량}{5-8}
+\stp{1단계. (a) 정적인 장의 순환 운동량을 적분한다}
+초기 전기장은 $a<r<b$에서만 존재하며 $E_r=Q/(4\pi\epsilon_0r^2)$이다.
+따라서 $\vec g=\epsilon_0\vec E\times\vec B$는
+\[
+ g_\phi=\frac{\mu_0 Qm_0}{16\pi^2r^5}\sin\theta
+\]
+만 갖는다. 한 위도에서 $\hat\phi$를 합하면 0이고 각운동량은 축 성분만 남는다.
+축까지의 지레팔 $r\sin\theta$를 곱하면
+\begin{align*}
+ &L_z=\frac{\mu_0Qm_0}{16\pi^2}
+ \int_a^b\frac{\ud r}{r^2}\int_0^\pi\sin^3\theta\,\ud\theta
+ \int_0^{2\pi}\ud\phi,\\
+ &\boxed{\vec P_{\rm em}=\vec0,\qquad
+ \vec L_{\rm em}(0)=C m_0(1/a-1/b)\hat z},\qquad
+ C=\frac{\mu_0 Q}{6\pi}.
+\end{align*}
+
+\stp{2단계. (b) 위도선이 두르는 자속을 계산한다}
+반지름 $s=a,b$에서 북극부터 $\theta$까지 구면 뚜껑을 택한다. 바깥 법선에 대한 양의 순환 방향은 $+\hat\phi$이다.
+\begin{align*}
+ \Phi_s&=2\pi s^2\int_0^\theta B_r(s,\vartheta)\sin\vartheta\,\ud\vartheta
+ =\frac{\mu_0m}{2s}\sin^2\theta,\\
+ E_\phi&=-\frac{\dot\Phi_s}{2\pi s\sin\theta}
+ =-\frac{\mu_0\dot m}{4\pi s^2}\sin\theta.
+\end{align*}
+균일 구각에서 $\langle\sin^2\theta\rangle=2/3$이다. 전하량 $Q_s$에 대해 $Q_s\langle s\sin\theta E_\phi\rangle$를 취하면
+\begin{align*}
+ \boxed{\tau_a=-C\dot m/a,\quad \tau_b=C\dot m/b},\\
+ \boxed{I_a=Cm_0/a,\qquad I_b=-Cm_0/b}.
+\end{align*}
+$I_s$는 토크의 시간 적분이다. 유도장의 $\hat\phi$ 성분과 자기장의 외적은 방위각 성분이 없어 $L_z$에 기여하지 않는다. 용수철 토크는 서로 상쇄되므로
+\[
+ \frac{\ud}{\ud t}\left[J(\dot\phi_a+\dot\phi_b)+Cm(t)(1/a-1/b)\right]=0.
+\]
+
+\stp{3단계. (c) 강체 회전과 상대 진동을 분리한다}
+$\Phi=(\phi_a+\phi_b)/2$, $\xi=\phi_a-\phi_b$로 두자.
+두 운동방정식을 더하고 빼면 감쇠 중
+\[
+ 2J\ddot\Phi=(I_a+I_b)/T,\qquad
+ \ddot\xi+\nu^2\xi=\frac{I_a-I_b}{JT}=f,\quad \nu=\sqrt{2k/J}.
+\]
+정지 초기 조건에서 $\xi=f(1-\cos\nu t)/\nu^2$, $\dot\xi=f\sin(\nu t)/\nu$이다.
+$t\ge T$에는 외력이 사라지므로 $T$에서의 값을 써서
+\begin{align*}
+ &\boxed{\dot\Phi=\frac{I_a+I_b}{2J}},\qquad
+ E_{\rm rel}=\frac{J}{4}\left(\dot\xi^2+\nu^2\xi^2\right)_{t=T}\\
+ &=\boxed{\frac{(I_a-I_b)^2}{4J}
+ \left(\frac{\sin(\nu T/2)}{\nu T/2}\right)^2}.
+\end{align*}
+따라서 첫 영점은 $T_*=2\pi/\nu$이다. $\nu=20.0\,\mathrm{s^{-1}}$이고
+$(I_a,I_b)=(4,-2)\times10^{-11}\,\mathrm{N\,m\,s}$이므로
+\begin{align*}
+ &T_*=0.314159\,\mathrm s,\quad T=T_*/2=0.157080\,\mathrm s,\\
+ \boxed{\dot\Phi=1.00\times10^{-3}\,\mathrm{rad/s},\qquad
+ E_{\rm rel}=3.64756\times10^{-14}\,\mathrm J}.
+\end{align*}
+\begin{caution}
+$\nu T\to0$에서는 용수철이 반응하기 전의 독립적인 각충격량 결과가 나오고 $\nu T\to\infty$에서는 상대 진동만 사라진다. 짧은 시간 극한도 장 전파 시간보다 긴 범위에서 해석한다. 바깥 구각의 음전하 때문에 두 토크의 부호가 반대이다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{5.9}{등방 복사장과 지향성 빛이 만드는 종단 속력}{5-9}
+\stp{1단계. (a) 방향별 운동량 선속을 순간 정지계에서 센다}
+실험실에서 에너지 밀도가 $\ud u$인 좁은 방향 묶음은 순간 정지계에서 $D^2\ud u$가 된다.
+한 인자는 광자 에너지, 다른 인자는 수밀도 변화에서 온다. 이미 같은 광자 묶음을 따라갔으므로 각도 적분은 실험실에서 한다.
+입사 일률 $\sigma cD^2\ud u$에 $\mu'/c$를 곱하면 축 힘이고, 재방출의 평균 반동은 이 계에서 0이다.
+\begin{align*}
+ F'_{\rm iso}
+ &=\frac{\sigma u\gamma^2}{2}\int_{-1}^1(1-\beta\mu)(\mu-\beta)\,\ud\mu
+ =-\frac43\sigma u\gamma^2\beta,\\
+ F'_{\rm beam}&=\sigma U\gamma^2(1-\beta)^2=\sigma U e^{-2\eta}.
+\end{align*}
+첫 식에서 홀수 차수는 사라지고 $\langle\mu^2\rangle=1/3$이 남는다.
+$\gamma^2\beta=\sinh\eta\cosh\eta$이므로
+\[
+ \boxed{F'_z=\sigma\left[Ue^{-2\eta}-\frac{2u}{3}\sinh(2\eta)\right]}.
+\]
+
+\stp{2단계. (b) 고유시간에 대한 방정식을 분리한다}
+$Y=\sqrt{1+3U/u}$, $t_0=3Mc/(2\sigma u)$로 두면
+\[
+ F'_z=\frac{\sigma u}{3y}(Y^2-y^2),\qquad
+ \frac{\ud y}{\ud\tau}=\frac{2yF'_z}{Mc}=\frac{Y^2-y^2}{t_0}.
+\]
+$1=y(0)<Y$이므로 $y/Y$의 역쌍곡탄젠트를 적분할 수 있다.
+\begin{align*}
+ &\boxed{y(\tau)=Y\tanh\left(\frac{Y\tau}{t_0}
+ +\operatorname{artanh}\frac1Y\right)},\\
+ &\boxed{\beta(\tau)=\frac{y(\tau)-1}{y(\tau)+1},\qquad
+ \beta_\infty=\frac{Y-1}{Y+1}}.
+\end{align*}
+양의 $y$에서 $Y$ 아래에서는 가속하고 위에서는 감속한다.
+$y=Y+\delta y$를 대입하면 $\ud(\delta y)/\ud\tau=-(2Y\delta y+\delta y^2)/t_0$이다.
+$\ud\beta/\ud y=2/(y+1)^2$가 평형에서 0이 아니므로 속도 오차도 같은 비율로 완화된다.
+\[
+ \boxed{\tau_{\rm rel}=\frac{t_0}{2Y}}.
+\]
+
+\stp{3단계. (c) 목표 속도로부터 시간을 역산한다}
+$Y=4$, $t_0=15.0\,\mathrm s$이고 $\beta=0.500$은 $y=(1+\beta)/(1-\beta)=3$에 대응한다.
+\begin{align*}
+ &\boxed{v_\infty=0.600000c,\qquad \tau_{\rm rel}=1.875\,\mathrm s},\\
+ &\tau=\frac{15.0\,\mathrm s}{4}
+ \left(\operatorname{artanh}\frac34-\operatorname{artanh}\frac14\right)
+ =\boxed{2.69078\,\mathrm s}.
+\end{align*}
+\begin{caution}
+$U\to0$이면 $Y\to1$이고 정지 해가 된다. $u\to0$에서는 원래 식이 $\ud y/\ud\tau=2\sigma U/(Mc)$로 바뀌어 유한한 시간에 광속에 닿지 않는다. 고유시간을 실험실 시간으로 바꾸려면 $\ud t=\gamma\,\ud\tau$가 필요하다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{5.10}{도파관 네 벽의 손실과 최적 주파수}{5-10}
+\stp{1단계. (a) 종방향 자기장까지 복원한다}
+공통 인자 $e^{\mathrm i(\beta z-\omega t)}$를 생략한다.
+$\nabla\times\vec E=\mathrm i\omega\vec B$에서
+\[
+ \boxed{B_x=-\frac{\beta E_0}{\omega}\sin\kappa x,\qquad
+ B_z=-\frac{\mathrm i\kappa E_0}{\omega}\cos\kappa x,\quad B_y=0}.
+\]
+$\partial_zB_x-\partial_xB_z=-\mathrm i\omega E_y/c^2$이므로
+$\boxed{\beta^2+\kappa^2=\omega^2/c^2}$이다.
+$\sin^2\kappa x$와 $\cos^2\kappa x$의 단면 적분은 각각 $ab/2$이다.
+\begin{align*}
+ P&=\int\frac{-\operatorname{Re}(E_yB_x^*)}{2\mu_0}\,\ud A
+ =\frac{ab\beta |E_0|^2}{4\mu_0\omega},\\
+ \mathcal E&=\frac14\int\left(\epsilon_0|\vec E|^2+
+ \frac{|\vec B|^2}{\mu_0}\right)\ud A
+ =\frac{ab\epsilon_0 |E_0|^2}{4}.
+\end{align*}
+적분한 전기 에너지와 자기 에너지는 같다. $X=(f_c/f)^2$를 쓰면
+\[
+ \boxed{P/\mathcal E=c^2\beta/\omega=c\sqrt{1-X}=\ud\omega/\ud\beta}.
+\]
+
+\stp{2단계. (b) 벽마다 접선 자기장을 가려낸다}
+$x=0,a$에서는 $H_z$만 남아 각 벽의 단위 길이당 손실은
+$R_sbX|E_0|^2/(2Z_0^2)$이다. $y=0,b$에서는 $H_x,H_z$가 모두 접선 성분이다.
+두 성분의 제곱을 적분하면 각각 $1-X$와 $X$의 비중으로 기여하여 각 벽에서
+$R_sa|E_0|^2/(4Z_0^2)$가 소모된다. 네 값을 더해 $P$로 나누면
+\begin{align*}
+ -\frac{\ud P}{\ud z}&=\frac{R_s |E_0|^2}{2Z_0^2}(a+2bX),\\
+ \boxed{\Gamma=\frac{2R_c}{bZ_0}
+ \frac{1+sX}{X^{1/4}\sqrt{1-X}}},&\qquad s=2b/a.
+\end{align*}
+
+\stp{3단계. 두 손실 요인이 균형을 이루는 점}
+$0<X<1$에서
+\[
+ 4X(1+sX)(1-X)\frac{\ud\ln\Gamma}{\ud X}
+ =-1+3(1+s)X-sX^2.
+\]
+우변은 양 끝에서 부호가 다르고 도함수 $3(1+s)-2sX$가 양수이다.
+양 끝에서 $\Gamma$가 발산하므로 작은 근 하나가 전역 최소를 준다.
+\[
+ \boxed{X_*=\frac{2}{3(1+s)+\sqrt{9(1+s)^2-4s}},
+ \qquad f_*=\frac{f_c}{\sqrt{X_*}}}.
+\]
+
+\stp{4단계. (c) 모드 제한을 적용한다}
+$f_c=5.00\,\mathrm{GHz}$, $s=1$이므로 $X_*=3-2\sqrt2$이다.
+$f_*=(1+\sqrt2)f_c$까지는 주파수가 커질수록 손실이 감소한다.
+따라서 제한이 있으면 상한이 최적이다. $P(L)/P(0)=e^{-\Gamma L}$에서
+\begin{align*}
+ f_*&=12.07107\,\mathrm{GHz},&
+ \Gamma_*&=0.01414677\,\mathrm{m^{-1}},&
+ \boxed{P(L)/P(0)=0.753568},\\
+ f_{\rm lim}&=9.500\,\mathrm{GHz},&
+ \Gamma_{\rm lim}&=0.01464304\,\mathrm{m^{-1}},&
+ \boxed{P(L)/P(0)=0.746126}.
+\end{align*}
+\begin{caution}
+차단점에 가까워지면 같은 장 진폭으로 나르는 일률이 0에 접근한다. 이때 일차 손실 근사의 정량적 정확도에는 한계가 있다. 반대로 고주파에서는 $R_s$가 증가한다. 진폭 감쇠율은 여기서 구한 일률 감쇠율의 절반이다.
+\end{caution}
+\end{hardsol}

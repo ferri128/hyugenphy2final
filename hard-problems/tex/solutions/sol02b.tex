@@ -1,0 +1,260 @@
+\section*{심화 보너스 해설 (Set B)}
+
+\begin{hardsol}{2.6}{같은 부피의 토로이드에서 선속의 양쪽 한계}{2-6}
+\stp{1단계. 장과 제약을 단면에 옮기기 (a)}
+이상적인 연속 권선에서는 회전 대칭과 자오면 반사 대칭에 의해 자기장이 방위각 방향이다. 단면 안의 원형 경로는 $NI$를 감싸고 밖에서는 순전류가 0이다. 양의 장 방향을 따라
+\begin{align*}
+ B_\varphi(r)&=\frac{\mu_0NI}{2\pi r},\qquad
+ \boxed{\Phi[h]=\frac{\mu_0NI}{2\pi}\int_a^b\frac{h(r)}r\,\ud r},\\
+ \int_a^b h(r)\,\ud r&=Hw,\qquad
+ \int_a^b r h(r)\,\ud r=cHw .
+\end{align*}
+마지막 식은 폭 $\ud r$인 띠의 회전체 부피가 $2\pi r h(r)\,\ud r$인 데서 나온다.
+
+\stp{2단계. 두 제약을 동시에 지우는 직선 (b)}
+$u<v$에서 $1/r$와 만나는 직선을 $l(r)=(u+v-r)/(uv)$라 하면
+\[
+ \frac1r-l(r)=\frac{(r-u)(r-v)}{uvr}.
+\]
+두 허용 높이 $h,h_*$에 대해 $\int l(h-h_*)\,\ud r=0$이다. 따라서 선속의 차이는 오른쪽의 부호가 바뀌는 함수와 높이 차이의 곱만 적분하면 된다.
+
+\stp{3단계. 채워야 하는 구간 (b)}
+최소일 때는 $u=c-w/2$, $v=c+w/2$로 두고 $(u,v)$에서만 $h_*=H$로 채운다. 두 제약이 맞고 안쪽에서는 두 인자 $1/r-l$과 $h-h_*$가 모두 음이거나 0, 밖에서는 둘 다 양이거나 0이다. 따라서 $\Phi[h]\ge\Phi[h_*]$이다.
+
+최대일 때는 $[a,a+p]$와 $[b-q,b]$에서만 높이를 $H$로 한다. $p+q=w$와 일차 모멘트 조건을 풀면
+\[
+ p(a+p/2)+q(b-q/2)=cw,\qquad
+ \boxed{p=\frac{w(b-w/2-c)}{b-a-w},\quad q=w-p}.
+\]
+$c$의 범위 때문에 $0<p<w$이다. $u=a+p$, $v=b-q$로 두면 이번에는 곱이 전체에서 양수가 될 수 없다. 양쪽 증명 모두 등호는 길이가 0인 집합을 제외하고 후보 분포와 일치할 때뿐이다.
+
+\stp{4단계. 검출 권선의 쇄교 선속 (c)}
+$K=\mu_0 NH/(2\pi)$라 쓰면
+\begin{align*}
+ \boxed{\Phi_{\min}}&=KI\ln\frac{c+w/2}{c-w/2},\\
+ \boxed{\Phi_{\max}}&=KI\ln\frac{(a+p)b}{a(b-q)},\qquad
+ |\mathcal E|=M|\dot I|\frac{\Phi}{I}.
+\end{align*}
+$p=q=2.00\,\mathrm{cm}$이고 로그 인자는 각각 $4/3$, $1.35$이다.
+\begin{align*}
+ (\Phi_{\min},\Phi_{\max})&=(2.87682,\ 3.00105)\,\mu\mathrm{Wb},\\
+ (|\mathcal E_{\min}|,|\mathcal E_{\max}|)&=(43.1523,\ 45.0157)\,\mathrm{mV}.
+\end{align*}
+\begin{caution}
+$c\to a+w/2$이면 $p\to w$로 두 분포가 일치한다. 단면적과 부피가 같아도 $\langle 1/r\rangle$는 달라진다. 분리된 단면에서 선속을 이미 합했으므로 검출 감은 수 $M$을 한 번만 곱한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{2.7}{짧은 도체관에서 맴돌이 전류 제동이 가장 약한 곳}{2-7}
+\stp{1단계. 한 띠의 에너지 수지 (a)}
+자석 기준에서 관은 $-v\hat z$로 움직인다. 양의 법선을 $+\hat z$로 잡으면 $(-v\hat z)\times B_r\hat r=-vB_r\hat\varphi$이다. 폭 $\ud z$인 띠의 기전력과 저항은
+\[
+ \mathcal E=-2\pi a v B_r,\qquad R_{\rm strip}=\frac{2\pi a}{\sigma t\,\ud z}.
+\]
+따라서 $\ud P=\mathcal E^2/R_{\rm strip}=2\pi a\sigma t v^2 B_r^2\,\ud z$이다. 자석의 기계적 일률이 $-P$이므로 $u=(z-ax)/a$로 놓으면
+\begin{align*}
+ K(u)&=\frac{u^2}{(1+u^2)^5},\qquad
+ D_0=\frac{9\mu_0^2\mathcal M^2\sigma t}{8\pi a^4},\\
+ \boxed{F_z=-vD(x)},&\qquad
+ \boxed{D(x)=D_0\int_{-h-x}^{h-x}K(u)\,\ud u}.
+\end{align*}
+
+\stp{2단계. 무한 관 (a)}
+$u=\tan\theta$로 치환하면 적분은 $2\int_0^{\pi/2}\sin^2\theta\cos^6\theta\,\ud\theta$이다. $C_j=\int_0^{\pi/2}\cos^j\theta\,\ud\theta$에 부분 적분을 쓰면 $C_j=(j-1)C_{j-2}/j$이므로 $2(C_6-C_8)=5\pi/128$이다. $mg=(5\pi D_0/128)v_T$에서
+\[
+ \boxed{v_T=\frac{128mg}{5\pi D_0}}.
+\]
+
+\stp{3단계. 중심과 양 끝의 기울기 (b)}
+$D$는 짝함수다. $0\le x\le h$에서 적분 양 끝의 이동을 모두 고려하면
+\begin{align*}
+ D'(x)/D_0&=K(h+x)-K(h-x),\\
+ D''(0)/D_0&=2K'(h)=\frac{4h(1-4h^2)}{(1+h^2)^6}.
+\end{align*}
+$D'(h)=D_0K(2h)>0$이므로 끝점은 최소가 아니다. $h=1/2$에서의 판정과 다른 극점의 개수는 별도로 확인해야 한다.
+
+\stp{4단계. 중심 밖의 해를 하나의 변수로 표시 (b)}
+$0<x<h$에서 $A=h+x$, $B=h-x$라 하고 $q=(A/B)^{1/5}>1$이라 놓자. $K(A)=K(B)$이면 $1+A^2=q^2(1+B^2)$이다. $A=q^5 B$를 넣고 약분하면
+\begin{align*}
+ B^2&=\frac1{q^2(1+q^2+q^4+q^6)},\qquad
+ x=h\frac{q^5-1}{q^5+1},\\
+ h&=\frac{1+q^5}{2q\sqrt{1+q^2+q^4+q^6}}
+ =\frac{\cosh(5s/2)}{2\sqrt{\cosh s\cosh(2s)}},\quad s=\ln q.
+\end{align*}
+마지막 식의 로그 도함수는
+\[
+ \frac52\tanh(5s/2)-\frac12\tanh s-\tanh(2s)>0
+ \qquad(s>0).
+\]
+따라서 우변은 $1/2$에서 무한대까지 증가한다. $h\le1/2$이면 내부 양의 근이 없고 $D'(h)>0$이므로 $x>0$에서 증가한다. $h>1/2$이면 중심 직후 감소하다가 유일한 양의 근에서 증가로 돌아선다. 대칭을 복원하면
+\[
+ \boxed{x_{\min}=
+ \begin{cases}0,&0<h\le1/2,\\
+ \pm h\tanh(5s/2),&h>1/2 .
+ \end{cases}}
+\]
+
+\stp{5단계. 힘의 비교 (c)}
+$D_0=0.204989\,\mathrm{kg/s}$이다. $h=0.600$을 위의 단조식에 넣고 $s>0$을 이분한 뒤 띠 적분을 계산하면
+\begin{align*}
+ v_T&=3.89570\,\mathrm{m/s},\qquad x_{\min}=\pm0.409479,\\
+ \boxed{|F_z(0)|}&=6.11633\,\mathrm{mN},\qquad
+ \boxed{|F_z(x_{\min})|=5.52214\,\mathrm{mN}}.
+\end{align*}
+\begin{caution}
+$h\ll1$에서 $D(0)\sim2D_0h^3/3$이다. 자석의 적도에서 $B_r=0$이므로 길이에 단순 비례하지 않는다. $h\to\infty$에서 고정된 $x$의 제동 계수는 일정해지지만 최소점은 관 끝을 따라 이동한다. 관 바깥까지 포함하면 먼 곳에서 제동력이 0에 접근한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{2.8}{선속이 서로 다른 두 초전도 고리의 탈출 경로}{2-8}
+\stp{1단계. 선속 보존으로 전류 결정 (a)}
+두 고리의 저항이 0이므로 패러데이 법칙에서 각각 총 쇄교 선속의 시간 미분이 0이다. $I_1+kI_2=\Phi/L$, $kI_1+I_2=\alpha\Phi/L$을 연립하면
+\[
+ \boxed{I_1=\frac{\Phi}L\frac{1-\alpha k}{1-k^2},\qquad
+ I_2=\frac{\Phi}L\frac{\alpha-k}{1-k^2}}.
+\]
+첫 전류는 항상 양수이고 둘째 전류는 결합이 $\alpha$를 지날 때 부호가 바뀐다.
+
+\stp{2단계. 에너지와 힘의 부호 (a)}
+자기 에너지는 $\Phi(I_1+\alpha I_2)/2$로 쓸 수 있다. $U_0=\Phi^2/(2L)$로 두고 전류를 대입하면
+\begin{align*}
+ U&=U_0\frac{1+\alpha^2-2\alpha k}{1-k^2}
+ =\boxed{U_0\left[1+\frac{(k-\alpha)^2}{1-k^2}\right]},\\
+ \frac{\ud U}{\ud k}
+ &=2U_0\frac{(k-\alpha)(1-\alpha k)}{(1-k^2)^2}
+ =-LI_1I_2 .
+\end{align*}
+따라서 $-\ud U/\ud x=I_1I_2M'$이므로 바로 이 자기 에너지가 기계적 퍼텐셜이다.
+
+\stp{3단계. 평형과 국소 곡률 (a)}
+$k'=-xk/a^2$이므로 중심과 $k=\alpha$인 두 곳이 유일한 유한 평형이다. 중심은 $k''(0)<0$이고 $\ud U/\ud k>0$이어서 불안정하다. 두 최저점은 $x=\pm x_*$이며 $x_*=a\sqrt{2\ln(k_0/\alpha)}$이다. 이곳에서는
+\[
+ U-U_0\simeq\frac{U_0[k'(x_*)]^2}{1-\alpha^2}(\Delta x)^2,\qquad
+ \boxed{\omega=\frac{\Phi\alpha x_*}{a^2\sqrt{mL(1-\alpha^2)}}}.
+\]
+
+\stp{4단계. 두 장벽의 비교 (b)}
+$x_*$에서 오른쪽으로 가면 $U$가 $U_0(1+\alpha^2)$까지 단조 증가한다. 왼쪽으로 중심까지 가면 $k=k_0$에 해당하는 높이까지 단조 증가한다. 운동 에너지를 각 높이 차이와 같게 놓으면
+\[
+ \boxed{v_{\rm out}=\frac{\Phi\alpha}{\sqrt{mL}},\qquad
+ v_{\rm mid}=\frac{\Phi(k_0-\alpha)}{\sqrt{mL(1-k_0^2)}}}.
+\]
+바깥쪽은 $v\ge v_{\rm out}$이면 거리가 무한히 커진다. 등호에서는 속력이 0으로 접근한다. 중심 쪽은 $v>v_{\rm mid}$여야 통과한다. 등호에서는 $U(0)-U(x)\propto x^2$이므로 $\int\ud x/|x|$가 발산한다.
+두 속력을 제곱해 빼면 부호는 $k_0[(1+\alpha^2)k_0-2\alpha]$로 정해진다. 따라서
+\[
+ v_{\rm mid}<v_{\rm out}\iff k_0<\frac{2\alpha}{1+\alpha^2}.
+\]
+경계에서는 문턱 에너지가 같아도 발사 방향에 따라 중심에 점근하거나 바깥으로 끝없이 멀어진다.
+
+\stp{5단계. 수치와 방향 (c)}
+$k_0/\alpha=2$이므로
+\begin{align*}
+ x_*&=5.88705\,\mathrm{cm},\qquad (I_1,I_2)=(10.0,0)\,\mathrm A,\\
+ \omega&=10.2773\,\mathrm{rad/s},\\
+ \boxed{v_{\rm out}=0.400\,\mathrm{m/s}},&\qquad
+ \boxed{v_{\rm mid}=0.666667\,\mathrm{m/s}}.
+\end{align*}
+\begin{caution}
+$k_0\downarrow\alpha$이면 두 최저점이 합쳐지고 $\omega$와 $v_{\rm mid}$가 모두 0으로 간다. $I_2=0$인 점도 변위에 따라 전류가 유도되므로 복원력이 생긴다. 전류를 고정하고 자기 에너지의 음의 기울기를 취하면 선속 보존을 어겨 힘의 부호가 뒤집힌다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{2.9}{환형 박판에서 총 발열과 국소 과열의 경쟁}{2-9}
+\stp{1단계. 구멍까지 포함한 선속 (a)}
+반지름 $r$의 원형 경로에 패러데이 법칙을 적용한다. 축대칭이고 판 안팎 경계에서 전류가 새지 않으므로 전류는 방위각 방향이다.
+\begin{align*}
+ 2\pi r E_\varphi&=-\pi r^2\dot B-\dot\Psi,\\
+ \boxed{E_\varphi}&=-\frac D2
+ \left[r\cos\omega t-\frac kr\cos(\omega t+\phi)\right].
+\end{align*}
+면적당 열률은 $SE_\varphi^2$이다. 제곱의 시간 평균을 구한 후 $2\pi r\,\ud r$로 적분한다.
+\[
+ \boxed{\overline P=\frac{\pi SD^2}4
+ \left[\frac{b^4-a^4}4-k(b^2-a^2)\cos\phi+k^2\ln\frac ba\right]}.
+\]
+
+\stp{2단계. 총 발열 최소화 (a)}
+$k>0$이면 $\cos\phi=1$에서 유일하게 최소다(위상은 $2\pi$를 법으로 본다). $k$에 대한 이차식은 양의 곡률을 가지며 $k=0$에서 기울기가 음수이다. 미분하여
+\[
+ \boxed{k_P=\frac{b^2-a^2}{2\ln(b/a)},\qquad \phi_P=0}.
+\]
+
+\stp{3단계. 가장 큰 국소 전류 줄이기 (b)}
+반지름별 진폭은 $(SD/2)\sqrt{r^2+k^2/r^2-2k\cos\phi}$이다. $k>0$에서 $\phi=0$이 모든 반지름에서 동시에 최선이다. 이때 $r-k/r$가 엄격히 증가하므로 절댓값의 최댓값은 양 끝 중 한 곳이다.
+\[
+ K_{\rm peak}=\frac{SD}2\max\{k/a-a,\ b-k/b\}.
+\]
+첫 항은 증가하고 둘째는 감소한다. 교점은 양수이며 $k=0$보다 개선되므로
+\[
+ \boxed{k_K=ab,\quad\phi_K=0,\quad
+ K_{\rm peak,min}=\frac{SD}2(b-a)} .
+\]
+전류가 항상 0인 위치는 $r=\sqrt k$이다. $k_P$는 $r^2$의 가중치 $\ud r/r$에 대한 평균이므로 $(a^2,b^2)$에 있다. $t=\ln(b/a)>0$이면 $k_P/k_K=\sinh t/t>1$이다. 따라서 총 발열을 최소화하면 영전류 원이 더 바깥에 있다.
+
+\stp{4단계. 수치 비교 (c)}
+$k_P=5.41011\times10^{-4}\,\mathrm{m^2}$, $k_K=4.00000\times10^{-4}\,\mathrm{m^2}$이다. $\max|\dot\Psi|=\pi kD$를 사용하면
+\[
+ \begin{array}{c|ccc}
+ &\max|\dot\Psi|\ (\mathrm{mWb/s})&K_{\rm peak}\ (\mathrm{A/m})
+ &\overline P\ (\mathrm{mW})\\ \hline
+ k_P&16.9964&220.505&18.2010\\
+ k_K&12.5664&150.000&20.3659
+ \end{array}
+\]
+\begin{caution}
+$b/a\to1$이면 $\sinh t/t\to1$이므로 두 설계가 일치하는 극한을 갖는다. 솔레노이드의 장이 판에서 0이어도 판 안의 폐곡선이 그 선속을 감싼다. 열률은 실효값을, 국소 전류의 제한은 진폭을 써야 한다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{2.10}{두 고조파를 없애는 발전기 권선의 최적 배치}{2-10}
+\stp{1단계. 두 도선의 기전력 합성 (a)}
+$\vec v\times\vec B=-R\omega B_r\hat z$이다. 맞은편에서는 홀수 고조파만 있어 $B_r$가 반전되고 순환 방향도 뒤집히므로 두 기여가 같다. 권선 비율에 대한 평균을 $\langle\cdot\rangle$로 표시하면 좌우 대칭에 의해 사인 평균은 0이다. 따라서
+\[
+ \boxed{\mathcal E(t)=2NR\ell\omega
+ \sum_{j=1,3,5} B_j\langle\cos(j\beta)\rangle\cos(j\omega t)}.
+\]
+$X=\cos\beta\in[0,1]$이고 $m_j=\langle X^j\rangle$라 쓰자.
+삼중각 및 오중각 공식으로
+\begin{align*}
+ 4m_3-3m_1&=0,\qquad 16m_5-20m_3+5m_1=0,\\
+ \boxed{m_3=\tfrac34m_1},&\qquad \boxed{m_5=\tfrac58m_1}.
+\end{align*}
+
+\stp{2단계. 기본파에 기여하는 비율로 다시 평균하기 (b)}
+목표는 $m_1$의 최대화이다. $m_1>0$인 경우에 $Y=X^2$에 대해
+$\mathbb E_* f(Y)=\langle X f(X^2)\rangle/m_1$로 정의한다. $X=0$인 권선에는 새 가중치가 없으므로 그 점은 합산에서 제외한다. 원래 그 비율을 $p_0$라 하면
+\[
+ \mathbb E_*Y=\tfrac34,\quad
+ \mathbb E_*Y^2=\tfrac58,\quad
+ \mathbb E_*Y^{-1/2}=\frac{1-p_0}{m_1}.
+\]
+처음 두 모멘트는 $Y=1/2,1$에 각각 절반의 가중치를 주면 구현된다. 이 두 점을 이용해 모든 배치에 공통인 하한을 만든다.
+
+\stp{3단계. 이차식이 주는 전역 한계 (b)}
+$f(y)=y^{-1/2}$라 하고 $y=1/2$에서 함수값과 기울기, $y=1$에서 함수값이 일치하는 이차식을 $Q$라 두자. 두 점 이외의 $0<y<1$에서
+\[
+ f(y)-Q(y)=\frac{f'''(\xi)}{6}(y-1/2)^2(y-1)>0.
+\]
+실제로 $f(t)-Q(t)$에서 $C(t-1/2)^2(t-1)$을 빼 $t=y$에서도 0으로 만들면 중근을 포함해 영점이 네 개다. 롤의 정리를 세 번 적용하면 $6C=f'''(\xi)=-15/(8\xi^{7/2})$이다. 이차식의 평균은 위 두 모멘트만으로 정해지므로
+\[
+ \frac{1-p_0}{m_1}\ge\mathbb E_* Q(Y)
+ =\frac{Q(1/2)+Q(1)}2=\frac{\sqrt2+1}2.
+\]
+결국 $m_1\le2/(1+\sqrt2)$이고 $m_1=0$인 경우도 이 한계를 넘지 않는다.
+
+\stp{4단계. 원래 분포 복원과 실효값 (b), (c)}
+등호에는 $p_0=0$이고 $Y=1/2,1$만 허용된다. 평균 $3/4$가 두 새 가중치를 절반씩으로 고정한다. 원래 비율은 $X$로 다시 나누어 구하며 좌우 대칭으로 유일하게 정해진다.
+\begin{align*}
+ p(0)&=\frac1{1+\sqrt2}=0.414214,\\
+ p(+\pi/4)=p(-\pi/4)&=\frac{\sqrt2}{2(1+\sqrt2)}=0.292893 .
+\end{align*}
+이 비율은 두 고조파의 평균을 모두 0으로 만든다. 남는 단일 정현파의 진폭과 실효값은
+\[
+ \boxed{\mathcal E_{1,\max}=\frac{4NR\ell\omega B_1}{1+\sqrt2}},
+ \qquad \boxed{\mathcal E_{\rm rms}=\frac{\mathcal E_{1,\max}}{\sqrt2}
+ =117.157\,\mathrm V}.
+\]
+\begin{caution}
+모든 권선을 $\beta=0$에 모으면 기본파 계수는 1이지만 두 고조파도 그대로 남는다. 반대로 $|\beta|\to\pi/2$이면 모든 홀수 성분이 사라진다. 재가중한 분포의 절반씩을 실제 권선 비율로 해석하면 상쇄에 실패한다. 최적 비율은 연속 배분 모형에서의 값이다.
+\end{caution}
+\end{hardsol}

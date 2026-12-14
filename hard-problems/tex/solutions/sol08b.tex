@@ -1,0 +1,239 @@
+\section*{심화 보너스 해설 (Set B)}
+
+\begin{hardsol}{8.6}{회전 원판 발전기에서 부하 전력이 최대가 되는 조건}{8-6}
+\stp{1단계. 운동 기전력과 반작용 토크 (a)}
+반지름 $s$에서 $\vec v\times\vec B$는 바깥 방향, 바깥 전류에 작용하는 힘은 회전의 음의 방향이다. 원환을 지나는 전체 전류가 $I$이므로
+\[
+ \mathcal E=\int_0^a B\Omega s\,ds=K\Omega,\qquad
+ \tau_B=-\int_0^a BIs\,ds=-KI,\qquad K=\frac{Ba^2}{2}.
+\]
+$K=0.0200\,\mathrm{V\,s}$이다. $Z_m=b+\mathrm i\omega J$, $X=\omega L-1/(\omega C)$라 쓰면
+\begin{align*}
+ Z_m\widetilde\Omega&=\tau_0-K\widetilde I,\qquad
+ (r+R+\mathrm iX)\widetilde I=K\widetilde\Omega,\\
+ \widetilde I&=\frac{\widetilde V}{R+Z_{\rm int}},\qquad
+ \boxed{\widetilde V=\frac{K\tau_0}{Z_m}},\\
+ Z_{\rm int}&=\boxed{r+\mathrm iX+\frac{K^2}{Z_m}} .
+\end{align*}
+따라서 $\widetilde V=(3-3\mathrm i)\,\mathrm V$, $K^2/Z_m=(1-\mathrm i)\,\Omega$이다.
+
+\stp{2단계. 부하 평균 전력의 상한 (b)}
+$Z_{\rm int}=A+\mathrm iD$로 놓으면
+\[
+ P_R=\frac{|\widetilde V|^2R}{2[(R+A)^2+D^2]}
+ \le\frac{|\widetilde V|^2}{8A}.
+\]
+$(R+A)^2-4RA=(R-A)^2$이므로 등호에는 $D=0$, $R=A$가 동시에 필요하다. $X=1.00\,\Omega$로 맞춰야 하므로
+\[
+ \boxed{C=10.0\,\mathrm{mF},\quad R=1.50\,\Omega,\quad P_R=1.50\,\mathrm W}.
+\]
+$\widetilde I=\widetilde V/(2A)=(1-\mathrm i)\,\mathrm A$이고 $\widetilde\Omega=(\tau_0-K\widetilde I)/Z_m=(150-50\mathrm i)\,\mathrm{rad/s}$이다. 평균 일률을 비교하면
+\begin{align*}
+ P_{\rm in}&=\tfrac12\tau_0\operatorname{Re}\widetilde\Omega=4.50\,\mathrm W,\\
+ P_{\rm out}&=\tfrac12 b|\widetilde\Omega|^2+
+ \tfrac12(r+R)|\widetilde I|^2=(2.50+0.500+1.50)\,\mathrm W .
+\end{align*}
+
+\stp{3단계. 리액턴스를 지울 수 없는 경우 (c)}
+$D=\omega L-1/(\omega C)-K^2\omega J/[b^2+(\omega J)^2]$는 $C$에 대해 증가한다. 따라서 유한 양의 해가 존재하려면
+\[
+ \boxed{L>\frac{K^2J}{b^2+(\omega J)^2}}
+\]
+가 필요충분하다. 주어진 부품 범위에서는 $D\le-1.00\,\Omega$이므로 모든 $R$에 대해 $C=5.00\,\mathrm{mF}$가 최선이다. 전력식의 분모를 $R$로 나누면 $R+2A+(A^2+D^2)/R$이다. 첫 항과 끝 항이 같을 때 최소가 되어
+\begin{align*}
+ \boxed{R_*=\sqrt{A^2+D^2}=\frac{\sqrt{13}}2\,\Omega},\qquad
+ P_R^*&=\frac{|\widetilde V|^2}{4(A+R_*)}
+ =\boxed{1.36249\,\mathrm W}.
+\end{align*}
+\begin{caution}
+$K\to0$이면 등가 전압과 전달 전력은 0으로 간다. 전기 회로만의 공진 $X=0$을 쓰면 회전 관성에서 유래한 허수부가 남는다. 진폭을 사용했으므로 평균 전력에 $1/2$이 필요하다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{8.7}{복사장을 지나는 대전 먼지의 두 궤도 안정성 경계}{8-7}
+\stp{1단계. 방사상 힘과 원궤도 (a)}
+별에서 거리 $s$인 곳의 세기는 $\mathcal L/(4\pi s^2)$이다. 흡수체가 받는 힘은 이 세기에 $A/c$를 곱한 값이다. 중력과 나누면
+\[
+ \boxed{\beta=\frac{\mathcal L A}{4\pi cGMm}},\qquad
+ \mu=GM(1-\beta)=n^2R^3 .
+\]
+적도에서 $r\dot\varphi B_z$에 비례하는 자기력은 양의 회전일 때 바깥쪽이다. $-R\omega^2=-\mu/R^2+R\Omega\omega$이므로
+\[
+ \omega^2+\Omega\omega=n^2,\qquad
+ \boxed{\omega_\pm=\frac{-\Omega\pm\sqrt{\Omega^2+4n^2}}{2}}.
+\]
+
+\stp{2단계. 자기장이 바꾸는 각운동량 (b)}
+$\Omega_r=\Omega(R/r)^3$라 쓴다. 방위각 자기력 중 $\dot z B_r$는 이차이므로 일차까지
+\[
+ \frac{d}{dt}(r^2\dot\varphi)=-r\Omega_r\dot r,\qquad
+ r^2\dot\varphi-\frac{\Omega R^3}{r}=\text{상수}.
+\]
+$r=R+\xi$, $\dot\varphi=\omega+\eta$를 넣고 상수 변화를 0으로 놓으면 $R\eta=-(2\omega+\Omega)\xi$이다. 반지름 운동식 우변을 편미분하면
+\begin{align*}
+ \ddot r&=r\dot\varphi^2-\mu/r^2+r\dot\varphi\,\Omega_r+O(z^2),\\
+ \ddot\xi&=(\omega^2+2n^2-2\omega\Omega)\xi+R(2\omega+\Omega)\eta\\
+ &=[3\omega^2-(2\omega+\Omega)^2]\xi .
+\end{align*}
+수직 자기력은 $-qr\dot\varphi B_r$이므로 $\ddot z=(-n^2+3\Omega\omega)z$이다. 두 복원 계수는 각각
+\[
+ \boxed{\kappa^2=\omega^2+4\Omega\omega+\Omega^2},\qquad
+ \boxed{\nu_z^2=\omega^2-2\Omega\omega}.
+\]
+
+\stp{3단계. 두 방향의 문턱}
+$w=\omega/\Omega$라 두면 $n^2/\Omega^2=w(w+1)$이다. 양의 가지에서는 $\kappa^2>0$이고 $\nu_z^2>0$이려면 $w>2$이다. 음의 가지는 $w<-1$이므로 $\nu_z^2>0$이다. $w^2+4w+1>0$은 이 가지에서 $w<-2-\sqrt3$과 같다. 각 구간에서 $w(w+1)$의 단조성을 쓰면
+\[
+ \boxed{\omega_+:\ n^2/\Omega^2>6},\qquad
+ \boxed{\omega_-:\ n^2/\Omega^2>5+3\sqrt3}.
+\]
+
+\stp{4단계. 성장 시간과 최초 불안정 (c)}
+$n^2/\Omega^2=8$이므로 $w_\pm=(-1\pm\sqrt{33})/2$이다. 각속도 단위는 $10^{-4}\,\mathrm{rad/s}$이다.
+\[
+ \begin{array}{c|rrr|c}
+ &w&\kappa^2/\Omega^2&\nu_z^2/\Omega^2&\text{판정}\\ \hline
+ +&2.37228&16.11684&0.88316&\text{안정}\\
+ -&-3.37228&-1.11684&18.11684&\text{반지름 불안정}
+ \end{array}
+\]
+성장해가 $e^{\sqrt{-\kappa^2}t}$이므로 $\boxed{t_e=9.4625\times10^3\,\mathrm s}$이다. 광도를 높이면 $12(1-\beta)$가 감소한다. 양의 가지는 $\beta=1/2$에서 수직 복원력을 잃고 음의 가지는 $\beta=1-(5+3\sqrt3)/12=0.150321$에서 반지름 복원력을 잃는다.
+\begin{caution}
+$\Omega\to0$이면 $\omega_\pm\to\pm n$이고 두 진동수 제곱은 모두 $n^2$가 된다. 자기력은 일을 하지 않아도 방위각 토크를 줄 수 있다. $r^2\dot\varphi$를 보존시키면 반지름 안정성의 경계가 달라진다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{8.8}{축퇴한 공진기 모드가 만드는 벽의 비대칭 압력}{8-8}
+\stp{1단계. 공간 미분으로 자기장 복원 (a)}
+한 모드에서 $k_x=m\pi/a$, $k_z=n\pi/a$, $u=\omega t+\phi_{mn}$로 쓴다. 패러데이 법칙으로 $\partial_t B_x=\partial_z E_y$, $\partial_t B_z=-\partial_x E_y$이다. 정적 항 없이 적분하면
+\begin{align*}
+ B_x&=\frac{k_z E_{mn}}{\omega}\sin(k_xx)\cos(k_zz)\sin u,\\
+ B_z&=-\frac{k_x E_{mn}}{\omega}\cos(k_xx)\sin(k_zz)\sin u,\qquad B_y=0.
+\end{align*}
+두 모드의 장을 더한다. 파동 방정식에서 $\omega^2=c^2(k_x^2+k_z^2)$이므로 $\boxed{f=c\sqrt5/(2a)=3.35410\,\mathrm{GHz}}$이다. 전기장 제곱에는 공간 평균 $1/4$, 시간 평균 $1/2$이 붙는다. 자기 에너지에도 $(k_x^2+k_z^2)c^2/\omega^2=1$로 같은 결과가 나온다. 서로 다른 정수의 사인끼리, 코사인끼리의 곱은 구간 적분이 0이므로 교차 에너지는 사라진다.
+\[
+ \boxed{U_1=\frac{\epsilon_0a^2b}{8}E_{12}^2,\qquad
+ U_2=\frac{\epsilon_0a^2b}{8}E_{21}^2},\qquad U=U_1+U_2.
+\]
+
+\stp{2단계. 힘에서 사라지고 모멘트에서 남는 항 (b)}
+$S_j=\sin(j\pi x/a)$, $E_1=E_{12}$, $E_2=E_{21}$로 쓴다. 끝벽에서 $\cos(n\pi)$의 부호가 서로 다르므로
+\[
+ p=\frac{\epsilon_0}{20}
+ (4E_1^2S_1^2+E_2^2S_2^2-4E_1E_2S_1S_2\cos\phi).
+\]
+$\int_0^a S_j^2dx=a/2$이고 $S_1S_2$는 중앙에 대해 홀함수이다. 반대로 위치를 곱하면 제곱항의 모멘트가 0이다. 곱을 차로 바꾸면
+\begin{align*}
+ \int_0^a(x-a/2)S_1S_2\,dx
+ &=\frac12\int_0^a x[\cos(\pi x/a)-\cos(3\pi x/a)]\,dx\\
+ &=-\frac{8a^2}{9\pi^2}.
+\end{align*}
+따라서
+\[
+ \boxed{F=\frac{4U_1+U_2}{5a}},\qquad
+ \boxed{\frac Xa=\frac{64\sqrt{U_1U_2}\cos\phi}{9\pi^2(4U_1+U_2)}}.
+\]
+$4U_1+U_2\ge4\sqrt{U_1U_2}$이므로 $\boxed{|X|\le16a/(9\pi^2)=18.013\,\mathrm{mm}}$이다. 등호는 $U_2=4U_1$이고 $\phi=0$ 또는 $\pi$일 때 성립한다.
+
+\stp{3단계. 위상의 두 직교 성분 (c)}
+$5aF=11.0\,\mu\mathrm J$에서 전체 에너지를 빼면 $3U_1=6.00\,\mu\mathrm J$이다. 따라서 $U_1=2.00\,\mu\mathrm J$, $U_2=3.00\,\mu\mathrm J$이고 압력 중심에서 $\cos\phi=1/2$를 얻는다. 탐침 위치에서는 두 공간 인자가 모두 $3/4$라서 측정비는
+\[
+ 1+\frac{2\sqrt{U_1U_2}}{U_1+U_2}\cos(\phi+\pi/2)
+ =1-\frac{2\sqrt6}{5}\sin\phi .
+\]
+따라서 $\sin\phi=\sqrt3/2$이고 $\boxed{\phi=\pi/3}$이다.
+\begin{caution}
+한 모드의 세기가 0으로 가면 $X\to0$이다. 두 모드의 진동수가 같기 때문에 시간 평균만으로 교차항을 지울 수 없다. 또한 정상파의 평균 에너지 흐름이 벽을 관통하지 않아도 벽은 힘을 받는다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{8.9}{브래그 반사각의 두 배 진동에서 분리한 자기변형과 발열}{8-9}
+\stp{1단계. 전류를 제곱할 때의 위상 (a)}
+$2d\sin\theta$가 고정되므로 $-\Delta\theta/\tan\theta_0=\Delta d/d_0$이다. 전류 진폭을 $J=V_0/(R+\mathrm i\omega L)$로 쓰면
+\[
+ I^2=\frac{|J|^2}{2}+\operatorname{Re}\left(\frac{J^2}2e^{2\mathrm i\omega t}\right).
+\]
+온도 진동 진폭은 $RJ^2/[2(G+2\mathrm i\omega C_{\rm th})]$이다. $M=\lambda_B k^2$, $T=\alpha R/G$, $\tau=C_{\rm th}/G$로 묶으면
+\[
+ \boxed{Y=\frac{V_0^2}{2(R+\mathrm i\omega L)^2}
+ \left(M+\frac{T}{1+2\mathrm i\omega\tau}\right)} .
+\]
+
+\stp{2단계. 회로의 위상 지연을 먼저 제거 (b)}
+$H=2Y/J^2$로 두면 측정 순서대로
+\[
+ H_1=(3-5\mathrm i)\times10^{-6}\,\mathrm{A^{-2}},\qquad
+ H_2=-4\mathrm i\times10^{-6}\,\mathrm{A^{-2}}.
+\]
+$x=2\omega_1\tau>0$이라 할 때 $\operatorname{Im}H_2/\operatorname{Im}H_1=2(1+x^2)/(1+4x^2)=4/5$이다. 이 비는 양의 구간에서 단조 감소하고 유일한 해는 $x=1$이다. 따라서 $\tau=0.0100\,\mathrm s$이다. 첫 허수부가 $-T/2$, 실수부가 $M+T/2$이므로 $(M,T)=(-2,10)\times10^{-6}\,\mathrm{A^{-2}}$이다.
+\begin{align*}
+ \boxed{\lambda_B=M/k^2=-2.00\times10^{-4}\,\mathrm{T^{-2}}},\\
+ \boxed{G=\alpha R/T=2.00\,\mathrm{W/K}},\qquad
+ \boxed{C_{\rm th}=G\tau=0.0200\,\mathrm{J/K}}.
+\end{align*}
+두 번째 반사각 진폭은 $\tan\theta_0|Y_2|=\boxed{1.44338\times10^{-5}\,\mathrm{rad}}$이다.
+
+\stp{3단계. 기준 위상에 따라 달라지는 영점 (c)}
+이제 $u=2\omega\tau=\omega/(50\,\mathrm{rad/s})$라 놓으면 $R+\mathrm i\omega L$의 수치는 $2+\mathrm i u$이다. 전압 제곱의 진동은 위상이 0이다. 켤레 복소수를 곱해 실수부를 취하면
+\begin{align*}
+ 10^6Y&=\frac{50(8-2\mathrm i u)}{(1+\mathrm i u)(2+\mathrm i u)^2},\\
+ 10^6\operatorname{Re}Y&=
+ \frac{100(u^4-14u^2+16)}{(1+u^2)(4+u^2)^2}.
+\end{align*}
+분자는 $(u^2-6u+4)(u^2+6u+4)$에 비례한다. 양의 해는
+\[
+ \boxed{\omega=50(3\pm\sqrt5)\,\mathrm{rad/s}
+ \simeq38.197,\ 261.803\,\mathrm{rad/s}} .
+\]
+원래 복소 분자는 실수 $u$에서 0이 될 수 없으므로 진동은 남는다. 전류 제곱 기준에서는 $\operatorname{Re}H=M+T/(1+u^2)=0$만 풀면 되어 $u=2$, 즉 $\boxed{\omega=100\,\mathrm{rad/s}}$이다.
+\begin{caution}
+$\omega\to0$에서 $H\to M+T$이고 고주파에서 $H\to M$이다. $H$가 유한해도 실제 신호 $Y$는 코일의 리액턴스 때문에 고주파에서 0으로 간다. $J^2$를 $|J|^2$로 대체하면 전압 기준의 두 영점을 놓친다.
+\end{caution}
+\end{hardsol}
+
+\begin{hardsol}{8.10}{양방향 고리 간섭계로 읽는 전류의 크기와 부호}{8-10}
+\stp{1단계. 서로 다른 순서의 편광 변환 (a)}
+$c_u=\cos u$, $s_u=\sin u$라 쓰면 첫 경로의 성분은 $(e^{\mathrm ih}c_{\varphi+\rho},\,e^{-\mathrm ih}s_{\varphi+\rho})$, 둘째는 $e^{\mathrm ih}(c_{\varphi-\rho},\,s_{\varphi-\rho})$이다. 덧셈정리로 반합과 반차를 구하면
+\begin{align*}
+ B_x&=e^{\mathrm ih}c_\varphi c_\rho,&
+ D_x&=-e^{\mathrm ih}s_\varphi s_\rho,\\
+ B_y&=s_\varphi c_\rho c_h-\mathrm i c_\varphi s_\rho s_h,&
+ D_y&=c_\varphi s_\rho c_h-\mathrm i s_\varphi c_\rho s_h.
+\end{align*}
+두 경로 벡터의 길이가 각각 1이므로 반합과 반차의 제곱합은 $\boxed{|B_x|^2+|B_y|^2+|D_x|^2+|D_y|^2=1}$이다. $\rho=0$에서도 $|D_y|^2=\sin^2\varphi\sin^2h$이다. 두 인자가 모두 0이 아니면 회전과 지연판의 순서를 바꾸었을 때 출력이 달라진다.
+
+\stp{2단계. 두 제곱의 순서 정하기 (b)}
+$u=\sin^2\varphi$, $v=\sin^2\rho$라 놓는다. $uv=0.0100$, $(1-u)(1-v)=0.7200$이므로 $u+v=0.2900$이다. 이차식 $z^2-0.29z+0.01=0$의 두 근 중 큰 쪽이 $u$이다. 따라서 $u=0.25$, $v=0.04$이고
+\[
+ |D_y|^2=(1-u)v\cos^2 h+u(1-v)\sin^2h
+ =0.03+0.21\sin^2h .
+\]
+$0.1350$을 대입하면
+\begin{align*}
+ \boxed{|\varphi|=\pi/6,\quad \rho=\arcsin(1/5)=11.537^\circ,\quad h=\pi/4},\\
+ \boxed{|I|=\frac{|\varphi|}{V\mu_0N\ell}=\frac{25}{12}\,\mathrm A}.
+\end{align*}
+각 성분의 세기는 $\varphi$의 짝함수이므로 부호 정보는 아직 없다.
+
+\stp{3단계. 한 출력 안에서 두 편광 성분을 간섭시키기 (c)}
+분석기 각도를 $\theta$라 하면
+\begin{align*}
+ P_\theta&=|D_x|^2\cos^2\theta+|D_y|^2\sin^2\theta+W\sin2\theta,\\
+ W&=\operatorname{Re}(D_x^*D_y)\\
+ &=-s_\varphi c_\varphi s_\rho^2 c_h^2
+   +s_\varphi^2s_\rho c_\rho s_h^2.
+\end{align*}
+마지막 줄의 첫 항만 전류 반전에 따라 부호가 바뀐다. $\sigma=\operatorname{sgn} I$라 쓰면
+\[
+ P_{45^\circ}=0.0725+0.05(\sqrt{0.24}-\sigma\sqrt{0.03}).
+\]
+양의 전류에서는 $0.08833464$, 음의 전류에서는 $0.10565515$이므로 $\boxed{I=+25/12\,\mathrm A}$이다. 두 값의 차이는 일반 각도에서 $|\sin2\theta|$배가 되므로
+\[
+ \boxed{\theta=\pi/4+j\pi/2\ (j\in\mathbb Z)},\qquad
+ \boxed{\max|\Delta P|=2|s_\varphi c_\varphi|s_\rho^2c_h^2
+ =0.0173205}.
+\]
+\begin{caution}
+$\rho\to0$에서는 어두운 출력에 전력이 남을 수 있어도 선형 분석기로 얻는 부호 신호는 0으로 간다. 공통 기저에서 패러데이 회전까지 역방향에서 부호를 바꾸면 두 경로의 차를 잘못 계산한다.
+\end{caution}
+\end{hardsol}
